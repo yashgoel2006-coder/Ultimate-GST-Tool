@@ -6,10 +6,11 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f7f9;--card:#fff;--tx:#1b2430;--mut:#667085;--ln:#d9dee6;--ac:#1d6fd8;--ok:#177a3c;--wn:#b45309;--er:#c0262d;--navy:#002060}
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#050a1f;--card:#0b1330;--tx:#e8ecf2;--mut:#98a2c3;--ln:#1f2d57;--ac:#5aa2ff;--ac2:#22d3ee;--ok:#4cc47a;--wn:#f0a24a;--er:#ff6b72;--navy:#002060;--glow:rgba(90,162,255,.16);--shadow:0 8px 28px rgba(0,0,0,.35)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#050a1f;--card:#0b1330;--tx:#e8ecf2;--mut:#98a2c3;--ln:#1f2d57;--ac:#5aa2ff;--ok:#4cc47a;--wn:#f0a24a;--er:#ff6b72}}
-:root[data-theme="dark"]{--bg:#050a1f;--card:#0b1330;--tx:#e8ecf2;--mut:#98a2c3;--ln:#1f2d57;--ac:#5aa2ff;--ok:#4cc47a;--wn:#f0a24a;--er:#ff6b72}
+:root[data-theme="light"] body{background:linear-gradient(135deg,#eef2f9,#dbeafe 55%,#cffafe)!important;background-attachment:fixed}
+:root[data-theme="light"]{color-scheme:light;--bg:#eef2f9;--card:#fff;--tx:#1b2430;--mut:#5b6678;--ln:#d5dce8;--ac:#1d6fd8;--ac2:#0891b2;--ok:#177a3c;--wn:#b45309;--er:#c0262d;--glow:rgba(29,111,216,.12);--shadow:0 6px 22px rgba(30,50,90,.10)}
+
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:1000px;margin:0 auto;padding:20px 16px 40px}
 h1{font-size:22px;margin:0 0 4px}p.sub{color:var(--mut);margin:0 0 18px}
@@ -27,7 +28,7 @@ table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}th,t
 th{position:sticky;top:0;background:var(--card)}td.n{text-align:right;font-variant-numeric:tabular-nums}
 .ok{color:var(--ok)}.wn{color:var(--wn)}.er{color:var(--er)}.hide{display:none}
 input.t{font:inherit;padding:8px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--card);color:var(--tx);width:170px}
-.credit{position:fixed;right:max(10px,env(safe-area-inset-right,0px));bottom:calc(6px + env(safe-area-inset-bottom,0px));font-size:20px;line-height:1;color:var(--mut);opacity:.4;pointer-events:none;user-select:none;z-index:10}
+.credit{position:fixed;right:max(10px,env(safe-area-inset-right,0px));bottom:calc(6px + env(safe-area-inset-bottom,0px));font-size:15px;font-weight:700;letter-spacing:.3px;line-height:1;color:var(--tx);opacity:1;padding:8px 14px;border-radius:999px;background:color-mix(in srgb,var(--card) 88%,transparent);border:1px solid var(--ac);box-shadow:0 4px 16px var(--glow);backdrop-filter:blur(6px);pointer-events:none;user-select:none;z-index:10}
 .dzb.main{flex:1 1 100%;border-color:var(--ac)}.dzb{border:2px dashed var(--ln);border-radius:12px;text-align:center;padding:26px 14px;transition:.15s;flex:1 1 300px}.dzb.over{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 8%,transparent)}.dzb .st{margin-top:10px;font-size:13px;color:var(--mut)}
 .modes{display:flex;gap:12px;flex-wrap:wrap}
 .mode{flex:1 1 240px;text-align:left;padding:14px 16px;border:2px solid var(--ln);border-radius:12px;background:var(--card);color:var(--tx)}
@@ -41,18 +42,119 @@ input.t{font:inherit;padding:8px 10px;border:1px solid var(--ln);border-radius:8
 .pzh{margin-top:10px;font-size:12.5px;color:var(--mut)}.pzh kbd{font:inherit;font-weight:600;border:1px solid var(--ln);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:var(--card);color:var(--tx)}
 .pzzone{outline:none}.pzzone.pz-on{box-shadow:0 0 0 2px color-mix(in srgb,var(--ac) 40%,transparent)}
 #pztoast{position:fixed;left:50%;bottom:calc(46px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:20;max-width:90vw;background:var(--card);color:var(--tx);border:1px solid var(--ln);border-left:4px solid var(--ac);border-radius:8px;padding:8px 14px;font-size:13px;box-shadow:0 6px 22px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:opacity .2s}#pztoast.on{opacity:1}
+
+html{background:var(--bg)}
+body{background:radial-gradient(700px 360px at 10% -5%,var(--glow),transparent 70%),radial-gradient(800px 380px at 95% 0%,color-mix(in srgb,var(--ac2) 14%,transparent),transparent 70%),var(--bg);background-attachment:fixed;min-height:100vh}
+main{padding-top:28px}
+.hero{display:flex;align-items:center;gap:14px;margin:0 0 6px}
+.hero .logo{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:.5px;color:#fff;background:linear-gradient(135deg,var(--ac),var(--ac2));box-shadow:0 6px 18px var(--glow)}
+.hero h1{font-size:28px;margin:0;letter-spacing:-.3px;background:linear-gradient(90deg,var(--tx),color-mix(in srgb,var(--ac) 70%,var(--tx)));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero #thm{margin-left:auto;padding:7px 12px;border-radius:999px;font-size:13px}
+.card{box-shadow:var(--shadow);border-radius:16px}
+button,label.btn{transition:transform .12s,border-color .12s,box-shadow .12s,background .12s}
+button:hover:not(:disabled),label.btn:hover{border-color:var(--ac);transform:translateY(-1px)}
+button.pri,label.btn.pri{background:linear-gradient(135deg,var(--ac),var(--ac2));border-color:transparent;color:#fff;box-shadow:0 4px 14px var(--glow)}
+button.pri:hover:not(:disabled),label.btn.pri:hover{border-color:transparent;filter:brightness(1.08)}
+.mode{border-radius:14px;transition:transform .12s,border-color .12s,box-shadow .12s}
+.mode:hover{transform:translateY(-2px);border-color:var(--ac);box-shadow:0 8px 22px var(--glow)}
+.mode.sel{box-shadow:0 0 0 3px var(--glow),0 8px 22px var(--glow)}
+#drop,#drop2,#drop5,#drop8,#drop9,.dzb{background:color-mix(in srgb,var(--ac) 3%,transparent)}
+input.t:focus,button:focus-visible,label.btn:focus-within{outline:2px solid var(--ac);outline-offset:2px}
+th{background:color-mix(in srgb,var(--card) 92%,var(--ac))}
+tr:hover td{background:color-mix(in srgb,var(--ac) 5%,transparent)}
+
+.mode{--mc:var(--ac);position:relative;overflow:hidden;background:linear-gradient(160deg,color-mix(in srgb,var(--mc) 14%,var(--card)),var(--card) 70%)}
+.mode::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--mc)}
+.mode b{color:color-mix(in srgb,var(--mc) 55%,var(--tx))}
+.mode:hover,.mode.sel{border-color:var(--mc)}
+#m1{--mc:#3b82f6}:root[data-theme="light"] #m1{--mc:#2563eb}
+body:has(#m1.sel){--ac:#3b82f6;--ac2:#22d3ee;--onac:#fff;--glow:color-mix(in srgb,#3b82f6 18%,transparent)}
+:root[data-theme="light"] body:has(#m1.sel){--ac:#2563eb;--ac2:#0891b2;--onac:#fff;--glow:color-mix(in srgb,#2563eb 14%,transparent)}
+#m3{--mc:#10b981}:root[data-theme="light"] #m3{--mc:#059669}
+body:has(#m3.sel){--ac:#10b981;--ac2:#a3e635;--onac:#04210f;--glow:color-mix(in srgb,#10b981 18%,transparent)}
+:root[data-theme="light"] body:has(#m3.sel){--ac:#059669;--ac2:#65a30d;--onac:#fff;--glow:color-mix(in srgb,#059669 14%,transparent)}
+#m4{--mc:#f59e0b}:root[data-theme="light"] #m4{--mc:#d97706}
+body:has(#m4.sel){--ac:#f59e0b;--ac2:#fb7185;--onac:#2a1700;--glow:color-mix(in srgb,#f59e0b 18%,transparent)}
+:root[data-theme="light"] body:has(#m4.sel){--ac:#d97706;--ac2:#e11d48;--onac:#fff;--glow:color-mix(in srgb,#d97706 14%,transparent)}
+#m6{--mc:#f97316}:root[data-theme="light"] #m6{--mc:#ea580c}
+body:has(#m6.sel){--ac:#f97316;--ac2:#facc15;--onac:#2a1000;--glow:color-mix(in srgb,#f97316 18%,transparent)}
+:root[data-theme="light"] body:has(#m6.sel){--ac:#ea580c;--ac2:#ca8a04;--onac:#fff;--glow:color-mix(in srgb,#ea580c 14%,transparent)}
+#m9{--mc:#8b5cf6}:root[data-theme="light"] #m9{--mc:#7c3aed}
+body:has(#m9.sel){--ac:#8b5cf6;--ac2:#ec4899;--onac:#fff;--glow:color-mix(in srgb,#8b5cf6 18%,transparent)}
+:root[data-theme="light"] body:has(#m9.sel){--ac:#7c3aed;--ac2:#db2777;--onac:#fff;--glow:color-mix(in srgb,#7c3aed 14%,transparent)}
+#m2b{--mc:#06b6d4}:root[data-theme="light"] #m2b{--mc:#0891b2}
+body:has(#m2b.sel){--ac:#06b6d4;--ac2:#3b82f6;--onac:#021b22;--glow:color-mix(in srgb,#06b6d4 18%,transparent)}
+:root[data-theme="light"] body:has(#m2b.sel){--ac:#0891b2;--ac2:#2563eb;--onac:#fff;--glow:color-mix(in srgb,#0891b2 14%,transparent)}
+#m8a{--mc:#ec4899}:root[data-theme="light"] #m8a{--mc:#db2777}
+body:has(#m8a.sel){--ac:#ec4899;--ac2:#f97316;--onac:#fff;--glow:color-mix(in srgb,#ec4899 18%,transparent)}
+:root[data-theme="light"] body:has(#m8a.sel){--ac:#db2777;--ac2:#ea580c;--onac:#fff;--glow:color-mix(in srgb,#db2777 14%,transparent)}
+#m5{--mc:#84cc16}:root[data-theme="light"] #m5{--mc:#65a30d}
+body:has(#m5.sel){--ac:#84cc16;--ac2:#06b6d4;--onac:#10200a;--glow:color-mix(in srgb,#84cc16 18%,transparent)}
+:root[data-theme="light"] body:has(#m5.sel){--ac:#65a30d;--ac2:#0891b2;--onac:#fff;--glow:color-mix(in srgb,#65a30d 14%,transparent)}
+button.pri,label.btn.pri{color:var(--onac,#fff)}
+.card{border-top:3px solid color-mix(in srgb,var(--ac2) 55%,var(--ln))}
+.stats b{background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+#bar>div{background:linear-gradient(90deg,var(--ac),var(--ac2))}
+th{background:color-mix(in srgb,var(--card) 85%,var(--ac))}
+
+.ico{display:block;margin:0 0 10px;width:38px;height:38px;padding:8px;border-radius:12px;color:var(--mc);background:color-mix(in srgb,var(--mc) 16%,transparent);border:1px solid color-mix(in srgb,var(--mc) 35%,transparent);transition:transform .15s}
+.mode:hover .ico{transform:rotate(-6deg) scale(1.08)}
+
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("<svg xmlns='http://www.w3.org/2000/svg' width='900' height='700' viewBox='0 0 900 700' fill='none' stroke='%23ffffff' stroke-opacity='.12' stroke-width='2'><circle cx='780' cy='120' r='150'/><circle cx='780' cy='120' r='105'/><circle cx='780' cy='120' r='60'/><rect x='40' y='430' width='190' height='230' rx='18' transform='rotate(-10 135 545)'/><path d='M70 490h120M70 530h120M70 570h70' transform='rotate(-10 135 545)'/><path d='M520 640l50-70 40 40 70-110 60 60' stroke-width='3'/><path d='M640 480h60v60' stroke-width='3'/><text x='330' y='300' font-size='170' font-family='sans-serif' stroke='none' fill='%23ffffff' fill-opacity='.04'>%E2%82%B9</text></svg>") right bottom/min(900px,100vw) no-repeat,radial-gradient(color-mix(in srgb,#fff 9%,transparent) 1px,transparent 1.4px) 0 0/26px 26px}
+:root[data-theme="light"] body::before{filter:invert(1);opacity:.5}
+.hero .logo svg{width:26px;height:26px}
+
+.banner{display:flex;align-items:center;gap:18px;justify-content:space-between;flex-wrap:wrap;margin:6px 0 18px;padding:16px 22px;border-radius:18px;border:1px solid var(--ln);background:linear-gradient(120deg,color-mix(in srgb,var(--ac) 20%,var(--card)),var(--card) 75%);box-shadow:var(--shadow)}
+.banner .bt{flex:1 1 240px}.banner .bt b{display:block;font-size:19px;line-height:1.3;margin-bottom:4px}.banner .bt span{color:var(--mut);font-size:14px}
+.banner svg{flex:0 1 420px;width:100%;max-width:420px;height:auto;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
+
+.banner.vx{display:none}
+body:has(.mode.sel) .banner.v0{display:none}
+body:has(#m1.sel) .banner.v1{display:flex}
+body:has(#m3.sel) .banner.v3{display:flex}
+body:has(#m4.sel) .banner.v4{display:flex}
+body:has(#m6.sel) .banner.v6{display:flex}
+body:has(#m9.sel) .banner.v9{display:flex}
+body:has(#m2b.sel) .banner.v2b{display:flex}
+body:has(#m8a.sel) .banner.v8a{display:flex}
+body:has(#m5.sel) .banner.v5{display:flex}
+
+.banner svg .a{fill:var(--ac)}.banner svg .b{fill:var(--ac2)}.banner svg .w{fill:#fff;fill-opacity:.95}.banner svg .l{fill:#fff;fill-opacity:.28}.banner svg .l2{fill:#cbd5e1}
+.banner svg .ta{fill:var(--ac)}.banner svg .tb{fill:var(--ac2)}
+.banner svg .st{stroke:var(--ac2);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.banner svg .st2{stroke:var(--ac2);stroke-width:3;stroke-dasharray:4 5;stroke-linecap:round}
+
 </style></head><body><main>
-<h1>GST Tool</h1>
+<div class="hero"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20L19 6"/><circle cx="7" cy="7" r="2.4"/><circle cx="17" cy="17" r="2.4"/></svg></div><h1>GST Tool</h1><button id="thm" type="button" title="Switch light / dark">☀ Light</button></div>
+<div class="banner v0"><div class="bt"><b>From GST returns to ready Excel, in your browser</b><span>PDFs and portal files are read on your device. Nothing is uploaded.</span></div>
+<svg viewBox="0 0 520 170" role="img" aria-label="Return PDFs turning into an Excel workbook with charts">
+<defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#065f46"/></linearGradient></defs>
+<g transform="rotate(-8 70 90)"><rect x="30" y="30" width="86" height="112" rx="10" fill="#fff" fill-opacity=".95"/><rect x="42" y="44" width="40" height="8" rx="3" fill="#ef4444"/><rect x="42" y="62" width="62" height="5" rx="2.5" fill="#94a3b8"/><rect x="42" y="74" width="54" height="5" rx="2.5" fill="#cbd5e1"/><rect x="42" y="86" width="60" height="5" rx="2.5" fill="#cbd5e1"/><rect x="42" y="98" width="40" height="5" rx="2.5" fill="#cbd5e1"/><text x="42" y="128" font-size="13" font-weight="700" fill="#ef4444" font-family="sans-serif">PDF</text></g>
+<g transform="rotate(5 150 80)"><rect x="95" y="22" width="86" height="112" rx="10" fill="#e0f2fe"/><rect x="107" y="38" width="40" height="8" rx="3" fill="#3b82f6"/><rect x="107" y="56" width="62" height="5" rx="2.5" fill="#7dd3fc"/><rect x="107" y="68" width="54" height="5" rx="2.5" fill="#bae6fd"/><rect x="107" y="80" width="60" height="5" rx="2.5" fill="#bae6fd"/><text x="107" y="120" font-size="12" font-weight="700" fill="#2563eb" font-family="sans-serif">GSTR-3B</text></g>
+<g stroke="url(#g1)" stroke-width="4" stroke-linecap="round" fill="none"><path d="M205 85h70"/><path d="M262 70l16 15-16 15"/></g>
+<rect x="300" y="18" width="190" height="132" rx="14" fill="url(#g2)"/><rect x="300" y="18" width="190" height="26" rx="14" fill="#fff" fill-opacity=".18"/><text x="316" y="37" font-size="13" font-weight="700" fill="#fff" font-family="sans-serif">Excel workbook</text>
+<g fill="#fff" fill-opacity=".22"><rect x="314" y="54" width="52" height="12" rx="3"/><rect x="372" y="54" width="52" height="12" rx="3"/><rect x="430" y="54" width="46" height="12" rx="3"/><rect x="314" y="72" width="52" height="12" rx="3"/><rect x="372" y="72" width="52" height="12" rx="3"/><rect x="430" y="72" width="46" height="12" rx="3"/></g>
+<g><rect x="318" y="118" width="16" height="22" rx="3" fill="#fde68a"/><rect x="344" y="106" width="16" height="34" rx="3" fill="#fbbf24"/><rect x="370" y="96" width="16" height="44" rx="3" fill="#fff"/><rect x="396" y="110" width="16" height="30" rx="3" fill="#a7f3d0"/></g>
+<path d="M424 128l16-18 14 10 18-26" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="498" cy="30" r="16" fill="#fbbf24"/><text x="498" y="36" text-anchor="middle" font-size="18" font-weight="800" fill="#7c2d12" font-family="sans-serif">&#8377;</text>
+</svg></div>
+<div class="banner vx v1"><div class="bt"><b>GSTR-1: every table on its own sheet</b><span>Outward supplies come out as a Summary, a Consolidated sheet and one sheet per table.</span></div><svg viewBox="0 0 520 170" role="img" aria-label="GSTR-1: every table on its own sheet"><g transform="rotate(-6 70 82)"><rect x="30" y="32" width="80" height="102" rx="9" class="w"/><rect x="40" y="44" width="34" height="8" rx="3" class="a"/><rect x="40" y="62" width="58" height="5" rx="2.5" class="l2"/><rect x="40" y="74" width="50" height="5" rx="2.5" class="l2"/><rect x="40" y="86" width="56" height="5" rx="2.5" class="l2"/><text x="40" y="120" font-size="12" font-weight="700" class="ta" font-family="sans-serif">GSTR-1</text></g><path d="M130 85h60M176 70l16 15-16 15" class="st" fill="none"/><rect x="210" y="24" width="190" height="130" rx="14" class="a"/><rect x="210" y="24" width="190" height="26" rx="14" class="l"/><text x="224" y="42" font-size="13" font-weight="700" fill="#fff" font-family="sans-serif">GSTR-1 workbook</text><rect x="222" y="64" width="49" height="11" rx="3" class="l"/><rect x="277" y="64" width="49" height="11" rx="3" class="l"/><rect x="332" y="64" width="49" height="11" rx="3" class="l"/><rect x="222" y="82" width="49" height="11" rx="3" class="l"/><rect x="277" y="82" width="49" height="11" rx="3" class="l"/><rect x="332" y="82" width="49" height="11" rx="3" class="l"/><rect x="222" y="100" width="49" height="11" rx="3" class="l"/><rect x="277" y="100" width="49" height="11" rx="3" class="l"/><rect x="332" y="100" width="49" height="11" rx="3" class="l"/><path d="M420 120l40-40M440 78h22v22" class="st" fill="none"/><circle cx="430" cy="130" r="0"/><g class="w"><rect x="412" y="34" width="70" height="22" rx="6"/></g><text x="420" y="50" font-size="11" font-weight="700" class="ta" font-family="sans-serif">Outward</text></svg></div>
+<div class="banner vx v3"><div class="bt"><b>GSTR-3B: Table 3.1, 4 ITC and 6.1 in one file</b><span>Monthly returns in, a Summary, ITC, payment checks and your custom tables out.</span></div><svg viewBox="0 0 520 170" role="img" aria-label="GSTR-3B: Table 3.1, 4 ITC and 6.1 in one file"><g transform="rotate(-5 68 80)"><rect x="28" y="30" width="80" height="102" rx="9" class="w"/><rect x="38" y="42" width="34" height="8" rx="3" class="a"/><rect x="38" y="60" width="58" height="5" rx="2.5" class="l2"/><rect x="38" y="72" width="50" height="5" rx="2.5" class="l2"/><rect x="38" y="84" width="56" height="5" rx="2.5" class="l2"/><text x="38" y="118" font-size="12" font-weight="700" class="ta" font-family="sans-serif">GSTR-3B</text></g><g transform="rotate(5 110 90)"><rect x="70" y="40" width="80" height="102" rx="9" class="w"/><rect x="80" y="52" width="34" height="8" rx="3" class="b"/><rect x="80" y="70" width="58" height="5" rx="2.5" class="l2"/><rect x="80" y="82" width="50" height="5" rx="2.5" class="l2"/><rect x="80" y="94" width="56" height="5" rx="2.5" class="l2"/><text x="80" y="128" font-size="12" font-weight="700" class="tb" font-family="sans-serif">3B</text></g><path d="M176 85h50M212 70l16 15-16 15" class="st" fill="none"/><rect x="250" y="20" width="200" height="130" rx="14" class="a"/><rect x="250" y="20" width="200" height="26" rx="14" class="l"/><text x="264" y="38" font-size="13" font-weight="700" fill="#fff" font-family="sans-serif">GSTR-3B workbook</text><rect x="262" y="60" width="52" height="11" rx="3" class="l"/><rect x="320" y="60" width="52" height="11" rx="3" class="l"/><rect x="379" y="60" width="52" height="11" rx="3" class="l"/><rect x="262" y="78" width="52" height="11" rx="3" class="l"/><rect x="320" y="78" width="52" height="11" rx="3" class="l"/><rect x="379" y="78" width="52" height="11" rx="3" class="l"/><rect x="262" y="96" width="52" height="11" rx="3" class="l"/><rect x="320" y="96" width="52" height="11" rx="3" class="l"/><rect x="379" y="96" width="52" height="11" rx="3" class="l"/><g><rect x="266" y="118" width="14" height="20" rx="3" fill="#fff" fill-opacity=".5"/><rect x="288" y="108" width="14" height="30" rx="3" fill="#fff" fill-opacity=".7"/><rect x="310" y="98" width="14" height="40" rx="3" fill="#fff"/></g><path d="M340 128l16-18 14 10 18-24" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+<div class="banner vx v4"><div class="bt"><b>Outwards Reco: GSTR-1 against GSTR-3B</b><span>Month-wise taxable value and tax side by side, with the difference worked out.</span></div><svg viewBox="0 0 520 170" role="img" aria-label="Outwards Reco: GSTR-1 against GSTR-3B"><g transform="rotate(-4 60 80)"><rect x="20" y="30" width="80" height="102" rx="9" class="w"/><rect x="30" y="42" width="34" height="8" rx="3" class="a"/><rect x="30" y="60" width="58" height="5" rx="2.5" class="l2"/><rect x="30" y="72" width="50" height="5" rx="2.5" class="l2"/><rect x="30" y="84" width="56" height="5" rx="2.5" class="l2"/><text x="30" y="118" font-size="12" font-weight="700" class="ta" font-family="sans-serif">GSTR-1</text></g><g transform="rotate(4 340 80)"><rect x="300" y="30" width="80" height="102" rx="9" class="w"/><rect x="310" y="42" width="34" height="8" rx="3" class="b"/><rect x="310" y="60" width="58" height="5" rx="2.5" class="l2"/><rect x="310" y="72" width="50" height="5" rx="2.5" class="l2"/><rect x="310" y="84" width="56" height="5" rx="2.5" class="l2"/><text x="310" y="118" font-size="12" font-weight="700" class="tb" font-family="sans-serif">GSTR-3B</text></g><g transform="translate(210 92)"><path d="M-40 -8h80" class="st"/><path d="M0 -8v-50" class="st"/><path d="M-50 -8l-12 28h24zM50 -8l-12 28h24z" class="a" opacity=".9"/><circle cx="0" cy="-62" r="8" class="b"/></g><rect x="160" y="140" width="100" height="22" rx="11" class="w"/><text x="210" y="156" text-anchor="middle" font-size="12" font-weight="700" class="ta" font-family="sans-serif">Difference: 0</text><path d="M110 100h40M270 100h-40" class="st2" fill="none"/></svg></div>
+<div class="banner vx v6"><div class="bt"><b>Return Status: filed on time or late?</b><span>Filing date, due date and a Timely / Late remark for every month.</span></div><svg viewBox="0 0 520 170" role="img" aria-label="Return Status: filed on time or late?"><rect x="40" y="20" width="200" height="140" rx="14" class="w"/><rect x="40" y="20" width="200" height="30" rx="14" class="a"/><rect x="56" y="66" width="26" height="20" rx="5" class="l2"/><rect x="96" y="66" width="26" height="20" rx="5" class="b"/><rect x="136" y="66" width="26" height="20" rx="5" class="l2"/><rect x="176" y="66" width="26" height="20" rx="5" class="l2"/><rect x="216" y="66" width="26" height="20" rx="5" class="l2"/><rect x="56" y="96" width="26" height="20" rx="5" class="b"/><rect x="96" y="96" width="26" height="20" rx="5" class="l2"/><rect x="136" y="96" width="26" height="20" rx="5" class="l2"/><rect x="176" y="96" width="26" height="20" rx="5" class="l2"/><rect x="216" y="96" width="26" height="20" rx="5" class="b"/><rect x="56" y="126" width="26" height="20" rx="5" class="l2"/><rect x="96" y="126" width="26" height="20" rx="5" class="l2"/><rect x="136" y="126" width="26" height="20" rx="5" class="l2"/><rect x="176" y="126" width="26" height="20" rx="5" class="b"/><rect x="216" y="126" width="26" height="20" rx="5" class="l2"/><path d="M144 76l6 6 10-12" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="330" cy="90" r="62" class="w"/><circle cx="330" cy="90" r="62" fill="none" class="st"/><path d="M330 50v42l28 16" class="st" fill="none"/><rect x="420" y="44" width="80" height="26" rx="13" class="b"/><text x="460" y="62" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="sans-serif">Timely</text><rect x="420" y="106" width="80" height="26" rx="13" fill="#ef4444"/><text x="460" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="sans-serif">Late</text></svg></div>
+<div class="banner vx v9"><div class="bt"><b>GSTR-1 vs 3B vs 9: the annual picture</b><span>Three returns side by side with the 9 vs 3B and 9 vs 1 differences.</span></div><svg viewBox="0 0 520 170" role="img" aria-label="GSTR-1 vs 3B vs 9: the annual picture"><rect x="30" y="16" width="460" height="140" rx="16" class="w"/><g><rect x="60" y="70" width="30" height="60" rx="5" class="a"/><rect x="96" y="66" width="30" height="64" rx="5" class="b"/><rect x="132" y="72" width="30" height="58" rx="5" fill="#f59e0b"/></g><g><rect x="200" y="50" width="30" height="80" rx="5" class="a"/><rect x="236" y="54" width="30" height="76" rx="5" class="b"/><rect x="272" y="48" width="30" height="82" rx="5" fill="#f59e0b"/></g><g><rect x="340" y="38" width="30" height="92" rx="5" class="a"/><rect x="376" y="40" width="30" height="90" rx="5" class="b"/><rect x="412" y="42" width="30" height="88" rx="5" fill="#f59e0b"/></g><path d="M40 136h440" stroke="#94a3b8" stroke-width="2"/><text x="75" y="150" font-size="11" font-weight="700" class="ta" font-family="sans-serif">GSTR-1</text><text x="215" y="150" font-size="11" font-weight="700" class="ta" font-family="sans-serif">GSTR-3B</text><text x="355" y="150" font-size="11" font-weight="700" class="ta" font-family="sans-serif">GSTR-9</text></svg></div>
+<div class="banner vx v2b"><div class="bt"><b>GSTR-2B: one workbook per GSTIN</b><span>Portal Excel files become tabs, with Checks, Completeness and Tie-out.</span></div><svg viewBox="0 0 520 170" role="img" aria-label="GSTR-2B: one workbook per GSTIN"><g transform="rotate(-7 70 85)"><rect x="22" y="24" width="84" height="108" rx="9" class="w" opacity=".7"/></g><g transform="rotate(4 80 85)"><rect x="40" y="30" width="86" height="112" rx="9" class="w"/><rect x="52" y="44" width="36" height="8" rx="3" class="a"/><rect x="52" y="62" width="62" height="5" rx="2.5" class="l2"/><rect x="52" y="74" width="54" height="5" rx="2.5" class="l2"/><rect x="52" y="86" width="60" height="5" rx="2.5" class="l2"/><text x="52" y="108" font-size="11" font-weight="700" class="ta" font-family="sans-serif">ITC</text><circle cx="108" cy="124" r="14" class="b"/><path d="M101 124l5 5 9-10" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M150 85h56M192 70l16 15-16 15" class="st" fill="none"/><rect x="250" y="24" width="240" height="132" rx="14" class="a"/><g><rect x="262" y="34" width="52" height="22" rx="7" class="w"/><rect x="320" y="34" width="52" height="22" rx="7" class="l"/><rect x="378" y="34" width="52" height="22" rx="7" class="l"/><rect x="436" y="34" width="52" height="22" rx="7" class="l"/></g><rect x="266" y="70" width="62" height="13" rx="3" class="l"/><rect x="338" y="70" width="62" height="13" rx="3" class="l"/><rect x="410" y="70" width="62" height="13" rx="3" class="l"/><rect x="266" y="92" width="62" height="13" rx="3" class="l"/><rect x="338" y="92" width="62" height="13" rx="3" class="l"/><rect x="410" y="92" width="62" height="13" rx="3" class="l"/><rect x="266" y="114" width="62" height="13" rx="3" class="l"/><rect x="338" y="114" width="62" height="13" rx="3" class="l"/><rect x="410" y="114" width="62" height="13" rx="3" class="l"/></svg></div>
+<div class="banner vx v8a"><div class="bt"><b>GSTR-9 Table 8A: the ITC register</b><span>B2B, notes and amendments in one flat register, plus a month-wise summary.</span></div><svg viewBox="0 0 520 170" role="img" aria-label="GSTR-9 Table 8A: the ITC register"><rect x="40" y="18" width="440" height="140" rx="14" class="w"/><rect x="40" y="18" width="440" height="30" rx="14" class="a"/><rect x="54" y="60" width="96" height="16" rx="4" class="l2"/><rect x="162" y="60" width="96" height="16" rx="4" class="l2"/><rect x="270" y="60" width="96" height="16" rx="4" class="l2"/><rect x="378" y="60" width="96" height="16" rx="4" class="l2"/><rect x="54" y="84" width="96" height="16" rx="4" class="l2"/><rect x="162" y="84" width="96" height="16" rx="4" class="l2"/><rect x="270" y="84" width="96" height="16" rx="4" class="l2"/><rect x="378" y="84" width="96" height="16" rx="4" class="l2"/><rect x="54" y="108" width="96" height="16" rx="4" class="b"/><rect x="162" y="108" width="96" height="16" rx="4" class="b"/><rect x="270" y="108" width="96" height="16" rx="4" class="b"/><rect x="378" y="108" width="96" height="16" rx="4" class="b"/><rect x="54" y="132" width="96" height="16" rx="4" class="l2"/><rect x="162" y="132" width="96" height="16" rx="4" class="l2"/><rect x="270" y="132" width="96" height="16" rx="4" class="l2"/><rect x="378" y="132" width="96" height="16" rx="4" class="l2"/><text x="56" y="38" font-size="13" font-weight="700" fill="#fff" font-family="sans-serif">8A Conso</text></svg></div>
+<div class="banner vx v5"><div class="bt"><b>Sort Returns: from a pile to a tidy tree</b><span>GSTIN, then financial year, then return type, with a missing-month grid.</span></div><svg viewBox="0 0 520 170" role="img" aria-label="Sort Returns: from a pile to a tidy tree"><g><g transform="rotate(-14 56 90)"><rect x="16" y="40" width="80" height="102" rx="9" class="w"/><rect x="26" y="52" width="34" height="8" rx="3" class="a"/><rect x="26" y="70" width="58" height="5" rx="2.5" class="l2"/><rect x="26" y="82" width="50" height="5" rx="2.5" class="l2"/><rect x="26" y="94" width="56" height="5" rx="2.5" class="l2"/><text x="26" y="128" font-size="12" font-weight="700" class="ta" font-family="sans-serif">?</text></g><g transform="rotate(8 86 102)"><rect x="46" y="52" width="80" height="102" rx="9" class="w"/><rect x="56" y="64" width="34" height="8" rx="3" class="b"/><rect x="56" y="82" width="58" height="5" rx="2.5" class="l2"/><rect x="56" y="94" width="50" height="5" rx="2.5" class="l2"/><rect x="56" y="106" width="56" height="5" rx="2.5" class="l2"/><text x="56" y="140" font-size="12" font-weight="700" class="tb" font-family="sans-serif">?</text></g><g transform="rotate(-3 110 84)"><rect x="70" y="34" width="80" height="102" rx="9" class="w"/><rect x="80" y="46" width="34" height="8" rx="3" class="a"/><rect x="80" y="64" width="58" height="5" rx="2.5" class="l2"/><rect x="80" y="76" width="50" height="5" rx="2.5" class="l2"/><rect x="80" y="88" width="56" height="5" rx="2.5" class="l2"/><text x="80" y="122" font-size="12" font-weight="700" class="ta" font-family="sans-serif">?</text></g></g><path d="M170 85h56M212 70l16 15-16 15" class="st" fill="none"/><path d="M260 40h46l12 14h130a10 10 0 0110 10v84a10 10 0 01-10 10H260a10 10 0 01-10-10V50a10 10 0 0110-10z" class="a"/><g><rect x="282" y="74" width="140" height="18" rx="5" class="l"/><rect x="288" y="78" width="10" height="10" rx="2" class="w"/></g><g><rect x="294" y="100" width="128" height="18" rx="5" class="l"/><rect x="300" y="104" width="10" height="10" rx="2" class="w"/></g><g><rect x="306" y="126" width="116" height="18" rx="5" class="l"/><rect x="312" y="130" width="10" height="10" rx="2" class="w"/></g></svg></div>
 <p class="sub">Choose what you want to convert, then select your files. Everything is read inside your browser; no file is uploaded anywhere.</p>
 <div class="card"><div class="sub" style="margin:0 0 10px"><b>Step 1 · What are you converting?</b></div>
-<div class="modes"><button class="mode" id="m1"><b>GSTR-1</b><span>Outward supplies. Excel with Summary, GSTR-1 Consolidated and one sheet for every table.</span></button>
-<button class="mode" id="m3"><b>GSTR-3B</b><span>Monthly summary return. Excel with Summary, 3.1 Outward, 4 ITC, 6.1 Payment, Checks, Outward Supplies Table and Inward Supplies Table.</span></button>
-<button class="mode" id="m4"><b>Outwards Reco</b><span>GSTR-1 vs GSTR-3B. Drop both sets of PDFs together; Excel gives the month-wise reconciliation of taxable value, IGST, CGST, SGST and Cess with the difference, plus Books vs GSTR 1 and Books vs GSTR 3B sheets with space for your pivot.</span></button>
-<button class="mode" id="m6"><b>Return Status</b><span>GSTR-1 and GSTR-3B filing status for the year: tax period, date of filing, status, mode of filing, due date and Timely / Late remark, GSTR1/IFF and GSTR3B side by side. Drop the returns together; the date of filing is the ARN date on each PDF.</span></button>
-<button class="mode" id="m9"><b>GSTR-1 vs 3B vs 9</b><span>Annual comparison. Drop the GSTR-1, GSTR-3B and GSTR-9 PDFs for a financial year (consolidated annual summaries or monthly PDFs); Excel gives the three returns side by side with the 9 vs 3B and 9 vs 1 differences.</span></button>
-<button class="mode" id="m2b"><b>GSTR-2B</b><span>Monthly 2B Excel files from the portal. One workbook per GSTIN: every sheet from B2B to the right as its own tab, plus Checks, Completeness and Tie-out.</span></button>
-<button class="mode" id="m8a"><b>GSTR-9 Table 8A</b><span>Annual 8A Excel file from the portal (R9_8A_GSTIN_….xlsx). One workbook per GSTIN: a flat 8A Conso register of B2B, credit/debit notes, ECO and their amendments with the ITC considered for 8A, plus a month-wise summary and Checks.</span></button>
-<button class="mode" id="m5"><b>Sort Returns</b><span>Drop a folder or ZIP (ZIPs inside ZIPs are fine) of mixed PDFs for any number of GSTINs. The tool uses the file name when it is complete and reads the PDF itself when it is not, to find GSTR-1, GSTR-3B, GSTR-6 and GSTR-7 returns, and gives a ZIP sorted as GSTIN → FY → return type → 12 monthly files, with a missing-month grid. Everything else (other PDFs, Excel files, ledgers) goes to a _Not_Sorted folder in its original folder structure.</span></button></div></div>
+<div class="modes"><button class="mode" id="m1"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/><path d="M13 7l4-4 4 4"/></svg><b>GSTR-1</b><span>Outward supplies. Excel with Summary, GSTR-1 Consolidated and one sheet for every table.</span></button>
+<button class="mode" id="m3"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><b>GSTR-3B</b><span>Monthly summary return. Excel with Summary, 3.1 Outward, 4 ITC, 6.1 Payment, Checks, Outward Supplies Table, Inward Supplies Table and Inwards Custom Table.</span></button>
+<button class="mode" id="m4"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/><path d="M18 7v0M6 17v0"/></svg><b>Outwards Reco</b><span>GSTR-1 vs GSTR-3B. Drop both sets of PDFs together; Excel gives the month-wise reconciliation of taxable value, IGST, CGST, SGST and Cess with the difference, plus Books vs GSTR 1 and Books vs GSTR 3B sheets with space for your pivot.</span></button>
+<button class="mode" id="m6"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><b>Return Status</b><span>GSTR-1 and GSTR-3B filing status for the year: tax period, date of filing, status, mode of filing, due date and Timely / Late remark, GSTR1/IFF and GSTR3B side by side. Drop the returns together; the date of filing is the ARN date on each PDF.</span></button>
+<button class="mode" id="m9"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><rect x="4" y="11" width="4" height="9"/><rect x="10" y="6" width="4" height="14"/><rect x="16" y="13" width="4" height="7"/></svg><b>GSTR-1 vs 3B vs 9</b><span>Annual comparison. Drop the GSTR-1, GSTR-3B and GSTR-9 PDFs for a financial year (consolidated annual summaries or monthly PDFs); Excel gives the three returns side by side with the 9 vs 3B and 9 vs 1 differences.</span></button>
+<button class="mode" id="m2b"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9.5 14.5l2.3 2.3 4-4.6"/></svg><b>GSTR-2B</b><span>Monthly 2B Excel files from the portal. One workbook per GSTIN: every sheet from B2B to the right as its own tab, plus Checks, Completeness and Tie-out.</span></button>
+<button class="mode" id="m8a"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg><b>GSTR-9 Table 8A</b><span>Annual 8A Excel file from the portal (R9_8A_GSTIN_….xlsx). One workbook per GSTIN: a flat 8A Conso register of B2B, credit/debit notes, ECO and their amendments with the ITC considered for 8A, plus a month-wise summary and Checks.</span></button>
+<button class="mode" id="m5"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg><b>Sort Returns</b><span>Drop a folder or ZIP (ZIPs inside ZIPs are fine) of mixed PDFs for any number of GSTINs. The tool uses the file name when it is complete and reads the PDF itself when it is not, to find GSTR-1, GSTR-3B, GSTR-6 and GSTR-7 returns, and gives a ZIP sorted as GSTIN → FY → return type → 12 monthly files, with a missing-month grid. Everything else (other PDFs, Excel files, ledgers) goes to a _Not_Sorted folder in its original folder structure.</span></button></div></div>
 <div id="step2" class="hide">
 <div class="card"><div class="sub" style="margin:0 0 4px"><b>Step 2 · Select your <span id="mlab"></span> files</b></div><p class="sub" id="msub" style="margin:0 0 12px"></p>
 <div id="dropRc" class="hide" style="gap:14px;flex-wrap:wrap"><div class="dzb main" id="dC"><div style="font-size:16px"><b>Combined returns box</b> <span style="font-size:12px;font-weight:600;color:var(--ac)">&middot; recommended</span></div><div class="sub" style="margin:2px 0 0;font-size:13px">Drop everything here: a folder, a ZIP (ZIPs inside ZIPs are fine) or loose PDFs, GSTR-1 and GSTR-3B mixed in any order. The tool picks out the GSTR-1 and GSTR-3B returns by itself and leaves out ledgers, GSTR-6, duplicates and junk files.</div>
@@ -68,7 +170,7 @@ input.t{font:inherit;padding:8px 10px;border:1px solid var(--ln);border-radius:8
 <div id="g3only" class="hide"><div class="row" style="justify-content:flex-start;align-items:center;margin:12px 0 6px"><label for="ent" style="font-size:14px"><b>Entity short name</b> (used in file names)</label><input class="t" id="ent" placeholder="e.g. McCain" autocomplete="off"></div>
 <div id="unitRow" class="row hide" style="justify-content:flex-start;align-items:center;margin:0 0 6px"><label for="unit" style="font-size:14px"><b>Second heading line</b> (blank = state name)</label><input class="t" id="unit" placeholder="leave blank for state" autocomplete="off"></div>
 <div id="pv" class="sub" style="margin:0 0 4px;font-size:13px"></div></div>
-<div class="row" style="justify-content:flex-start"><button class="pri" id="dx">Download Excel</button><button id="dxz" class="hide">Download one Excel per GSTIN (ZIP) – ticked GSTINs</button><button id="dsort" class="hide">Download sorted PDFs (ZIP) – ticked GSTINs</button><button id="dz" class="hide">Download all PDFs in one folder (ZIP)</button></div>
+<div class="row" style="justify-content:flex-start"><button class="pri" id="dx">Download Excel</button><button id="dxz" class="pri hide">Download all as ZIP – separate Excel per GSTIN</button><button id="dsort" class="hide">Download sorted PDFs (ZIP) – ticked GSTINs</button><button id="dz" class="hide">Download all PDFs in one folder (ZIP)</button></div>
 <div id="pickNote" class="sub" style="margin:10px 0 0"></div>
 <div id="note" class="sub wn" style="margin:10px 0 0"></div><div id="msg" class="sub" style="margin:10px 0 0"></div></div>
 <div class="card"><div class="tw"><table id="tb"></table></div></div></div>
@@ -842,7 +944,7 @@ async function workbook(){
   add('Checks',fillM([['File','Status','GSTIN','Period','Result'],...recs.map(r=>[base(r.path),r.status,r.R.h.gstin,qPL(r.R.h),[...r.R.issues,...r.R.warn].join('; ')||'OK'])],1,{g:2,y:-1,p:3,yOf:yr3},cov3),[34,16,17,11,80]);
   const sty={};['Summary','3.1 Outward','4 ITC','6.1 Payment','Checks'].forEach(n=>flatStyle(wb.Sheets[n],n,sty));macroSheets(wb,sty);
   /* sheet order: Summary, Outward Supplies Table, 3.1, Inward Supplies Table, 4, 6.1, Checks last */
-  {const ord=['Summary','Outward Supplies Table','3.1 Outward','Inward Supplies Table','4 ITC','6.1 Payment','Checks'];wb.SheetNames=[...ord.filter(n=>wb.SheetNames.includes(n)),...wb.SheetNames.filter(n=>!ord.includes(n))];}
+  {const ord=['Summary','Outward Supplies Table','3.1 Outward','Inward Supplies Table','Inwards Custom Table','4 ITC','6.1 Payment','Checks'];wb.SheetNames=[...ord.filter(n=>wb.SheetNames.includes(n)),...wb.SheetNames.filter(n=>!ord.includes(n))];}
   return await styleBook(XLSX.write(wb,{type:'array',bookType:'xlsx'}),wb.SheetNames,sty);}
 /* Same look for the line-by-line sheets: header row, bordered cells, numbers with 2 decimals, shaded total rows.
    o (optional): hdr = header rows, skip = rows left alone, txt = columns always shown as text/plain, int = whole-number columns, tot(r,ws) = is row r a total row */
@@ -858,7 +960,7 @@ function flatStyle(ws,name,sty,o){
   const rows=[];hdr.forEach(r=>{rows[r]={hpt:32};});ws['!rows']=rows;sty[name]=m;
 }
 /* Macro sheets: Outward Supplies Table and Inward Supplies Table (month-wise, one block per GSTIN and financial year) */
-let OUTDV='';let INWARD=null;
+let OUTDV='';let INDV='';let INWARD=null;
 /* Inward Supplies Table: written in the layout of the reference workbook (Aptos Narrow 11, six blocks A | B 4B1 | B 4B2 | C | 4D1 | 4D2) */
 async function inwardSheet(z,names){
   const inw=INWARD;INWARD=null;if(!inw)return;
@@ -950,6 +1052,34 @@ function macroSheets(wb,sty){
   });
   if(!groups.length)O.put(['No monthly returns found.'],[]);
   fin('Outward Supplies Table',O,[16,22,18,18,18,14]);
+  /* Inwards Custom Table: month-wise Table 4, you choose which rows make up the net ITC; reversals (B) are shown negative */
+  {const IC=B(),ICN=6;IC.fm=[];INDV='';
+  const sh4=wb.Sheets['4 ITC'],n4=sh4&&sh4['!ref']?XLSX.utils.decode_range(sh4['!ref']).e.r+1:2,R4=c=>"'4 ITC'!$"+c+'$2:$'+c+'$'+n4;
+  /* [description starts with, label, sign, default Yes, key in return] */
+  const IN=[['A(1)*','A(1) Import of goods',1,1,'A1'],['A(2)*','A(2) Import of services',1,1,'A2'],['A(3)*','A(3) Inward supplies liable to reverse charge (other than 1 & 2)',1,1,'A3'],['A(4)*','A(4) Inward supplies from ISD',1,1,'A4'],['A(5)*','A(5) All other ITC',1,1,'A5'],
+    ['B(1)*','B(1) ITC reversed - rules 38, 42, 43 and section 17(5) (shown negative)',-1,1,'B1'],['B(2)*','B(2) ITC reversed - others (shown negative)',-1,1,'B2'],
+    ['D(1)*','D(1) ITC reclaimed which was reversed under 4(B)(2) (added)',1,0,'D1'],['D(2)*','D(2) Ineligible ITC under section 16(4) & PoS rules (shown negative)',-1,0,'D2']];
+  let q=IC.put(['Inwards Custom Table'],['title'],24);IC.span(q,0,ICN-1,'title');
+  q=IC.put(['Month-wise Table 4 (ITC). The table adds up the Table 4 rows marked "Yes" in the yellow cells below (default: A(1) to A(5) less the B(1) and B(2) reversals = net ITC). ITC reversals (B) and ineligible ITC (D(2)) are taken as NEGATIVE; D(1) reclaimed ITC is added. Change a yellow cell to Yes / No and the whole table recalculates from the 4 ITC sheet. A quarterly (QRMP) return is shown against the last month of its quarter. A month with no return is shown as RM (return missing). Returns in the old format give only total A and B, so the A(1) to A(5) rows are not available for those months.'],['note'],84);IC.span(q,0,ICN-1,'note');
+  IC.put([],[]);
+  q=IC.put(['Select the Table 4 rows this table adds up'],['meta'],20);IC.span(q,0,ICN-1,'meta');
+  const isr=IN.map(d=>{const r=IC.put([d[1],'','','','',d[3]?'Yes':'No'],['mon','mon','mon','mon','mon','sel']);IC.span(r,0,4,'mon');return r;});
+  INDV='F'+(isr[0]+1)+':F'+(isr[isr.length-1]+1);IC.put([],[]);
+  groups.forEach(g=>{
+    q=IC.put(['GSTIN: '+(g.gstin||'-')+'     |     Financial year: '+(g.year||'-')],['meta'],20);IC.span(q,0,ICN-1,'meta');
+    IC.put(['Month','Integrated Tax','Central Tax','State Tax','Cess','Net ITC (all four)'],Array(ICN).fill('hdr'),30);
+    const tot=Array(5).fill(0),fr=IC.rows.length;
+    FYO.forEach(m=>{const r=g.byM[m],miss=!r&&!covQ(g,m);let v;
+      if(miss)v=Array(5).fill('RM');
+      else{const a=[0,0,0,0];if(r)IN.forEach(d=>{if(d[3]&&r.R.t4[d[4]])for(let i=0;i<4;i++)a[i]+=d[2]*(r.R.t4[d[4]][i]||0);});v=[...a.map(rd),rd(a.reduce((x,y)=>x+y,0))];}
+      v.forEach((x,i)=>{if(typeof x==='number')tot[i]+=x;});
+      const ri=IC.put([m+(r&&r.R.h.qtr?' ('+r.R.h.qtr+' quarter)':''),...v],['mon',...v.map(x=>'num')]);
+      if(r){const h=r.R.h;['F','G','H','I'].forEach((col,j)=>{IC.fm.push({r:ri,c:j+1,f:IN.map((d,i)=>'($F$'+(isr[i]+1)+'="Yes")*('+d[2]+')*SUMIFS('+R4(col)+','+R4('A')+','+qs(h.gstin)+','+R4('B')+','+qs(h.year)+','+R4('C')+','+qs(qPL(h))+','+R4('D')+','+qs(r.status)+','+R4('E')+','+qs(d[0])+')').join('+')});});
+        IC.fm.push({r:ri,c:5,f:'SUM(B'+(ri+1)+':E'+(ri+1)+')'});}});
+    const lr=IC.rows.length-1,gt=IC.put(['Grand Total',...tot.map(rd)],['totl',...Array(5).fill('totn')]);for(let c=1;c<=5;c++)IC.fm.push({r:gt,c,f:'SUM('+cl(c)+(fr+1)+':'+cl(c)+(lr+1)+')'});
+    IC.put([],[]);IC.put([],[]);});
+  if(!groups.length)IC.put(['No monthly returns found.'],[]);
+  fin('Inwards Custom Table',IC,[16,22,18,18,14,20]);}
   /* Inward Supplies Table: figures are collected here; styleBook writes the sheet in the reference layout */
   const unitTxt=(typeof $==='function'&&$('unit')&&$('unit').value||'').trim(),z4=[0,0,0,0],nz=x=>x?sum([x],4):z4;
   INWARD={groups:groups.map(g=>{const any=Object.values(g.byM)[0];
@@ -1001,7 +1131,7 @@ async function styleBook(buf,names,sty){
         const body=Object.keys(rows).sort((p,q)=>p-q).map(rn=>'<row'+rows[rn].attrs+'>'+rows[rn].cells.sort((p,q)=>p.c-q.c).map(c=>c.x).join('')+'</row>').join('');
         x=sd[1]!==undefined?x.replace(sd[0],'<sheetData>'+body+'</sheetData>'):x.replace('<sheetData/>','<sheetData>'+body+'</sheetData>');
       }
-      if(nm==='Outward Supplies Table'&&OUTDV){const dv='<dataValidations count="1"><dataValidation type="list" allowBlank="0" showInputMessage="1" showErrorMessage="1" errorTitle="Yes / No" error="Choose Yes or No" promptTitle="Include in the table?" prompt="Yes = this 3.1 row is added into the table" sqref="'+OUTDV+'"><formula1>"Yes,No"</formula1></dataValidation></dataValidations>';
+      const dvr=nm==='Outward Supplies Table'?OUTDV:(nm==='Inwards Custom Table'?INDV:'');if(dvr){const dv='<dataValidations count="1"><dataValidation type="list" allowBlank="0" showInputMessage="1" showErrorMessage="1" errorTitle="Yes / No" error="Choose Yes or No" promptTitle="Include in the table?" prompt="Yes = this row is included in the table" sqref="'+dvr+'"><formula1>"Yes,No"</formula1></dataValidation></dataValidations>';
         x=x.includes('</mergeCells>')?x.replace('</mergeCells>','</mergeCells>'+dv):x.replace(/<ignoredErrors|<pageMargins|<\/worksheet>/,q=>dv+q);}
       z.file(fp,x);}
     try{await inwardSheet(z,names);}catch(e){console.error('Inward sheet',e);}
@@ -1234,7 +1364,7 @@ function render2(rs){
   $('tb2').innerHTML='<tr>'+['File','Part','Month','B2B','B2B-CDNR','B2BA','ISD','Other sheets','Net taxable value','Checks'].map(x=>`<th>${x}</th>`).join('')+'</tr>'+rs.map(r=>{const c=[...r.issues,...r.warn].join('; ')||'OK',cl=r.issues.length?'er':(r.warn.length?'wn':'ok');
     if(r.sumOnly)return `<tr><td>${r.name}</td><td>Summary</td><td>${mlab(r)}</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="${cl}">${c==='OK'?'OK - ITC summary, used for the tie-out':c}</td></tr>`;
     return `<tr><td>${r.name}</td><td>${r.part==null?'':r.part}</td><td>${mlab(r)}</td><td class="n">${cn(r,'B2B')}</td><td class="n">${cn(r,'B2B-CDNR')}</td><td class="n">${cn(r,'B2BA')}</td><td class="n">${cn(r,'ISD')}</td><td class="n">${nother(r)}</td><td class="n">${fmt(r.netv)}</td><td class="${cl}">${c}</td></tr>`;}).join('');
-  $('dl2').innerHTML=Object.keys(G2).map(k=>`<button class="pri" data-g="${k}">Download Excel - ${k} (${G2[k].nm} months)</button>`).join('');
+  $('dl2').innerHTML=(Object.keys(G2).length>1?`<button class="pri" data-all="1">Download all ${Object.keys(G2).length} as ZIP – separate Excel per GSTIN</button>`:'')+Object.keys(G2).map(k=>`<button class="pri" data-g="${k}">Download Excel - ${k} (${G2[k].nm} months)</button>`).join('');
   $('msg2').textContent='';$('res2').classList.remove('hide');}
 const colL=n=>{let s='';n++;while(n>0){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26);}return s;};
 const xe=s=>String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -1336,7 +1466,18 @@ async function wb2(g){
   g.ties.forEach(q=>q.tie.forEach(t=>tie.push([q.src+(q.n>1?' (vs '+q.n+' files)':''),q.lab,t.nm,...t.sh.map(r2),...t.su.map(r2),...t.d.map(r2),t.bad?'MISMATCH':'OK'])));
   sheets.push({name:'Tie-out',rows:tie,wd:[44,16,34,14,14,14,12,16,14,14,12,16,12,12,12,12],freeze:1,filter:[0,tie.length-1],heights:{0:30},style:(r,c,v)=>r===0?3:c>=3&&c<=14?6:(c===15&&v==='MISMATCH'?7:5)});
   return buildXlsx(sheets);}
-$('dl2').onclick=async e=>{const g=e.target.dataset&&e.target.dataset.g;if(g)try{$('msg2').textContent='Building workbook…';save2('GSTR_2b_'+g+'_FY'+G2[g].fy+'.xlsx',await wb2(G2[g]));}catch(x){$('msg2').textContent='Error: '+x.message;}};
+async function zipEach(keys,build,msg){const z=new JSZip(),used=new Set(),fail=[];
+  for(let i=0;i<keys.length;i++){msg.textContent='Building Excel '+(i+1)+' of '+keys.length+'\u2026';await new Promise(r=>setTimeout(r));
+    try{const f=await build(keys[i]);z.file(zipName1(f.name,used),f.data);}catch(e){fail.push(f_label(keys[i])+': '+(e&&e.message||e));}}
+  if(!used.size)throw new Error('No Excel could be created. '+fail.join('; '));
+  if(fail.length)z.file('_Not_created.txt',fail.join('\r\n'));
+  return {blob:await z.generateAsync({type:'blob',compression:'DEFLATE'}),n:used.size,fail};}
+const f_label=k=>String(k).replace(/\|/g,' FY');
+$('dl2').onclick=async e=>{const t=e.target;if(t.dataset&&t.dataset.all){t.disabled=true;try{
+      const r=await zipEach(Object.keys(G2),async k=>({name:'GSTR_2b_'+k+'_FY'+G2[k].fy+'.xlsx',data:await wb2(G2[k])}),$('msg2'));
+      await save2('GSTR_2B_'+r.n+'GSTINs_Excel_Files.zip',r.blob);if(r.fail.length)$('msg2').textContent+=' Not created for '+r.fail.join('; ');
+    }catch(x){$('msg2').textContent='Error: '+x.message;}finally{t.disabled=false;}return;}
+  const g=e.target.dataset&&e.target.dataset.g;if(g)try{$('msg2').textContent='Building workbook…';save2('GSTR_2b_'+g+'_FY'+G2[g].fy+'.xlsx',await wb2(G2[g]));}catch(x){$('msg2').textContent='Error: '+x.message;}};
 $('c2on').onchange=()=>{$('c2sub').style.opacity=$('c2on').checked?1:.5;};
 $('gb').onchange=e=>run2([...e.target.files]);
 const d2=$('drop2');regPaste(d2,files=>run2(files));['dragenter','dragover'].forEach(e=>d2.addEventListener(e,x=>{x.preventDefault();d2.classList.add('over');}));
@@ -1475,7 +1616,7 @@ function render8(){
     tr.push(`<tr><td>${esc(f.name)}</td><td>${esc(f.gstin)}</td><td>${esc(f.fy)}</td><td class="n">${cn('B2B')}</td><td class="n">${cn('B2B-CDNR')}</td><td class="n">${cn('ECO')}</td><td class="n">${cn('B2BA')+cn('B2B-CDNRA')+cn('ECOA')}</td><td class="n">${k?fmt(k.itc):''}</td><td class="${cl}">${esc(iss.join('; ')||'OK')}</td></tr>`);});});
   $('stats8').innerHTML=`<div><b>${files}</b><span>files read</span></div><div><b>${ks.length}</b><span>GSTIN / FY</span></div><div><b>${rowsT}</b><span>rows in the Conso</span></div><div><b class="${warn?'wn':''}">${warn}</b><span>with a note</span></div><div><b class="${bad?'er':'ok'}">${bad}</b><span>need checking</span></div>`;
   $('tb8').innerHTML='<tr>'+['File','GSTIN','FY','B2B','B2B-CDNR','ECO','Amendment rows','ITC considered (8A total)','Checks'].map(x=>`<th>${x}</th>`).join('')+'</tr>'+tr.join('');
-  $('dl8').innerHTML=ks.map(key=>`<button class="pri" data-g="${key}">Download Excel - ${esc(G8[key].gstin)} (FY ${esc(G8[key].fy)})${G8[key].sfx?' - '+esc(G8[key].file.name):''}</button>`).join('');$('res8').classList.remove('hide');}
+  $('dl8').innerHTML=(ks.length>1?`<button class="pri" data-all="1">Download all ${ks.length} as ZIP – separate Excel files</button>`:'')+ks.map(key=>`<button class="pri" data-g="${key}">Download Excel - ${esc(G8[key].gstin)} (FY ${esc(G8[key].fy)})${G8[key].sfx?' - '+esc(G8[key].file.name):''}</button>`).join('');$('res8').classList.remove('hide');}
 async function run8(files){
   const T=$('ptxt8');T.textContent='Reading files\u2026';const items=[];
   try{for(const f of files){
@@ -1492,7 +1633,11 @@ async function run8(files){
       fs.slice(1).forEach(f=>f.warn.push('Identical copy of '+use.name+' - ignored, counted once'));
       if(order.length>1)fs.forEach(f=>f.warn.push('Another file for this GSTIN and FY has different content ('+order.length+' versions) - each is kept as its own workbook, nothing is merged'));});}
   T.textContent='Done';render8();$('msg8').textContent='';}
-$('dl8').onclick=async e=>{const k=e.target.dataset&&e.target.dataset.g;if(!k)return;try{$('msg8').textContent='Building workbook\u2026';const g=G8[k],r=wb8(g,opt8());if(!r.c.out.length){$('msg8').textContent='Nothing to export - no rows were read from this file. See the Checks column in the table above.';return;}
+$('dl8').onclick=async e=>{const t=e.target;if(t.dataset&&t.dataset.all){t.disabled=true;try{const o=opt8();
+      const r=await zipEach(Object.keys(G8),async k=>{const g=G8[k],w=wb8(g,o);if(!w.c.out.length)throw new Error('no rows were read');return {name:'GSTR_8A_Conso_'+g.gstin+'_FY'+g.fy+(g.sfx||'')+'.xlsx',data:await buildXlsx(w.sheets)};},$('msg8'));
+      await save8('GSTR_8A_Conso_'+r.n+'_Excel_Files.zip',r.blob);if(r.fail.length)$('msg8').textContent+=' Not created for '+r.fail.join('; ');
+    }catch(x){$('msg8').textContent='Error: '+x.message;}finally{t.disabled=false;}return;}
+  const k=e.target.dataset&&e.target.dataset.g;if(!k)return;try{$('msg8').textContent='Building workbook\u2026';const g=G8[k],r=wb8(g,opt8());if(!r.c.out.length){$('msg8').textContent='Nothing to export - no rows were read from this file. See the Checks column in the table above.';return;}
   await save8('GSTR_8A_Conso_'+g.gstin+'_FY'+g.fy+(g.sfx||'')+'.xlsx',await buildXlsx(r.sheets));}catch(x){$('msg8').textContent='Error: '+x.message;}};
 async function save8(name,data){const m=$('msg8');let d=null;try{d=typeof claude!=='undefined'?await claude.use('downloads'):null;}catch(e){}
   try{if(d)await d.save({filename:name,data});else dl(name,data);m.textContent='Saved '+name;}catch(e){m.textContent=e&&e.code==='declined'?'Download cancelled.':'Could not save: '+(e&&e.message||e);}}
@@ -1776,7 +1921,7 @@ const MODES={
     try{return cons?await G1.styleGroupRow(out,cons.name,cons.gs,JSZip):out;}catch(e){console.warn('Heading borders skipped:',e);return out;}}},
  g3:{label:'GSTR-3B',
   sub:'Drop a folder or ZIP of returns. Mixed GSTR-1 / GSTR-3B files, many GSTINs and ZIPs inside ZIPs are fine: only GSTR-3B is picked up, and you choose which GSTIN to download first.',
-  foot:"Excel sheets: Summary · 3.1 Outward · 4 ITC · 6.1 Payment · Checks · Outward Supplies Table · Inward Supplies Table. Each return's ITC arithmetic (A − B = C) is verified automatically.",
+  foot:"Excel sheets: Summary · 3.1 Outward · 4 ITC · 6.1 Payment · Checks · Outward Supplies Table · Inward Supplies Table · Inwards Custom Table. Each return's ITC arithmetic (A − B = C) is verified automatically.",
   parse:G3.parseReturn,check:G3.crossCheck,
   rec:(it,R,status)=>({path:it.path,buf:it.buf,R,status}),
   err:(it,e)=>({path:it.path,buf:it.buf,R:{h:{},t31:[],t4:{},t61:[],issues:['Could not read PDF: '+e.message],warn:[]},status:'ERROR'}),
@@ -1852,6 +1997,7 @@ function render(){
   const bad=recs.filter(r=>r.R.issues.length).length,warn=recs.filter(r=>!r.R.issues.length&&r.R.warn.length).length,dr=recs.filter(r=>r.status!=='FILED').length;
   $('stats').innerHTML=`<div><b>${recs.length}</b><span>PDFs read</span></div><div><b class="${bad?'er':'ok'}">${recs.length-bad}</b><span>fully verified</span></div><div><b class="${warn?'wn':''}">${warn}</b><span>with a note</span></div><div><b class="${bad?'er':''}">${bad}</b><span>need checking</span></div><div><b class="${dr?'wn':''}">${dr}</b><span>draft / not filed</span></div>`;
   $('tb').innerHTML=M.table();M.after();gPanel();$('res').classList.remove('hide');}
+function zipName1(name,used){let n=name,c=2;while(used.has(n.toLowerCase()))n=name.replace(/(\.xlsx)$/i,'_'+(c++)+'$1');used.add(n.toLowerCase());return n;}
 async function withG(gs,fn){const keep=recs;if(gs)recs=keep.filter(r=>gs.includes(r.R.h.gstin));try{return await fn();}finally{recs=keep;}}
 async function dlX(gs){const M=MODES[MODE];if(!M)return;if(gs&&!gs.length){$('msg').textContent='Tick at least one GSTIN first.';return;}
   try{await withG(gs,async()=>save(M.xlsxName(),await M.workbook()));}catch(e){$('msg').textContent='Error: '+e.message;}}
@@ -1876,7 +2022,7 @@ function selG(){const p=$('gpanel');if(p.classList.contains('hide'))return null;
 function gPanel(){
   const on=MODE==='g1'||MODE==='g3'||MODE==='rc'||MODE==='rs',srt=MODE!=='rc'&&MODE!=='rs',p=$('gpanel');$('dsort').classList.toggle('hide',!(on&&srt));$('dxz').classList.add('hide');
   if(!on){p.classList.add('hide');$('dx').textContent='Download Excel';return;}
-  const L=gList();$('dx').textContent='Download Excel – ticked GSTINs (one file)';if((MODE==='rc'||MODE==='rs')&&L.length>1)$('dxz').classList.remove('hide');
+  const L=gList();$('dx').textContent='Download Excel – ticked GSTINs (one file)';if(L.length>1)$('dxz').classList.remove('hide');
   if(!L.length){p.classList.add('hide');return;}
   p.classList.remove('hide');
   p.innerHTML='<div class="sub" style="margin:12px 0 6px"><b>GSTINs found</b> – download any one first with its own buttons, or tick several and use the buttons below. <a href="#" data-act="all">tick all</a> · <a href="#" data-act="none">tick none</a></div><div class="tw" style="max-height:280px"><table><tr><th></th><th>GSTIN</th><th>Name</th><th>Months</th><th>Checks</th><th>Download</th></tr>'+L.map(e=>`<tr><td><input type="checkbox" class="gsel" data-g="${e.g}" checked></td><td>${e.g}</td><td>${esc(e.name)}</td><td class="n">${e.mo.size}</td><td class="${e.bad?'er':'ok'}">${e.bad?e.bad+' need checking':'OK'}</td><td><button data-act="x" data-g="${e.g}">Excel</button>${srt?` <button data-act="s" data-g="${e.g}">Sorted PDFs</button>`:''}</td></tr>`).join('')+'</table></div>';
@@ -1885,11 +2031,24 @@ $('gpanel').addEventListener('click',e=>{const a=e.target.closest('[data-act]');
   if(t==='all'||t==='none'){e.preventDefault();$('gpanel').querySelectorAll('.gsel').forEach(c=>c.checked=t==='all');return;}
   if(t==='x')dlX([a.dataset.g]);if(t==='s')dlSort([a.dataset.g]);});
 $('dx').onclick=()=>dlX(selG());
-$('dxz').onclick=async()=>{const M=MODES[MODE];if(!M)return;const gs=selG()||gList().map(e=>e.g);if(!gs.length){$('msg').textContent='Tick at least one GSTIN first.';return;}
-  $('msg').textContent='Building '+gs.length+' Excel file(s)…';
-  try{const z=new JSZip();for(const g of gs){await withG([g],async()=>{z.file(M.xlsxName(),await M.workbook());});}
-    const blob=await z.generateAsync({type:'blob',compression:'DEFLATE'});await save((M.zipName||'GST_Reco_')+gs.length+'GSTINs_Excel_Files.zip',blob);$('msg').textContent='Saved '+gs.length+' Excel files in one ZIP.';}
-  catch(e){$('msg').textContent='Error: '+(e&&e.message||e);}};
+$('dxz').onclick=async()=>{const M=MODES[MODE];if(!M)return;const gs=selG()||gList().map(e=>e.g),m=$('msg'),btn=$('dxz');if(!gs.length){m.textContent='Tick at least one GSTIN first.';return;}
+  btn.disabled=true;
+  const mode=MODE,typed=$('ent').value,auto=typed===G3.suggestEntity(),noG=recs.filter(r=>!r.R.h.gstin).length;
+  try{const z=new JSZip(),used=new Set(),fail=[];
+    for(let i=0;i<gs.length;i++){const g=gs[i];m.textContent='Building Excel '+(i+1)+' of '+gs.length+' ('+g+')…';await new Promise(r=>setTimeout(r));
+      if(MODE!==mode)return;
+      /* an untouched entity name is worked out per GSTIN, so different companies get their own names */
+      try{await withG([g],async()=>{if(auto)$('ent').value=G3.suggestEntity();z.file(zipName1(M.xlsxName(),used),await M.workbook());});}
+      catch(e){fail.push(g+': '+(e&&e.message||e));}
+      finally{$('ent').value=typed;}}
+    const n=used.size;if(!n)throw new Error('No Excel could be created. '+fail.join('; '));
+    if(fail.length)z.file('_Not_created.txt',fail.join('\r\n'));
+    const blob=await z.generateAsync({type:'blob',compression:'DEFLATE'}),lab={g1:'GSTR1_',g3:'GSTR3B_'}[mode]||M.zipName||'GST_Reco_';
+    await save(lab+n+'GSTINs_Excel_Files.zip',blob);
+    if(fail.length)m.textContent+=' Not created for '+fail.join('; ')+'.';
+    if(noG)m.textContent+=' '+noG+' PDF(s) with no readable GSTIN are not in any Excel.';
+  }catch(e){m.textContent='Error: '+(e&&e.message||e);}
+  finally{btn.disabled=false;}};
 $('dsort').onclick=()=>dlSort(selG());
 $('dz').onclick=async()=>{const M=MODES[MODE];if(M&&M.zip){const gs=selG();if(gs&&!gs.length){$('msg').textContent='Tick at least one GSTIN first.';return;}await withG(gs,async()=>M.zip());}};
 const drop=$('drop');
@@ -2553,6 +2712,9 @@ function render(){
   $('ft9').innerHTML='<tr><th>File</th><th>Return</th><th>GSTIN</th><th>FY</th><th>Period</th><th>Status</th></tr>'+FILES.map(f=>`<tr><td>${esc(f.name)}</td><td>${f.type?TYPE_NAME[f.type]:''}</td><td>${esc(f.gstin||'')}</td><td>${esc(f.fy||'')}</td><td>${esc(f.consolidated?'Consolidated':f.period||'')}</td><td class="${f.status==='Read'?'ok':/warning|Duplicate|Ignored/.test(f.status)?'wn':'er'}">${esc(f.status)}${f.warn.length?'<br><span class="wn">'+f.warn.map(esc).join('<br>')+'</span>':''}</td></tr>`).join('');
   $('groups9').innerHTML='';
   if(!GROUPS.length){$('groups9').innerHTML='<div class="card er">No usable GSTR-1, GSTR-3B or GSTR-9 PDF was found.</div>';return;}
+  if(GROUPS.length>1){const a=document.createElement('div');a.className='card';
+    a.innerHTML=`<button class="pri" id="x9all">Download all ${GROUPS.length} as ZIP – separate Excel files</button><div class="msg" id="x9am"></div>`;
+    $('groups9').appendChild(a);$('x9all').onclick=zip9;}
   GROUPS.forEach((g,gi)=>{
     const d=document.createElement('div');d.className='card';
     d.innerHTML=`<div class="chips">${['1','3B','9'].map(t=>`<span class="${g.files[t].length?'ok':'wn'}">${TYPE_NAME[t]}: ${g.files[t].length?(g.files[t][0].consolidated?'consolidated':g.files[t].length+' file'+(g.files[t].length>1?'s':'')):'missing'}</span>`).join('')}</div>
@@ -2560,10 +2722,22 @@ function render(){
     <button class="pri" id="x9dl${gi}">Download Excel</button></div><div class="msg" id="x9gm${gi}"></div>
     <div class="tw"><table>${preview(g)}</table></div>`;
     $('groups9').appendChild(d);
-    $('x9dl'+gi).onclick=async()=>{const meta={name:$('x9nm'+gi).value,gstin:$('x9gs'+gi).value,label:$('x9lb'+gi).value};
-      const blob=await buildXlsx(g,meta);await save(`1_vs_3B_vs_9_${g.gstin}_${(g.fy||'').replace(/\W/g,'')}.xlsx`,blob,$('x9gm'+gi));};
+    $('x9dl'+gi).onclick=async()=>{const f=await file9(g,gi);await save(f.name,f.data,$('x9gm'+gi));};
   });
 }
+/* one group's workbook, using the name / GSTIN / label boxes on its card */
+async function file9(g,gi){const meta={name:$('x9nm'+gi).value,gstin:$('x9gs'+gi).value,label:$('x9lb'+gi).value};
+  return {name:`1_vs_3B_vs_9_${g.gstin}_${(g.fy||'').replace(/\W/g,'')}.xlsx`,data:await buildXlsx(g,meta)};}
+async function zip9(){const m=$('x9am'),btn=$('x9all'),list=GROUPS.slice();btn.disabled=true;
+  try{const z=new JSZip(),used=new Set(),fail=[];
+    for(let i=0;i<list.length;i++){m.textContent='Building Excel '+(i+1)+' of '+list.length+'…';await new Promise(r=>setTimeout(r));
+      try{const f=await file9(list[i],i);let n=f.name,c=2;while(used.has(n.toLowerCase()))n=f.name.replace(/(\.xlsx)$/,'_'+(c++)+'$1');used.add(n.toLowerCase());z.file(n,f.data);}
+      catch(e){fail.push(list[i].gstin+': '+(e&&e.message||e));}}
+    if(!used.size)throw new Error('No Excel could be created. '+fail.join('; '));
+    if(fail.length)z.file('_Not_created.txt',fail.join('\r\n'));
+    await save(`1_vs_3B_vs_9_${used.size}_Excel_Files.zip`,await z.generateAsync({type:'blob',compression:'DEFLATE'}),m);
+    if(fail.length)m.textContent+=' Not created for '+fail.join('; ');
+  }catch(e){m.textContent='Error: '+(e&&e.message||e);}finally{btn.disabled=false;}}
 /* ===== inputs ===== */
 async function take(files){try{await run(await collect(files));}catch(e){$('msg9').textContent='Error: '+(e&&e.message||e);}}
 $('n91').onchange=e=>take([...e.target.files]);$('n92').onchange=e=>take([...e.target.files]);
@@ -2576,4 +2750,5 @@ dz.addEventListener('drop',async e=>{const out=[];const its=[...(e.dataTransfer.
 
 return {};
 })();
-</script><div class="credit">Made by Yash Goel</div></body></html>
+</script><div class="credit">Made by Yash Goel</div><script>(function(){var r=document.documentElement,b=document.getElementById('thm');function ap(t){r.setAttribute('data-theme',t);if(b)b.textContent=t==='dark'?'\u2600 Light':'\u263E Dark';}var t='dark';try{t=localStorage.getItem('gstTheme')||'dark';}catch(e){}ap(t);if(b)b.onclick=function(){t=t==='dark'?'light':'dark';ap(t);try{localStorage.setItem('gstTheme',t);}catch(e){}};})();</script>
+</body></html>
