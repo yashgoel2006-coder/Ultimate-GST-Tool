@@ -5,11 +5,12 @@
 <script type="module">try{const p=await import("https://cdn.jsdelivr.net/npm/pdfjs-dist@5.6.205/build/pdf.min.mjs");p.GlobalWorkerOptions.workerSrc="https://cdn.jsdelivr.net/npm/pdfjs-dist@5.6.205/build/pdf.worker.min.mjs";window.pdfjsLib=p;}catch(e){window.pdfErr=e.message}window.dispatchEvent(new Event("pdfready"));</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#050a1f;--card:#0b1330;--tx:#e8ecf2;--mut:#98a2c3;--ln:#1f2d57;--ac:#5aa2ff;--ac2:#22d3ee;--ok:#4cc47a;--wn:#f0a24a;--er:#ff6b72;--navy:#002060;--glow:rgba(90,162,255,.16);--shadow:0 8px 28px rgba(0,0,0,.35)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-:root[data-theme="light"] body{background:linear-gradient(135deg,#eef2f9,#dbeafe 55%,#cffafe)!important;background-attachment:fixed}
-:root[data-theme="light"]{color-scheme:light;--bg:#eef2f9;--card:#fff;--tx:#1b2430;--mut:#5b6678;--ln:#d5dce8;--ac:#1d6fd8;--ac2:#0891b2;--ok:#177a3c;--wn:#b45309;--er:#c0262d;--glow:rgba(29,111,216,.12);--shadow:0 6px 22px rgba(30,50,90,.10)}
+:root[data-theme="light"] body{background:linear-gradient(135deg,#d3e4ff,#b2cffb 55%,#98c8f4)!important;background-attachment:fixed}
+:root[data-theme="light"]{color-scheme:light;--bg:#d3e4ff;--card:#f3f8ff;--tx:#0c1f45;--mut:#314d77;--ln:#a6c1e8;--ac:#1257c7;--ac2:#0b7fc0;--ok:#177a3c;--wn:#b45309;--er:#c0262d;--glow:rgba(18,87,199,.18);--shadow:0 6px 22px rgba(20,60,130,.16)}
 
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:1000px;margin:0 auto;padding:20px 16px 40px}
@@ -117,11 +118,29 @@ body:has(#m6.sel) .banner.v6{display:flex}
 body:has(#m9.sel) .banner.v9{display:flex}
 body:has(#m2b.sel) .banner.v2b{display:flex}
 body:has(#m8a.sel) .banner.v8a{display:flex}
+body:has(#mEI.sel) .banner.vei{display:flex}
 body:has(#m5.sel) .banner.v5{display:flex}
 
 .banner svg .a{fill:var(--ac)}.banner svg .b{fill:var(--ac2)}.banner svg .w{fill:#fff;fill-opacity:.95}.banner svg .l{fill:#fff;fill-opacity:.28}.banner svg .l2{fill:#cbd5e1}
 .banner svg .ta{fill:var(--ac)}.banner svg .tb{fill:var(--ac2)}
 .banner svg .st{stroke:var(--ac2);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.banner svg .st2{stroke:var(--ac2);stroke-width:3;stroke-dasharray:4 5;stroke-linecap:round}
+
+/* ---- HSN Verification mode ---- */
+#mH{--mc:#f59e0b}:root[data-theme="light"] #mH{--mc:#d97706}
+body:has(#mH.sel){--ac:#f59e0b;--ac2:#ef4444;--onac:#fff;--glow:color-mix(in srgb,#f59e0b 18%,transparent)}
+:root[data-theme="light"] body:has(#mH.sel){--ac:#d97706;--ac2:#dc2626;--onac:#fff;--glow:color-mix(in srgb,#d97706 14%,transparent)}
+#pH textarea,#pH select,#pH input[type=text],#pH input[type=number]{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--card);color:var(--tx)}
+#pH textarea{min-height:96px;font-family:Consolas,monospace;font-size:13px}
+#pH small,#pH .hx-hint{color:var(--mut);font-size:13px}
+#pH code{font-size:12px}
+#pH .hx-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}#pH .hx-row>*{flex:0 0 auto;width:auto}
+#pH .hx-drop{border:2px dashed var(--ln);border-radius:12px;padding:18px;text-align:center;color:var(--mut);margin-top:10px;transition:.15s}
+#pH .hx-drop.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 8%,transparent)}
+#pH td select{padding:3px 5px;font-size:13px;width:auto}
+#pH .hx-x{border:0;background:none;color:var(--er);padding:0 6px;font-size:16px}
+#pH pre{background:#0a1226;color:#cfe3e3;padding:10px;border-radius:8px;max-height:190px;overflow:auto;font-size:12.5px;white-space:pre-wrap;margin:10px 0 0}
+#pH .hx-dl a{display:inline-block;margin:8px 8px 0 0;padding:9px 14px;background:var(--ac);color:var(--onac,#fff);border-radius:8px;text-decoration:none}
+#pH .hx-g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}@media(max-width:760px){#pH .hx-g2{grid-template-columns:1fr}}
 
 </style></head><body><main>
 <div class="hero"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20L19 6"/><circle cx="7" cy="7" r="2.4"/><circle cx="17" cy="17" r="2.4"/></svg></div><h1>GST Tool</h1><button id="thm" type="button" title="Switch light / dark">☀ Light</button></div>
@@ -140,10 +159,11 @@ body:has(#m5.sel) .banner.v5{display:flex}
 <div class="banner vx v1"><div class="bt"><b>GSTR-1: every table on its own sheet</b><span>Outward supplies come out as a Summary, a Consolidated sheet and one sheet per table.</span></div><svg viewBox="0 0 520 170" role="img" aria-label="GSTR-1: every table on its own sheet"><g transform="rotate(-6 70 82)"><rect x="30" y="32" width="80" height="102" rx="9" class="w"/><rect x="40" y="44" width="34" height="8" rx="3" class="a"/><rect x="40" y="62" width="58" height="5" rx="2.5" class="l2"/><rect x="40" y="74" width="50" height="5" rx="2.5" class="l2"/><rect x="40" y="86" width="56" height="5" rx="2.5" class="l2"/><text x="40" y="120" font-size="12" font-weight="700" class="ta" font-family="sans-serif">GSTR-1</text></g><path d="M130 85h60M176 70l16 15-16 15" class="st" fill="none"/><rect x="210" y="24" width="190" height="130" rx="14" class="a"/><rect x="210" y="24" width="190" height="26" rx="14" class="l"/><text x="224" y="42" font-size="13" font-weight="700" fill="#fff" font-family="sans-serif">GSTR-1 workbook</text><rect x="222" y="64" width="49" height="11" rx="3" class="l"/><rect x="277" y="64" width="49" height="11" rx="3" class="l"/><rect x="332" y="64" width="49" height="11" rx="3" class="l"/><rect x="222" y="82" width="49" height="11" rx="3" class="l"/><rect x="277" y="82" width="49" height="11" rx="3" class="l"/><rect x="332" y="82" width="49" height="11" rx="3" class="l"/><rect x="222" y="100" width="49" height="11" rx="3" class="l"/><rect x="277" y="100" width="49" height="11" rx="3" class="l"/><rect x="332" y="100" width="49" height="11" rx="3" class="l"/><path d="M420 120l40-40M440 78h22v22" class="st" fill="none"/><circle cx="430" cy="130" r="0"/><g class="w"><rect x="412" y="34" width="70" height="22" rx="6"/></g><text x="420" y="50" font-size="11" font-weight="700" class="ta" font-family="sans-serif">Outward</text></svg></div>
 <div class="banner vx v3"><div class="bt"><b>GSTR-3B: Table 3.1, 4 ITC and 6.1 in one file</b><span>Monthly returns in, a Summary, ITC, payment checks and your custom tables out.</span></div><svg viewBox="0 0 520 170" role="img" aria-label="GSTR-3B: Table 3.1, 4 ITC and 6.1 in one file"><g transform="rotate(-5 68 80)"><rect x="28" y="30" width="80" height="102" rx="9" class="w"/><rect x="38" y="42" width="34" height="8" rx="3" class="a"/><rect x="38" y="60" width="58" height="5" rx="2.5" class="l2"/><rect x="38" y="72" width="50" height="5" rx="2.5" class="l2"/><rect x="38" y="84" width="56" height="5" rx="2.5" class="l2"/><text x="38" y="118" font-size="12" font-weight="700" class="ta" font-family="sans-serif">GSTR-3B</text></g><g transform="rotate(5 110 90)"><rect x="70" y="40" width="80" height="102" rx="9" class="w"/><rect x="80" y="52" width="34" height="8" rx="3" class="b"/><rect x="80" y="70" width="58" height="5" rx="2.5" class="l2"/><rect x="80" y="82" width="50" height="5" rx="2.5" class="l2"/><rect x="80" y="94" width="56" height="5" rx="2.5" class="l2"/><text x="80" y="128" font-size="12" font-weight="700" class="tb" font-family="sans-serif">3B</text></g><path d="M176 85h50M212 70l16 15-16 15" class="st" fill="none"/><rect x="250" y="20" width="200" height="130" rx="14" class="a"/><rect x="250" y="20" width="200" height="26" rx="14" class="l"/><text x="264" y="38" font-size="13" font-weight="700" fill="#fff" font-family="sans-serif">GSTR-3B workbook</text><rect x="262" y="60" width="52" height="11" rx="3" class="l"/><rect x="320" y="60" width="52" height="11" rx="3" class="l"/><rect x="379" y="60" width="52" height="11" rx="3" class="l"/><rect x="262" y="78" width="52" height="11" rx="3" class="l"/><rect x="320" y="78" width="52" height="11" rx="3" class="l"/><rect x="379" y="78" width="52" height="11" rx="3" class="l"/><rect x="262" y="96" width="52" height="11" rx="3" class="l"/><rect x="320" y="96" width="52" height="11" rx="3" class="l"/><rect x="379" y="96" width="52" height="11" rx="3" class="l"/><g><rect x="266" y="118" width="14" height="20" rx="3" fill="#fff" fill-opacity=".5"/><rect x="288" y="108" width="14" height="30" rx="3" fill="#fff" fill-opacity=".7"/><rect x="310" y="98" width="14" height="40" rx="3" fill="#fff"/></g><path d="M340 128l16-18 14 10 18-24" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
 <div class="banner vx v4"><div class="bt"><b>Outwards Reco: GSTR-1 against GSTR-3B</b><span>Month-wise taxable value and tax side by side, with the difference worked out.</span></div><svg viewBox="0 0 520 170" role="img" aria-label="Outwards Reco: GSTR-1 against GSTR-3B"><g transform="rotate(-4 60 80)"><rect x="20" y="30" width="80" height="102" rx="9" class="w"/><rect x="30" y="42" width="34" height="8" rx="3" class="a"/><rect x="30" y="60" width="58" height="5" rx="2.5" class="l2"/><rect x="30" y="72" width="50" height="5" rx="2.5" class="l2"/><rect x="30" y="84" width="56" height="5" rx="2.5" class="l2"/><text x="30" y="118" font-size="12" font-weight="700" class="ta" font-family="sans-serif">GSTR-1</text></g><g transform="rotate(4 340 80)"><rect x="300" y="30" width="80" height="102" rx="9" class="w"/><rect x="310" y="42" width="34" height="8" rx="3" class="b"/><rect x="310" y="60" width="58" height="5" rx="2.5" class="l2"/><rect x="310" y="72" width="50" height="5" rx="2.5" class="l2"/><rect x="310" y="84" width="56" height="5" rx="2.5" class="l2"/><text x="310" y="118" font-size="12" font-weight="700" class="tb" font-family="sans-serif">GSTR-3B</text></g><g transform="translate(210 92)"><path d="M-40 -8h80" class="st"/><path d="M0 -8v-50" class="st"/><path d="M-50 -8l-12 28h24zM50 -8l-12 28h24z" class="a" opacity=".9"/><circle cx="0" cy="-62" r="8" class="b"/></g><rect x="160" y="140" width="100" height="22" rx="11" class="w"/><text x="210" y="156" text-anchor="middle" font-size="12" font-weight="700" class="ta" font-family="sans-serif">Difference: 0</text><path d="M110 100h40M270 100h-40" class="st2" fill="none"/></svg></div>
-<div class="banner vx v6"><div class="bt"><b>Return Status: filed on time or late?</b><span>Filing date, due date and a Timely / Late remark for every month.</span></div><svg viewBox="0 0 520 170" role="img" aria-label="Return Status: filed on time or late?"><rect x="40" y="20" width="200" height="140" rx="14" class="w"/><rect x="40" y="20" width="200" height="30" rx="14" class="a"/><rect x="56" y="66" width="26" height="20" rx="5" class="l2"/><rect x="96" y="66" width="26" height="20" rx="5" class="b"/><rect x="136" y="66" width="26" height="20" rx="5" class="l2"/><rect x="176" y="66" width="26" height="20" rx="5" class="l2"/><rect x="216" y="66" width="26" height="20" rx="5" class="l2"/><rect x="56" y="96" width="26" height="20" rx="5" class="b"/><rect x="96" y="96" width="26" height="20" rx="5" class="l2"/><rect x="136" y="96" width="26" height="20" rx="5" class="l2"/><rect x="176" y="96" width="26" height="20" rx="5" class="l2"/><rect x="216" y="96" width="26" height="20" rx="5" class="b"/><rect x="56" y="126" width="26" height="20" rx="5" class="l2"/><rect x="96" y="126" width="26" height="20" rx="5" class="l2"/><rect x="136" y="126" width="26" height="20" rx="5" class="l2"/><rect x="176" y="126" width="26" height="20" rx="5" class="b"/><rect x="216" y="126" width="26" height="20" rx="5" class="l2"/><path d="M144 76l6 6 10-12" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="330" cy="90" r="62" class="w"/><circle cx="330" cy="90" r="62" fill="none" class="st"/><path d="M330 50v42l28 16" class="st" fill="none"/><rect x="420" y="44" width="80" height="26" rx="13" class="b"/><text x="460" y="62" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="sans-serif">Timely</text><rect x="420" y="106" width="80" height="26" rx="13" fill="#ef4444"/><text x="460" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="sans-serif">Late</text></svg></div>
+<div class="banner vx v6"><div class="bt"><b>Return Status: filed on time or late?</b><span>Filing date, due date and a Timely / Late remark for every month.</span></div><svg viewBox="0 0 520 170" role="img" aria-label="Return Status: filed on time or late?"><rect x="40" y="20" width="200" height="140" rx="14" class="w"/><path d="M40 50V34a14 14 0 0 1 14-14h172a14 14 0 0 1 14 14v16z" class="a"/><rect x="76" y="11" width="8" height="18" rx="4" class="w"/><rect x="196" y="11" width="8" height="18" rx="4" class="w"/><rect x="60" y="66" width="24" height="20" rx="5" class="l2"/><rect x="94" y="66" width="24" height="20" rx="5" class="b"/><rect x="128" y="66" width="24" height="20" rx="5" class="l2"/><rect x="162" y="66" width="24" height="20" rx="5" class="l2"/><rect x="196" y="66" width="24" height="20" rx="5" class="l2"/><rect x="60" y="96" width="24" height="20" rx="5" class="b"/><rect x="94" y="96" width="24" height="20" rx="5" class="l2"/><rect x="128" y="96" width="24" height="20" rx="5" class="l2"/><rect x="162" y="96" width="24" height="20" rx="5" class="l2"/><rect x="196" y="96" width="24" height="20" rx="5" class="b"/><rect x="60" y="126" width="24" height="20" rx="5" class="l2"/><rect x="94" y="126" width="24" height="20" rx="5" class="l2"/><rect x="128" y="126" width="24" height="20" rx="5" class="l2"/><rect x="162" y="126" width="24" height="20" rx="5" class="b"/><rect x="196" y="126" width="24" height="20" rx="5" class="l2"/><path d="M99 76l5 5 9-10" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="330" cy="90" r="62" class="w"/><circle cx="330" cy="90" r="62" fill="none" class="st"/><path d="M330 38v9M330 133v9M278 90h9M373 90h9" class="st" fill="none" style="stroke-width:3"/><path d="M330 90V54M330 90l22 13" class="st" fill="none"/><circle cx="330" cy="90" r="5" class="b"/><rect x="420" y="44" width="80" height="26" rx="13" class="b"/><text x="460" y="62" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="sans-serif">Timely</text><rect x="420" y="106" width="80" height="26" rx="13" fill="#ef4444"/><text x="460" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="sans-serif">Late</text></svg></div>
 <div class="banner vx v9"><div class="bt"><b>GSTR-1 vs 3B vs 9: the annual picture</b><span>Three returns side by side with the 9 vs 3B and 9 vs 1 differences.</span></div><svg viewBox="0 0 520 170" role="img" aria-label="GSTR-1 vs 3B vs 9: the annual picture"><rect x="30" y="16" width="460" height="140" rx="16" class="w"/><g><rect x="60" y="70" width="30" height="60" rx="5" class="a"/><rect x="96" y="66" width="30" height="64" rx="5" class="b"/><rect x="132" y="72" width="30" height="58" rx="5" fill="#f59e0b"/></g><g><rect x="200" y="50" width="30" height="80" rx="5" class="a"/><rect x="236" y="54" width="30" height="76" rx="5" class="b"/><rect x="272" y="48" width="30" height="82" rx="5" fill="#f59e0b"/></g><g><rect x="340" y="38" width="30" height="92" rx="5" class="a"/><rect x="376" y="40" width="30" height="90" rx="5" class="b"/><rect x="412" y="42" width="30" height="88" rx="5" fill="#f59e0b"/></g><path d="M40 136h440" stroke="#94a3b8" stroke-width="2"/><text x="75" y="150" font-size="11" font-weight="700" class="ta" font-family="sans-serif">GSTR-1</text><text x="215" y="150" font-size="11" font-weight="700" class="ta" font-family="sans-serif">GSTR-3B</text><text x="355" y="150" font-size="11" font-weight="700" class="ta" font-family="sans-serif">GSTR-9</text></svg></div>
 <div class="banner vx v2b"><div class="bt"><b>GSTR-2B: one workbook per GSTIN</b><span>Portal Excel files become tabs, with Checks, Completeness and Tie-out.</span></div><svg viewBox="0 0 520 170" role="img" aria-label="GSTR-2B: one workbook per GSTIN"><g transform="rotate(-7 70 85)"><rect x="22" y="24" width="84" height="108" rx="9" class="w" opacity=".7"/></g><g transform="rotate(4 80 85)"><rect x="40" y="30" width="86" height="112" rx="9" class="w"/><rect x="52" y="44" width="36" height="8" rx="3" class="a"/><rect x="52" y="62" width="62" height="5" rx="2.5" class="l2"/><rect x="52" y="74" width="54" height="5" rx="2.5" class="l2"/><rect x="52" y="86" width="60" height="5" rx="2.5" class="l2"/><text x="52" y="108" font-size="11" font-weight="700" class="ta" font-family="sans-serif">ITC</text><circle cx="108" cy="124" r="14" class="b"/><path d="M101 124l5 5 9-10" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M150 85h56M192 70l16 15-16 15" class="st" fill="none"/><rect x="250" y="24" width="240" height="132" rx="14" class="a"/><g><rect x="262" y="34" width="52" height="22" rx="7" class="w"/><rect x="320" y="34" width="52" height="22" rx="7" class="l"/><rect x="378" y="34" width="52" height="22" rx="7" class="l"/><rect x="436" y="34" width="52" height="22" rx="7" class="l"/></g><rect x="266" y="70" width="62" height="13" rx="3" class="l"/><rect x="338" y="70" width="62" height="13" rx="3" class="l"/><rect x="410" y="70" width="62" height="13" rx="3" class="l"/><rect x="266" y="92" width="62" height="13" rx="3" class="l"/><rect x="338" y="92" width="62" height="13" rx="3" class="l"/><rect x="410" y="92" width="62" height="13" rx="3" class="l"/><rect x="266" y="114" width="62" height="13" rx="3" class="l"/><rect x="338" y="114" width="62" height="13" rx="3" class="l"/><rect x="410" y="114" width="62" height="13" rx="3" class="l"/></svg></div>
 <div class="banner vx v8a"><div class="bt"><b>GSTR-9 Table 8A: the ITC register</b><span>B2B, notes and amendments in one flat register, plus a month-wise summary.</span></div><svg viewBox="0 0 520 170" role="img" aria-label="GSTR-9 Table 8A: the ITC register"><rect x="40" y="18" width="440" height="140" rx="14" class="w"/><rect x="40" y="18" width="440" height="30" rx="14" class="a"/><rect x="54" y="60" width="96" height="16" rx="4" class="l2"/><rect x="162" y="60" width="96" height="16" rx="4" class="l2"/><rect x="270" y="60" width="96" height="16" rx="4" class="l2"/><rect x="378" y="60" width="96" height="16" rx="4" class="l2"/><rect x="54" y="84" width="96" height="16" rx="4" class="l2"/><rect x="162" y="84" width="96" height="16" rx="4" class="l2"/><rect x="270" y="84" width="96" height="16" rx="4" class="l2"/><rect x="378" y="84" width="96" height="16" rx="4" class="l2"/><rect x="54" y="108" width="96" height="16" rx="4" class="b"/><rect x="162" y="108" width="96" height="16" rx="4" class="b"/><rect x="270" y="108" width="96" height="16" rx="4" class="b"/><rect x="378" y="108" width="96" height="16" rx="4" class="b"/><rect x="54" y="132" width="96" height="16" rx="4" class="l2"/><rect x="162" y="132" width="96" height="16" rx="4" class="l2"/><rect x="270" y="132" width="96" height="16" rx="4" class="l2"/><rect x="378" y="132" width="96" height="16" rx="4" class="l2"/><text x="56" y="38" font-size="13" font-weight="700" fill="#fff" font-family="sans-serif">8A Conso</text></svg></div>
+<div class="banner vx vei"><div class="bt"><b>GSTR-1 e-invoices: one flat register</b><span>12 monthly EINV files become one EINV Conso, plus a month-wise summary and Checks.</span></div><svg viewBox="0 0 520 170" role="img" aria-label="GSTR-1 e-invoices: one flat register"><rect x="40" y="18" width="440" height="140" rx="14" class="w"/><rect x="40" y="18" width="440" height="30" rx="14" class="a"/><rect x="54" y="60" width="96" height="16" rx="4" class="l2"/><rect x="162" y="60" width="96" height="16" rx="4" class="l2"/><rect x="270" y="60" width="96" height="16" rx="4" class="l2"/><rect x="378" y="60" width="96" height="16" rx="4" class="l2"/><rect x="54" y="84" width="96" height="16" rx="4" class="l2"/><rect x="162" y="84" width="96" height="16" rx="4" class="l2"/><rect x="270" y="84" width="96" height="16" rx="4" class="l2"/><rect x="378" y="84" width="96" height="16" rx="4" class="l2"/><rect x="54" y="108" width="96" height="16" rx="4" class="b"/><rect x="162" y="108" width="96" height="16" rx="4" class="b"/><rect x="270" y="108" width="96" height="16" rx="4" class="b"/><rect x="378" y="108" width="96" height="16" rx="4" class="b"/><rect x="54" y="132" width="96" height="16" rx="4" class="l2"/><rect x="162" y="132" width="96" height="16" rx="4" class="l2"/><rect x="270" y="132" width="96" height="16" rx="4" class="l2"/><rect x="378" y="132" width="96" height="16" rx="4" class="l2"/><text x="56" y="38" font-size="13" font-weight="700" fill="#fff" font-family="sans-serif">8A Conso</text></svg></div>
 <div class="banner vx v5"><div class="bt"><b>Sort Returns: from a pile to a tidy tree</b><span>GSTIN, then financial year, then return type, with a missing-month grid.</span></div><svg viewBox="0 0 520 170" role="img" aria-label="Sort Returns: from a pile to a tidy tree"><g><g transform="rotate(-14 56 90)"><rect x="16" y="40" width="80" height="102" rx="9" class="w"/><rect x="26" y="52" width="34" height="8" rx="3" class="a"/><rect x="26" y="70" width="58" height="5" rx="2.5" class="l2"/><rect x="26" y="82" width="50" height="5" rx="2.5" class="l2"/><rect x="26" y="94" width="56" height="5" rx="2.5" class="l2"/><text x="26" y="128" font-size="12" font-weight="700" class="ta" font-family="sans-serif">?</text></g><g transform="rotate(8 86 102)"><rect x="46" y="52" width="80" height="102" rx="9" class="w"/><rect x="56" y="64" width="34" height="8" rx="3" class="b"/><rect x="56" y="82" width="58" height="5" rx="2.5" class="l2"/><rect x="56" y="94" width="50" height="5" rx="2.5" class="l2"/><rect x="56" y="106" width="56" height="5" rx="2.5" class="l2"/><text x="56" y="140" font-size="12" font-weight="700" class="tb" font-family="sans-serif">?</text></g><g transform="rotate(-3 110 84)"><rect x="70" y="34" width="80" height="102" rx="9" class="w"/><rect x="80" y="46" width="34" height="8" rx="3" class="a"/><rect x="80" y="64" width="58" height="5" rx="2.5" class="l2"/><rect x="80" y="76" width="50" height="5" rx="2.5" class="l2"/><rect x="80" y="88" width="56" height="5" rx="2.5" class="l2"/><text x="80" y="122" font-size="12" font-weight="700" class="ta" font-family="sans-serif">?</text></g></g><path d="M170 85h56M212 70l16 15-16 15" class="st" fill="none"/><path d="M260 40h46l12 14h130a10 10 0 0110 10v84a10 10 0 01-10 10H260a10 10 0 01-10-10V50a10 10 0 0110-10z" class="a"/><g><rect x="282" y="74" width="140" height="18" rx="5" class="l"/><rect x="288" y="78" width="10" height="10" rx="2" class="w"/></g><g><rect x="294" y="100" width="128" height="18" rx="5" class="l"/><rect x="300" y="104" width="10" height="10" rx="2" class="w"/></g><g><rect x="306" y="126" width="116" height="18" rx="5" class="l"/><rect x="312" y="130" width="10" height="10" rx="2" class="w"/></g></svg></div>
 <p class="sub">Choose what you want to convert, then select your files. Everything is read inside your browser; no file is uploaded anywhere.</p>
 <div class="card"><div class="sub" style="margin:0 0 10px"><b>Step 1 · What are you converting?</b></div>
@@ -154,7 +174,8 @@ body:has(#m5.sel) .banner.v5{display:flex}
 <button class="mode" id="m9"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><rect x="4" y="11" width="4" height="9"/><rect x="10" y="6" width="4" height="14"/><rect x="16" y="13" width="4" height="7"/></svg><b>GSTR-1 vs 3B vs 9</b><span>Annual comparison. Drop the GSTR-1, GSTR-3B and GSTR-9 PDFs for a financial year (consolidated annual summaries or monthly PDFs); Excel gives the three returns side by side with the 9 vs 3B and 9 vs 1 differences.</span></button>
 <button class="mode" id="m2b"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9.5 14.5l2.3 2.3 4-4.6"/></svg><b>GSTR-2B</b><span>Monthly 2B Excel files from the portal. One workbook per GSTIN: every sheet from B2B to the right as its own tab, plus Checks, Completeness and Tie-out.</span></button>
 <button class="mode" id="m8a"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg><b>GSTR-9 Table 8A</b><span>Annual 8A Excel file from the portal (R9_8A_GSTIN_….xlsx). One workbook per GSTIN: a flat 8A Conso register of B2B, credit/debit notes, ECO and their amendments with the ITC considered for 8A, plus a month-wise summary and Checks.</span></button>
-<button class="mode" id="m5"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg><b>Sort Returns</b><span>Drop a folder or ZIP (ZIPs inside ZIPs are fine) of mixed PDFs for any number of GSTINs. The tool uses the file name when it is complete and reads the PDF itself when it is not, to find GSTR-1, GSTR-3B, GSTR-6 and GSTR-7 returns, and gives a ZIP sorted as GSTIN → FY → return type → 12 monthly files, with a missing-month grid. Everything else (other PDFs, Excel files, ledgers) goes to a _Not_Sorted folder in its original folder structure.</span></button></div></div>
+<button class="mode" id="mEI"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg><b>GSTR-1 E-invoice Conso</b><span>Monthly e-invoice Excel files from the GSTR-1 section of the portal (EINV_GSTIN_FY.xlsx). One workbook per GSTIN and year: a flat EINV Conso register of B2B/SEZ/DE, credit/debit notes, CDNUR and exports with the tax period, a month-wise summary and Checks.</span></button>
+<button class="mode" id="m5"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg><b>Sort Returns</b><span>Drop a folder or ZIP (ZIPs inside ZIPs are fine) of mixed PDFs for any number of GSTINs. The tool uses the file name when it is complete and reads the PDF itself when it is not, to find GSTR-1, GSTR-3B, GSTR-6 and GSTR-7 returns, and gives a ZIP sorted as GSTIN → FY → return type → 12 monthly files, with a missing-month grid. Everything else (other PDFs, Excel files, ledgers) goes to a _Not_Sorted folder in its original folder structure.</span></button><button class="mode" id="mH"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></svg><b>HSN Verification</b><span>Centax tariff chapter PDFs and a list of HSNs. One Excel with a screenshot sheet per HSN as proof, a Summary of CGST / SGST / IGST for each period, and Goods and Services sheets in the SEZ verification layout (rate per period, Rate as per TRC, Description from Centax, books columns and Difference ready to fill).</span></button></div></div>
 <div id="step2" class="hide">
 <div class="card"><div class="sub" style="margin:0 0 4px"><b>Step 2 · Select your <span id="mlab"></span> files</b></div><p class="sub" id="msub" style="margin:0 0 12px"></p>
 <div id="dropRc" class="hide" style="gap:14px;flex-wrap:wrap"><div class="dzb main" id="dC"><div style="font-size:16px"><b>Combined returns box</b> <span style="font-size:12px;font-weight:600;color:var(--ac)">&middot; recommended</span></div><div class="sub" style="margin:2px 0 0;font-size:13px">Drop everything here: a folder, a ZIP (ZIPs inside ZIPs are fine) or loose PDFs, GSTR-1 and GSTR-3B mixed in any order. The tool picks out the GSTR-1 and GSTR-3B returns by itself and leaves out ledgers, GSTR-6, duplicates and junk files.</div>
@@ -174,6 +195,45 @@ body:has(#m5.sel) .banner.v5{display:flex}
 <div id="pickNote" class="sub" style="margin:10px 0 0"></div>
 <div id="note" class="sub wn" style="margin:10px 0 0"></div><div id="msg" class="sub" style="margin:10px 0 0"></div></div>
 <div class="card"><div class="tw"><table id="tb"></table></div></div></div>
+</div>
+<div id="pH" class="hide">
+<div class="card"><div class="sub" style="margin:0 0 4px"><b>HSN Verification &middot; Centax tariff screenshots, Summary, Goods and Services</b></div>
+<p class="sub" style="margin:0 0 12px">Upload the Centax tariff PDFs (goods chapters and services headings) and list your HSNs and SACs. You get one Excel with a screenshot sheet per code, a Summary, a Services Summary, and <b>Goods</b> and <b>Services</b> sheets in the same layout as the earlier verification workbooks (IGST rates per period, Rate as per TRC, Description from Centax, and blank books columns with the Difference formula). Goods use four periods; services use their own two periods. Everything is read inside your browser; no file is uploaded anywhere.</p></div>
+<div class="card"><div class="sub" style="margin:0 0 4px"><b>1 &middot; Periods</b></div><small>One per line, written as <b>dd/mm/yyyy to dd/mm/yyyy</b> (the last one can end with &ldquo;Onwards&rdquo;). The text goes after &ldquo;Tariff Applicable from&rdquo; on each screenshot. Each PDF is matched to a period from the date in its file name.</small>
+<textarea id="hx_per" rows="4" style="margin-top:8px">16/01/2025 to 30/04/2025
+01/05/2025 to 21/09/2025
+22/09/2025 to 31/12/2025
+01/02/2026 to Onwards</textarea></div>
+<div class="card"><div class="sub" style="margin:0 0 4px"><b>1b &middot; Services periods</b></div><small>Services (SAC) have their own periods, normally two. Same format as above. These are used for the Services sheet and for every services PDF.</small>
+<textarea id="hx_sper" rows="2" style="margin-top:8px">16/01/2025 to 21/09/2025
+22/09/2025 to Onwards</textarea></div>
+<div class="card"><div class="sub" style="margin:0 0 4px"><b>2 &middot; HSN codes</b></div><small>One per line (4, 6 or 8 digits). Codes starting with 99 are services (SAC): give the 4-digit heading (e.g. 9997) or the 6-digit SAC (e.g. 999794). They go to the Services sheet and are read from the Centax <b>HEADING</b> PDFs (e.g. <code>…Tariff___HEADING_9997__OTHER_SERVICES.pdf</code>).</small>
+<textarea id="hx_hsn" style="margin-top:8px" placeholder="76011010&#10;76011020&#10;49070090">76011010
+76011020
+76011040
+76012010
+76012020
+76012090
+76051100
+76052100
+49070090
+9997</textarea></div>
+<div class="card"><div class="sub" style="margin:0 0 4px"><b>3 &middot; Centax PDFs</b></div><small>Drop in any number of chapters and any periods, all mixed together. For every PDF the tool reads the chapter (file name or first page) and the period (date in the file name, e.g. <code>2025_10_13T00_00_Tariff___CHAPTER_76&hellip;</code>); only the chapters your HSNs need are processed. You can change any period by hand.</small>
+<div class="hx-row"><b>If a file name has no date, use:</b><select id="hx_newp"></select>
+<label class="btn">Add PDFs<input type="file" id="hx_fp" accept=".pdf" multiple></label>
+<label class="btn">Add folder<input type="file" id="hx_fd" webkitdirectory multiple></label>
+<span style="margin-left:auto"><small>Set all rows to:</small></span><select id="hx_allp"></select></div>
+<div class="hx-drop" id="hx_drop">or drop PDFs here</div>
+<div class="hx-row"><b id="hx_cnt">0 files</b><button id="hx_clr" type="button">Remove all</button></div>
+<div class="tw" style="max-height:300px;margin-top:10px"><table><thead><tr><th>#</th><th>File</th><th>Chapter / Heading</th><th>File date</th><th>Period</th><th></th></tr></thead><tbody id="hx_tb"></tbody></table></div>
+<div id="hx_cov" class="hx-hint" style="margin-top:8px"></div></div>
+<div class="card"><div class="sub" style="margin:0 0 4px"><b>4 &middot; Build</b></div>
+<div class="hx-g2"><div><small>Screenshot sharpness</small><select id="hx_sc"><option value="1.5">Standard</option><option value="2" selected>Sharp</option><option value="3">Very sharp (large file)</option></select></div>
+<div><small>Image format</small><select id="hx_fmt"><option value="jpeg" selected>JPEG (smaller file)</option><option value="png">PNG (crisper)</option></select></div>
+<div><small>Split into several Excel files every N HSNs (0 = one file)</small><input type="number" id="hx_split" value="100" min="0"></div>
+<div><small>Heading over the client's books columns on the Goods / Services sheets</small><input type="text" id="hx_cl" value="As per Vedanta Aluminium"></div></div>
+<div class="hx-row"><button class="pri" id="hx_go" type="button">Build Excel</button><button id="hx_stop" type="button" disabled>Stop</button></div>
+<progress id="hx_pr" value="0" max="1" hidden style="width:100%;height:14px;margin-top:10px"></progress><div id="hx_st" class="hx-hint"></div><pre id="hx_lg" hidden></pre><div class="hx-dl" id="hx_dl"></div></div>
 </div>
 <div id="p5" class="hide">
 <div class="card"><div class="sub" style="margin:0 0 4px"><b>Step 2 · Select your returns</b></div><p class="sub" style="margin:0 0 12px">Drop a folder (or ZIP, or many PDFs) of one or more GSTINs, in any order and with any file names. ZIPs inside ZIPs are opened automatically. For speed, a complete portal-style file name (e.g. GSTR3B_&lt;GSTIN&gt;_042025) is trusted and the PDF is not opened. If the name is missing the return type, GSTIN or month, page 1 of the PDF is read to find them. GSTR-1, GSTR-3B, GSTR-6 and GSTR-7 are sorted; every other file (PDFs, Excel files, anything) is kept in a _Not_Sorted folder exactly as it was stored. Everything is read inside your browser; no file is uploaded anywhere.</p>
@@ -199,20 +259,30 @@ body:has(#m5.sel) .banner.v5{display:flex}
 <div class="card"><div class="sub" style="margin:0 0 4px"><b>Step 2 · Select your GSTR-2B files</b></div><p class="sub" style="margin:0 0 12px">Drop the monthly GSTR-2B Excel files downloaded from the portal (named like 042025_GSTIN_GSTR2B_….xlsx), or a ZIP of them. If the portal gave you a month in several parts (…_1.xlsx, …_2.xlsx, …_3.xlsx) drop all the parts: they are joined month by month, in part order. Also drop the month's GSTR-2B Summary file (…_summary.xlsx) if you have it, so the totals can be tied to the portal. Everything is read inside your browser; no file is uploaded anywhere. You get one workbook per GSTIN.</p>
 <div id="drop2"><div style="font-size:16px"><b>Drag &amp; drop</b> GSTR-2B .xlsx files or a ZIP here</div><div class="row"><label class="btn pri">Choose files / ZIP<input id="gb" type="file" accept=".xlsx,.zip" multiple></label></div></div><div id="ptxt2" class="sub" style="margin:10px 0 0"></div></div>
 <div id="res2" class="hide"><div class="card"><div class="stats" id="stats2"></div><div id="tn2" class="sub" style="margin:0 0 12px"></div><div id="c2box" style="margin:0 0 12px;padding:10px 12px;border:1px solid var(--ln);border-radius:8px"><label style="display:block"><input type="checkbox" id="c2on" checked> <b>Also add a "2B Conso" tab</b> - one flat register: B2B, credit/debit notes, ECO, ISD, imports, then amendments. Months stay in order, same columns as the B2B sheet, subtotal row follows the filter. Untick for the usual one-tab-per-sheet workbook only.</label>
-<div id="c2sub" style="margin:8px 0 0 22px"><label style="display:block;margin:3px 0">Amendments (B2BA, B2B-CDNRA, ECOA, ISDA, IMPGA): <select id="c2am"><option value="rep">replace the original row if it is in the files, else add the revised row (+ "Amendment replacements" log tab)</option><option value="app">add as separate rows, keep the originals</option><option value="off">leave out</option></select></label>
+<div id="c2sub" style="margin:8px 0 0 22px"><label style="display:block;margin:3px 0">Amendments (B2BA, B2B-CDNRA, ECOA, ISDA, IMPGA): <select id="c2am"><option value="rep">keep the original row: add the differential to its amounts and apply any change in document number, GSTIN etc.; if the original is not in the files, add the revised row (+ "Amendment changes" log tab)</option><option value="app">add as separate rows, keep the originals</option><option value="off">leave out</option></select></label>
 <label style="display:block;margin:3px 0"><input type="checkbox" id="c2neg" checked> Credit notes (and ISD credit notes): note value, taxable value and taxes negative</label>
 <label style="display:block;margin:3px 0"><input type="checkbox" id="c2eco" checked> Include ECO</label><label style="display:block;margin:3px 0"><input type="checkbox" id="c2isd" checked> Include ISD</label><label style="display:block;margin:3px 0"><input type="checkbox" id="c2imp" checked> Include imports (IMPG, IMPGSEZ)</label></div></div>
 <div class="row" id="dl2" style="justify-content:flex-start"></div><div id="msg2" class="sub" style="margin:10px 0 0"></div></div><div class="card"><div class="tw"><table id="tb2"></table></div></div></div>
 <p class="sub">Every sheet from B2B to the right in the portal file (B2B, B2BA, B2B-CDNR, B2B-CDNRA, ECO, ISD, IMPG, ITC Reversal, Rejected sheets, etc.) becomes its own tab, with all months stacked one below the other and a Month column added (e.g. May-25). Figures are copied exactly as in the portal file and no column is dropped (where the portal changed a sheet's columns during the year, columns are matched by heading). The tabs use the GST portal's look. Extra tabs: Checks, Completeness (every non-empty source cell and column heading checked month by month in each sheet) and Tie-out (each month's sheet totals against the 2B's own ITC summary). When a month comes in several parts the parts are stacked in part order; a missing part number and a document repeated in two parts are flagged, and identical extra copies of a file (e.g. "summary (1).xlsx") are ignored. The Tie-out tab compares each month's sheet totals (all parts together) with that month's summary file. A month with no file between the first and last file is not added as a row in any tab; it is listed only on the Checks tab as RM (return missing).</p>
 </div>
 <div id="p8a" class="hide">
-<div class="card"><div class="sub" style="margin:0 0 4px"><b>Step 2 &middot; Select your GSTR-9 Table 8A file</b></div><p class="sub" style="margin:0 0 12px">Drop the 8A Excel file downloaded from the portal (named like R9_8A_GSTIN_1.xlsx), or a ZIP of several (one file per GSTIN). Everything is read inside your browser; no file is uploaded anywhere. You get one workbook per GSTIN.</p>
-<div id="drop8"><div style="font-size:16px"><b>Drag &amp; drop</b> the GSTR-9 8A .xlsx file(s) or a ZIP here</div><div class="row"><label class="btn pri">Choose files / ZIP<input id="g8" type="file" accept=".xlsx,.zip" multiple></label></div></div><div id="ptxt8" class="sub" style="margin:10px 0 0"></div></div>
+<div class="card"><div class="sub" style="margin:0 0 4px"><b>Step 2 &middot; Select your GSTR-9 Table 8A file</b></div><p class="sub" style="margin:0 0 12px">Drop the 8A Excel file(s) downloaded from the portal (named like R9_8A_GSTIN_1.xlsx), or ZIPs of them. Works with the 8A layout of FY 2024-25 and of FY 2025-26 (for 2024-25 the ITC is worked out from the tax amounts and the ITC Availability column, and flagged in the Checks). When the portal gives <b>several 8A files for the same GSTIN and year</b> (_1, _2 &hellip;), drop them all together: they are combined into <b>one</b> Conso. Files for different GSTINs each get their own workbook. Everything is read inside your browser; no file is uploaded anywhere. You can keep adding files; use Clear files to start again.</p>
+<div id="drop8"><div style="font-size:16px"><b>Drag &amp; drop</b> the GSTR-9 8A .xlsx file(s) or a ZIP here</div><div class="row"><label class="btn pri">Choose files / ZIP<input id="g8" type="file" accept=".xlsx,.zip" multiple></label></div></div><div id="ptxt8" class="sub" style="margin:10px 0 0"></div><div class="row" style="justify-content:flex-start;margin-top:8px"><button id="c8clr" class="btn">Clear files</button></div></div>
 <div id="res8" class="hide"><div class="card"><div class="stats" id="stats8"></div><div style="margin:0 0 12px;padding:10px 12px;border:1px solid var(--ln);border-radius:8px"><b>8A Conso options</b>
+<label style="display:block;margin:6px 0 3px">Several files for the same GSTIN and FY: <select id="c8mg"><option value="auto" selected>Auto - combine files that hold different documents (parts); keep re-downloads of the same data apart</option><option value="merge">Always combine into one (a document found in more than one file is counted once, from the newest file)</option><option value="sep">Never combine (one workbook per different file)</option></select></label>
 <label style="display:block;margin:6px 0 3px">Amendments (B2BA, B2B-CDNRA, ECOA): <select id="c8am"><option value="rep">replace the original row with the revised one: amended month, values and ITC only, no trace of the original</option><option value="app" selected>add as separate rows, keep the originals</option><option value="off">leave out</option></select></label>
 <label style="display:block;margin:3px 0"><input type="checkbox" id="c8neg" checked> Credit notes: note value, taxable value, taxes and ITC considered negative</label><label style="display:block;margin:3px 0"><input type="checkbox" id="c8eco" checked> Include ECO (and ECOA)</label></div>
 <div class="row" id="dl8" style="justify-content:flex-start"></div><div id="msg8" class="sub" style="margin:10px 0 0"></div></div><div class="card"><div class="tw"><table id="tb8"></table></div></div></div>
 <p class="sub">The workbook has: <b>8A Conso</b> (every row of B2B, B2B-CDNR and ECO, then the amendments, in the portal's column order (GSTR-2B Period stays in its own column; only Amendment status and Section are added at the end), with the tax per portal and the "ITC considered for 8A" columns; the subtotal row follows the filter), <b>Month summary</b> (live formulas: ITC considered by GSTR-2B period and by section) and <b>Checks</b> (row and amount tie-out against the source sheets, documents dated outside the FY, duplicates, amendments that could not be matched).</p>
+</div>
+<div id="pEI" class="hide">
+<div class="card"><div class="sub" style="margin:0 0 4px"><b>Step 2 &middot; Select your GSTR-1 e-invoice files</b></div><p class="sub" style="margin:0 0 12px">Drop the monthly e-invoice Excel files downloaded from the GSTR-1 section of the portal (named like EINV_GSTIN_2024-25 (3).xlsx, "E-invoice details auto-populated for Form GSTR-1"), or ZIPs of them. The financial year, tax period and GSTIN are read from each file's Read me sheet, so file names do not matter. All months of the same GSTIN and year are combined into <b>one</b> workbook; different GSTINs or years each get their own. A month that appears in two files is counted once (the newer file). Everything is read inside your browser; no file is uploaded anywhere. You can keep adding files; use Clear files to start again.</p>
+<div id="dropEI"><div style="font-size:16px"><b>Drag &amp; drop</b> the e-invoice .xlsx files or a ZIP here</div><div class="row"><label class="btn pri">Choose files / ZIP<input id="gEI" type="file" accept=".xlsx,.zip" multiple></label></div></div><div id="ptxtEI" class="sub" style="margin:10px 0 0"></div><div class="row" style="justify-content:flex-start;margin-top:8px"><button id="cEIclr" class="btn">Clear files</button></div></div>
+<div id="resEI" class="hide"><div class="card"><div class="stats" id="statsEI"></div><div style="margin:0 0 12px;padding:10px 12px;border:1px solid var(--ln);border-radius:8px"><b>E-invoice Conso options</b>
+<label style="display:block;margin:6px 0 3px">Rows whose GSTR-1 status is "Auto-population failed" (return already filed, or document already present): <select id="cEIfl"><option value="keep" selected>keep every row, as downloaded (flagged on the Checks tab)</option><option value="skip">leave them out of the Conso</option></select></label>
+<label style="display:block;margin:3px 0"><input type="checkbox" id="cEIneg" checked> Credit notes: note value, taxable value and taxes negative</label></div>
+<div class="row" id="dlEI" style="justify-content:flex-start"></div><div id="msgEI" class="sub" style="margin:10px 0 0"></div></div><div class="card"><div class="tw"><table id="tbEI"></table></div></div></div>
+<p class="sub">The workbook has: <b>EINV Conso</b> (every row of B2B/SEZ/DE, credit/debit notes, CDNUR and exports, section by section and month by month, in the portal's column order with Month and Section added in front; the subtotal row follows the filter), <b>Month summary</b> (live formulas: value, taxable value and taxes by tax period and by section) and <b>Checks</b> (all 12 months present, row and amount tie-out against the source files, documents dated outside the FY, duplicate documents and IRNs, e-invoice status and auto-population failures). The HSN tab of the files is not used.</p>
 </div>
 <p class="sub" id="foot"></p>
 </main>
@@ -1415,7 +1485,7 @@ function conso(g,o){
    ['Taxable Value (\u20B9)',X(T,T,null,T,T)],['Integrated Tax(\u20B9)',Q(/^integrated tax/i)],['Central Tax(\u20B9)',Q(/^central tax/i)],['State/UT Tax(\u20B9)',Q(/^state\/ut tax/i)],['Cess(\u20B9)',Q(/^cess/i)],
    ['GSTR-1/1A/IFF/GSTR-5 Period',Q(/period$/i)],['GSTR-1/1A/IFF/GSTR-5 Filing Date',Q(/filing date$/i)],['ITC Availability',X(I,I,/^eligibility of itc/i,I,null)],['Reason',X(RS,RS,null,RS,null)],
    ['Applicable % of Tax Rate',X(/^applicable/i,/^applicable/i,null,null,null)],['Source',X(SO,SO,null,SO,null)],['IRN',X(/^irn$/i,/^irn$/i,null,/^irn$/i,null)],['IRN Date',X(/^irn date/i,/^irn date/i,null,/^irn date/i,null)]];
-  const out=[],log=[],idx={};let nrep=0,want=0;
+  const out=[],log=[],idx={},byNo={};let nrep=0,want=0;
   SECT.forEach(([n,t,lab,am,gp])=>{if(!g.p[n]||(gp&&!o[gp])||(am&&o.am==='off'))return;
     const a=align(g.p[n]),lv=a.keys.map(lf),ky=a.keys.map(k=>k.replace(/ #\d+$/,'')),
       find=re=>{const c=[];lv.forEach((h,j)=>{if(re.test(h))c.push(j);});if(!c.length)return -1;return 1+(am?(c.find(j=>/revised/i.test(ky[j]))??c.find(j=>!/original/i.test(ky[j]))??c[0]):c[0]);},
@@ -1423,11 +1493,16 @@ function conso(g,o){
     for(let i=a.hdr[1]+1;i<a.rows.length;i++){const r=a.rows[i];if(!r.slice(1).some(c=>c!==''&&c!=null))continue;want++;
       const ty=ix[3]>0?String(r[ix[3]]||''):'',ng=o.neg&&(t===1||t===2)&&/credit/i.test(ty),
         row=[r[0],...ix.map((j,k)=>{let v=j<0?'':r[j];if(v==null)v='';if(ng&&typeof v==='number'&&(k===5||(k>=8&&k<=12)))v=v?-Math.abs(v):v;return v;}),'',lab];
-      if(!am){const kk=t+'|'+row[1]+'|'+row[3];if(idx[kk]==null)idx[kk]=out.length;}
-      else{const ok=onx>0?String(r[onx]):'',at=idx[t+'|'+row[1]+'|'+ok];
-        if(o.am==='rep'&&at!=null){const old=out[at];
-          [2,3,4,5,6,7,8,9,10,11,12,15].forEach(k=>{const x=old[k+1],y=row[k+1],d=(typeof x==='number'||typeof y==='number')?Math.abs((+x||0)-(+y||0))>.004:String(x)!==String(y);if(d)log.push([7+at,row[1],ok,old[0],TG[k][0],x,y]);});
-          row[0]=old[0];row[22]='Amended - original row replaced with revised values';out[at]=row;nrep++;continue;}
+      if(!am){const kk=t+'|'+row[1]+'|'+row[3];if(idx[kk]==null)idx[kk]=out.length;const nk=t+'|'+row[3];byNo[nk]=byNo[nk]==null?out.length:-1;}
+      else{const ok=onx>0?String(r[onx]):'',at0=idx[t+'|'+row[1]+'|'+ok],at=at0!=null?at0:(byNo[t+'|'+ok]>=0?byNo[t+'|'+ok]:null);/* GSTIN amended: fall back to the original number when it is unique */
+        if(o.am==='rep'&&at!=null){const old=out[at],ch=[],gs0=old[1],r2=x=>Math.round(x*100)/100;
+          /* amounts: original + (revised - original); the row itself, its month, period, filing date and source stay as they were */
+          [5,8,9,10,11,12].forEach(k=>{const x=old[k+1],y=row[k+1];if(typeof x!=='number'&&typeof y!=='number')return;const d=r2((+y||0)-(+x||0));
+            if(Math.abs(d)>.004){old[k+1]=r2((+x||0)+d);log.push([7+at,gs0,ok,old[0],TG[k][0],x,old[k+1],d]);ch.push(TG[k][0]);}});
+          /* identity / descriptive fields: any change in the revised row is applied */
+          [0,1,2,3,4,6,7,15,16,17,19,20].forEach(k=>{const x=old[k+1],y=row[k+1];if(y!==''&&String(x)!==String(y)){log.push([7+at,gs0,ok,old[0],TG[k][0],x,y,'changed']);old[k+1]=y;ch.push(TG[k][0]);}});
+          old[22]='Amended in '+row[0]+(ch.length?' - differential added / changes applied to the original row: '+ch.join(', '):' - no change in amounts or details');
+          idx[t+'|'+old[1]+'|'+old[3]]=at;nrep++;continue;}
         row[22]=o.am==='rep'?'Amended - revised only; original not in these '+g.rs.length+' files, so not duplicated':'Amended - revised row; original row also listed';}
       out.push(row);}});
   const rmr=[];/* no RM (return missing) rows in the Conso */
@@ -1437,7 +1512,7 @@ function conso(g,o){
   const srow=[...Array(10).fill(''),sub(10),sub(11),sub(12),sub(13),sub(14)],legal=((g.rs||[]).find(x=>x.legal)||{}).legal||'';
   /* thin blank column A (like 8A Conso), then Month as the first data column: title / FY / company / GSTIN, subtotals (row 5), header (row 6), data from row 7 */
   const rows=[['','GSTR-2B conso'],['',g.fy||''],['',legal],['',(g.rs[0]&&g.rs[0].gstin)||''],['',...srow],['','Month','Section',...TG.map(x=>x[0]),'Amendment status'],...outp.map(r=>['',...r]),...rmr];
-  return {rows,log,n:out.length,ok:out.length===want-nrep,msg:out.length+' rows = '+want+' source rows - '+nrep+' replaced by amendments'};}
+  return {rows,log,n:out.length,ok:out.length===want-nrep,msg:out.length+' rows = '+want+' source rows - '+nrep+' amendment row(s) merged into their original row'};}
 /* months with no 2B file between the first and last file: one RM row each, in the right month position */
 function insRM(rows,he,g){const mo=(g.missO||[]).slice().sort((a,b)=>a.k-b.k);if(!mo.length)return rows;const km={};g.rs.forEach(r=>{if(r.mm)km[mlab(r)]=r.yy*12+r.mm;});
   const W=rows[0].length,res=rows.slice(0,he+1);let i=0;
@@ -1452,7 +1527,7 @@ async function wb2(g){
   const o2=opt2(),cres=o2.on?conso(g,o2):null;
   if(cres){sheets.unshift({name:'2B Conso',rows:cres.rows,wd:[2.6,10,22,18.8,67,18.4,11.5,11.6,21,14,26.7,16.2,14.9,12.4,13.5,7.8,30.8,34.2,13.7,24.1,22,10,22,12,40],freeze:6,filter:[5,cres.rows.length-1,1],noGrid:true,
     style:(r,c,v)=>{if(c===0)return 0;const q=c-3;return r<4?11:r===4?(q>=8&&q<=12?12:0):r===5?([2,3,4,5,9,10,11,12].includes(q)?14:15):([3,4,7,14,15].includes(q)?9:8);}});
-    if(cres.log.length)sheets.splice(1,0,{name:'Amendment replacements',rows:[['Conso row','Supplier GSTIN','Original number','Month','Field','Old value (original)','New value (amended)'],...cres.log],wd:[11,18,22,10,28,22,22],freeze:1,filter:[0,cres.log.length],heights:{0:30},style:(r,c,v)=>r===0?3:(typeof v==='number'&&c>=5?6:5)});}
+    if(cres.log.length)sheets.splice(1,0,{name:'Amendment changes',rows:[['Conso row','Supplier GSTIN','Original number','Month','Field','Original value','Value after amendment','Differential added'],...cres.log.map(x=>x.length<8?[...x,'']:x)],wd:[11,18,22,10,28,22,22,16],freeze:1,filter:[0,cres.log.length],heights:{0:30},style:(r,c,v)=>r===0?3:(typeof v==='number'&&c>=5?6:5)});}
   const r2=x=>Math.round(x*100)/100,M=mlab;
   const chk=[['File','Part','Month','Net taxable value (B2B + debit notes - credit notes)','Rows in all sheets','Result'],...g.rs.map(r=>[r.name,r.part==null?'':r.part,M(r),r2(r.netv),nrows(r),[...r.issues,...r.warn].join('; ')||'OK']),
     ...(g.sumFiles||[]).map(r=>[r.name,'Summary',M(r),'','',[...r.issues,...r.warn].join('; ')||'OK - ITC summary, used for the tie-out'])],E=['','','','','',''],nF=chk.length-1;
@@ -1507,6 +1582,12 @@ function fmap8(C,am){
 function parse8(buf,name){
   const o={name,issues:[],warn:[],rows:{},cnt:{},fy:'',gstin:'',legal:'',gen:'',genT:0};
   let wb;try{wb=XLSX.read(buf,{type:'array'});}catch(e){o.issues.push('Could not open the file: '+e.message);return o;}
+  const num8=v=>{const q=typeof v==='number'?v:parseFloat(String(v==null?'':v).replace(/,/g,''));return isFinite(q)?q:0;},nty8=s=>{s=String(s==null?'':s).trim().toUpperCase();return /^C/.test(s)?'C':/^D/.test(s)?'D':s;},ORIG8={'B2BA':'B2B','B2B-CDNRA':'B2B-CDNR','ECOA':'ECO'};
+  /* 2024-25 layout has no ITC columns: ITC = document tax where ITC Availability is Yes; for an amended document the revised tax less the original tax */
+  function der8(x,n,am){const f=x.f,yes=/^y/i.test(String(f[15]).trim()),tx=[9,10,11,12].map(j=>num8(f[j]));let it=tx;
+    if(am){const b=(o.rows[ORIG8[n]]||[]).find(y=>String(y.f[0]).trim()===String(f[0]).trim()&&String(y.f[2]).trim()===x.on&&String(y.f[4]).trim()===x.od&&(n!=='B2B-CDNRA'||nty8(y.f[3])===nty8(x.ot)));
+      if(b)it=tx.map((v,q)=>Math.round((v-num8(b.f[9+q]))*100)/100);else o._noOrig=(o._noOrig||0)+1;}
+    [16,17,18,19].forEach((c,q)=>{f[c]=yes?it[q]:0;});}
   const sh=n=>{const ws=wb.Sheets[n];if(!ws)return null;errfix(ws,n,o);const R=sx(wb,n);if(!R)return null;const s=ws['!ref']?XLSX.utils.decode_range(ws['!ref']).s.c:0;if(s>0)R.forEach(r=>r.unshift(...Array(s).fill(null)));return R;};
   const rm=sh('Read me');
   if(rm)rm.slice(0,14).forEach(r=>{const i=r.findIndex(c=>typeof c==='string'&&c.trim()),k=i<0?'':String(r[i]).trim().toLowerCase(),v=r.slice(i+1).find(c=>c!=null&&String(c).trim()!=='');if(v==null)return;
@@ -1518,14 +1599,19 @@ function parse8(buf,name){
     const hr=R.slice(0,12).findIndex(r=>typeof r[0]==='string'&&first.test(r[0].trim()));
     if(hr<0){o.issues.push('Sheet '+n+' not read - header row not found');return;}
     const C=cols8(R,hr),m=fmap8(C,am),need={gs:'GSTIN',no:'number',dt:'date',tv:'taxable value',p2:'GSTR-2B period',av:'ITC availability'},miss=[];
-    for(const k in need)if(m[k]<0)miss.push(need[k]);['IGST','CGST','SGST','Cess'].forEach((x,q)=>{if(m.t[q]<0)miss.push('tax '+x);if(m.i[q]<0)miss.push('ITC considered '+x);});
+    const derived=m.i.every(j=>j<0)&&m.t.every(j=>j>=0);
+    for(const k in need)if(m[k]<0)miss.push(need[k]);['IGST','CGST','SGST','Cess'].forEach((x,q)=>{if(m.t[q]<0)miss.push('tax '+x);if(!derived&&m.i[q]<0)miss.push('ITC considered '+x);});
     if(am&&(m.on<0||m.od<0))miss.push('original number/date');
     if(miss.length){o.issues.push('Sheet '+n+' not read - column(s) not found: '+miss.join(', '));return;}
-    const g=(r,j)=>j<0||r[j]==null?'':r[j],rows=[];
+    const g=(r,j)=>j<0||r[j]==null?'':r[j],rows=[],dcl=derived?C.map((c,j)=>/^amount declared/i.test(c.p)?j:-1).filter(j=>j>=0):[];
+    if(derived)o.derived=true;
     for(let i=hr+2;i<R.length;i++){const r=R[i];if(blank(r))continue;
-      rows.push({f:[g(r,m.gs),g(r,m.nm),g(r,m.no),g(r,m.ty),g(r,m.dt),g(r,m.va),g(r,m.pos),g(r,m.rc),g(r,m.tv),...m.t.map(j=>g(r,j)),g(r,m.p1),g(r,m.fd),g(r,m.av),...m.i.map(j=>g(r,j)),g(r,m.rs)],
-        on:String(g(r,m.on)).trim(),od:String(g(r,m.od)).trim(),ot:String(g(r,m.ot)).trim(),per:String(g(r,m.p2)).trim(),sr:i+1});}
+      const xr={f:[g(r,m.gs),g(r,m.nm),g(r,m.no),g(r,m.ty),g(r,m.dt),g(r,m.va),g(r,m.pos),g(r,m.rc),g(r,m.tv),...m.t.map(j=>g(r,j)),g(r,m.p1),g(r,m.fd),g(r,m.av),...m.i.map(j=>g(r,j)),g(r,m.rs)],
+        on:String(g(r,m.on)).trim(),od:String(g(r,m.od)).trim(),ot:String(g(r,m.ot)).trim(),per:String(g(r,m.p2)).trim(),sr:i+1};
+      if(derived){der8(xr,n,am);if(dcl.some(j=>num8(r[j])>0))o._decl=(o._decl||0)+1;}
+      rows.push(xr);}
     o.rows[n]=rows;o.cnt[n]=rows.length;});
+  if(o.derived)o.warn.push('Layout without ITC columns (FY 2024-25 format): ITC considered is worked out here - the document tax where ITC Availability is Yes (nil where No), and for amended documents the revised tax less the original tax'+(o._noOrig?'; for '+o._noOrig+' amended row(s) the original document is not in this file, so the full revised tax was used - please check':'')+(o._decl?'; '+o._decl+' row(s) carry an amount declared for ITC reduction, which is not applied':''));
   if(!Object.values(o.rows).some(r=>r.length)&&!o.issues.some(x=>/not read|not found/.test(x))){
     const R=sh('B2B');o.issues.push('No data rows were read. Sheets in the file: '+wb.SheetNames.join(', ')+(R?'. B2B has '+R.length+' rows; first cells: '+R.slice(0,8).map(r=>JSON.stringify(r[0]==null?null:String(r[0]).slice(0,24))).join(' | '):''));}
   return o;}
@@ -1604,19 +1690,51 @@ function wb8(g,o){
   const s0=sr.length+1;sec.forEach((x,i)=>sr.push(line(23,s0+i,x)));
   sr.push(tot(s0,s0+sec.length-1),[''],['Both tables read the "8A Conso" tab. A row replaced by an amendment is shown in the GSTR-2B month of the amended row; nothing of the original is kept.']);
   sheets.push({name:'Month summary',rows:sr,wd:[24,10,18,18,18,18,16,18,20],freeze:4,heights:{3:34,[hr2]:34},style:(r,q,v)=>(r===3||r===hr2)?3:(q>=2&&r>3&&r!==hr2?6:5)});
-  const cr=[['Check','Detail','Source','Output','Result'],['File','Source file '+g.file.name+' - GSTIN '+g.gstin+' - FY '+g.fy+' - '+g.legal,'','',[...g.file.issues,...g.file.warn].join('; ')||'OK'],...k.R];
+  const cr=[['Check','Detail','Source','Output','Result'],['File',(g.merged?'Combined from '+g.parts.length+' files: ':'Source file ')+g.file.name+' - GSTIN '+g.gstin+' - FY '+g.fy+' - '+g.legal,'','',[...g.file.issues,...g.file.warn].join('; ')||'OK'],...(g.merged?g.info.map(p=>['Part - '+p.name,'Generated '+p.gen+' - GSTR-2B periods '+p.per,p.n,p.n-p.drop,p.drop?'Info - '+p.drop+' row(s) also in a newer file, not repeated':'OK - every row kept']):[]),...k.R];
   sheets.push({name:'Checks',rows:cr,wd:[34,70,12,12,120],freeze:1,filter:[0,cr.length-1],heights:{0:30},style:(r,q,v)=>r===0?3:(q===4&&!/^(OK|Info)/.test(v)?7:5)});
   return {sheets,c,k};}
 function render8(){
   const o=opt8(),ks=Object.keys(G8);let files=0,rowsT=0,bad=0,warn=0;
-  const tr=[];ks.forEach(key=>{const g=G8[key];g.all.forEach(f=>{files++;const use=f===g.file,c=use?conso8(g,o):null,k=use?chk8(g,o,c):null;
-    if(use)rowsT+=c.out.length;const iss=[...f.issues,...f.warn,...(k?k.R.filter(r=>!/^(OK|Info)/.test(r[4])).map(r=>r[0]+': '+r[4]):[])];
+  const tr=[];ks.forEach(key=>{const g=G8[key];(g.merged?[...g.all,g.file]:g.all).forEach(f=>{const isM=g.merged&&f===g.file;if(!isM)files++;const use=f===g.file,c=use?conso8(g,o):null,k=use?chk8(g,o,c):null;
+    if(use)rowsT+=c.out.length;const iss=g.merged&&!use&&!f.issues.length&&!f.warn.length&&f.gw.length&&f.gw.every(w=>/^Combined/.test(w))?[]:[...f.issues,...(isM?[]:f.warn),...f.gw.filter(w=>!/^Combined with/.test(w)),...(k?k.R.filter(r=>!/^(OK|Info)/.test(r[4])).map(r=>r[0]+': '+r[4]):[])];
     if(f.issues.length||(k&&k.bad))bad++;else if(iss.length)warn++;
     const cl=f.issues.length||(k&&k.bad)?'er':(iss.length?'wn':'ok'),cn=n=>f.cnt[n]||0;
-    tr.push(`<tr><td>${esc(f.name)}</td><td>${esc(f.gstin)}</td><td>${esc(f.fy)}</td><td class="n">${cn('B2B')}</td><td class="n">${cn('B2B-CDNR')}</td><td class="n">${cn('ECO')}</td><td class="n">${cn('B2BA')+cn('B2B-CDNRA')+cn('ECOA')}</td><td class="n">${k?fmt(k.itc):''}</td><td class="${cl}">${esc(iss.join('; ')||'OK')}</td></tr>`);});});
+    tr.push(`<tr><td>${isM?'<b>Merged workbook</b> - ':''}${esc(f.name)}</td><td>${esc(f.gstin)}</td><td>${esc(f.fy)}</td><td class="n">${cn('B2B')}</td><td class="n">${cn('B2B-CDNR')}</td><td class="n">${cn('ECO')}</td><td class="n">${cn('B2BA')+cn('B2B-CDNRA')+cn('ECOA')}</td><td class="n">${k?fmt(k.itc):''}</td><td class="${cl}">${esc(iss.join('; ')||(isM?f.warn[0]:g.merged?'Part of the merged workbook':'OK'))}</td></tr>`);});});
   $('stats8').innerHTML=`<div><b>${files}</b><span>files read</span></div><div><b>${ks.length}</b><span>GSTIN / FY</span></div><div><b>${rowsT}</b><span>rows in the Conso</span></div><div><b class="${warn?'wn':''}">${warn}</b><span>with a note</span></div><div><b class="${bad?'er':'ok'}">${bad}</b><span>need checking</span></div>`;
   $('tb8').innerHTML='<tr>'+['File','GSTIN','FY','B2B','B2B-CDNR','ECO','Amendment rows','ITC considered (8A total)','Checks'].map(x=>`<th>${x}</th>`).join('')+'</tr>'+tr.join('');
-  $('dl8').innerHTML=(ks.length>1?`<button class="pri" data-all="1">Download all ${ks.length} as ZIP – separate Excel files</button>`:'')+ks.map(key=>`<button class="pri" data-g="${key}">Download Excel - ${esc(G8[key].gstin)} (FY ${esc(G8[key].fy)})${G8[key].sfx?' - '+esc(G8[key].file.name):''}</button>`).join('');$('res8').classList.remove('hide');}
+  $('dl8').innerHTML=(ks.length>1?`<button class="pri" data-all="1">Download all ${ks.length} as ZIP – separate Excel files</button>`:'')+ks.map(key=>`<button class="pri" data-g="${key}">Download Excel - ${esc(G8[key].gstin)} (FY ${esc(G8[key].fy)})${G8[key].merged?' - combined from '+G8[key].parts.length+' files':(G8[key].sfx?' - '+esc(G8[key].file.name):'')}</button>`).join('');$('res8').classList.remove('hide');}
+
+let R8=[];
+const pmin8=f=>{let m=1e9;for(const n in f.rows)f.rows[n].forEach(x=>{const p=per8(x.per);if(p<m)m=p;});return m;};
+const prange8=f=>{const a=new Set();for(const n in f.rows)f.rows[n].forEach(x=>{if(x.per)a.add(x.per)});const l=[...a].sort((x,y)=>per8(x)-per8(y));return l.length?(l.length>1?l[0]+' to '+l[l.length-1]:l[0]):'-';};
+const keys8=f=>{const s=new Set();for(const n in f.rows){const ty=T8.find(t=>t[0]===n)[1];f.rows[n].forEach(x=>s.add([n.replace(/A$/,''),x.f[0],x.f[2],x.f[4],ty===1?String(x.f[3]).trim().toUpperCase().charAt(0):''].join('|')));}return s;};
+function group8(){
+  const mode=$('c8mg').value;G8={};R8.forEach(r=>{r.gw=[];});
+  const grp={};R8.forEach(r=>{const b=(r.gstin||'?')+'|'+(r.fy||'?');(grp[b]=grp[b]||[]).push(r);});
+  for(const b in grp){const L=grp[b].slice().sort((x,y)=>y.genT-x.genT),bySig={},order=[];
+    L.forEach(f=>{const sg=f.issues.length?'ERR|'+f.name:JSON.stringify([f.legal,f.rows]);if(!bySig[sg]){bySig[sg]=[];order.push(sg);}bySig[sg].push(f);});
+    const reps=order.map(sg=>bySig[sg][0]),fsOf=new Map(reps.map((f,i)=>[f,bySig[order[i]]])),cl=[];
+    reps.forEach(f=>fsOf.get(f).slice(1).forEach(d=>d.gw.push('Identical copy of '+f.name+' - ignored, counted once')));
+    if(mode==='sep'||reps.length<2)reps.forEach(f=>cl.push([f]));
+    else{const K=new Map(),kk=f=>{if(!K.has(f))K.set(f,keys8(f));return K.get(f);};
+      const ov=(p,q)=>{const A=kk(p),B=kk(q);if(!A.size||!B.size)return 0;const [sm,lg]=A.size<=B.size?[A,B]:[B,A];let c=0;sm.forEach(k=>{if(lg.has(k))c++;});return c/sm.size;};
+      reps.forEach(f=>{if(f.issues.length){cl.push([f]);return;}
+        const t=cl.find(c=>!c[0].issues.length&&(mode==='merge'||c.every(m=>ov(f,m)<0.2)));if(t)t.push(f);else cl.push([f]);});}
+    cl.forEach((c,i)=>{const k=i?b+'|'+(i+1):b,sfx=i?'_'+(i+1):'';
+      if(cl.length>1)c.forEach(f=>f.gw.push(mode==='sep'?'Several files for this GSTIN and FY ('+cl.length+') - kept as separate workbooks because \"Never combine\" is selected':'Another file for this GSTIN and FY has largely the same documents but different content ('+cl.length+' versions) - each version is kept as its own workbook. Choose \"Always combine\" to put them together'));
+      if(c.length===1){const use=c[0];G8[k]={gstin:use.gstin,fy:use.fy,all:fsOf.get(use),sfx,file:use,legal:use.legal,gen:use.gen,rows:use.rows};return;}
+      /* several parts of the same year: earliest GSTR-2B month first; a document that is in a newer file is dropped from the older one */
+      const parts=c.slice().sort((x,y)=>pmin8(x)-pmin8(y)||x.genT-y.genT),dk=(n,x)=>[n,x.f[0],x.f[2],x.f[4],x.f[3]].join('|'),info=[];let dropped=0;const kept=new Map();
+      parts.forEach(p=>{const nk=new Set();parts.filter(q=>q!==p&&q.genT>p.genT).forEach(q=>{for(const n in q.rows)q.rows[n].forEach(x=>nk.add(dk(n,x)));});
+        const rr={};let tot=0,d=0;for(const n in p.rows)rr[n]=p.rows[n].filter(x=>{tot++;if(nk.has(dk(n,x))){d++;return false;}return true;});
+        kept.set(p,rr);dropped+=d;info.push({name:p.name,gen:p.gen,per:prange8(p),n:tot,drop:d});});
+      const rows={};T8.forEach(([n])=>{if(parts.some(p=>p.rows[n]))rows[n]=parts.flatMap(p=>kept.get(p)[n]||[]);});
+      const newest=c.slice().sort((x,y)=>y.genT-x.genT)[0],cnt={};for(const n in rows)cnt[n]=rows[n].length;
+      const mf={name:parts.map(p=>p.name).join(' + '),issues:[],gw:[],gstin:newest.gstin,fy:newest.fy,legal:newest.legal,gen:newest.gen,cnt,
+        warn:['Combined from '+parts.length+' files'+(dropped?'; '+dropped+' document row(s) present in more than one file were counted once (the newest file is kept)':'')]};
+      parts.forEach(p=>p.gw.push('Combined with the other file(s) into the merged workbook'));
+      G8[k]={gstin:newest.gstin,fy:newest.fy,all:parts.flatMap(p=>fsOf.get(p)),sfx,file:mf,legal:newest.legal,gen:newest.gen,rows,merged:true,parts,info};});}
+}
 async function run8(files){
   const T=$('ptxt8');T.textContent='Reading files\u2026';const items=[];
   try{for(const f of files){
@@ -1624,15 +1742,12 @@ async function run8(files){
     else if(/\.xlsx$/i.test(f.name))items.push({name:f.name,buf:await f.arrayBuffer()});}}catch(e){T.textContent='Could not open: '+e.message;return;}
   if(!items.length){T.textContent='No .xlsx files found.';return;}
   const rs=[];for(let i=0;i<items.length;i++){T.textContent='Reading file '+(i+1)+' of '+items.length;await new Promise(r=>setTimeout(r));const r=parse8(items[i].buf,items[i].name);r.name=items[i].name;rs.push(r);}
-  G8={};
-  const grp={};rs.forEach(r=>{const b=(r.gstin||'?')+'|'+(r.fy||'?');(grp[b]=grp[b]||[]).push(r);});
-  for(const b in grp){const L=grp[b].sort((x,y)=>y.genT-x.genT),bySig={},order=[];
-    L.forEach(f=>{const sg=f.issues.length?'ERR|'+f.name:JSON.stringify([f.legal,f.rows]);if(!bySig[sg]){bySig[sg]=[];order.push(sg);}bySig[sg].push(f);});
-    order.forEach((sg,i)=>{const fs=bySig[sg],use=fs[0],k=i?b+'|'+(i+1):b;
-      G8[k]={gstin:use.gstin,fy:use.fy,all:fs,sfx:i?'_'+(i+1):'',file:use,legal:use.legal,gen:use.gen,rows:use.rows};
-      fs.slice(1).forEach(f=>f.warn.push('Identical copy of '+use.name+' - ignored, counted once'));
-      if(order.length>1)fs.forEach(f=>f.warn.push('Another file for this GSTIN and FY has different content ('+order.length+' versions) - each is kept as its own workbook, nothing is merged'));});}
-  T.textContent='Done';render8();$('msg8').textContent='';}
+  const have=new Set(R8.map(r=>r.name+'|'+r.gen));let added=0,skipped=0;
+  rs.forEach(r=>{const k=r.name+'|'+r.gen;if(have.has(k)){skipped++;return}have.add(k);r.gw=[];R8.push(r);added++;});
+  /* FY 2024-25 only: default amendments to "replace with revised" (unless the user has already chosen) */
+  if(!$('c8am').dataset.u)$('c8am').value=R8.some(r=>parseInt(r.fy,10)===2024)?'rep':'app';
+  group8();
+  T.textContent='Done - '+R8.length+' file(s) loaded'+(skipped?' ('+skipped+' already loaded, skipped)':'');render8();$('msg8').textContent='';}
 $('dl8').onclick=async e=>{const t=e.target;if(t.dataset&&t.dataset.all){t.disabled=true;try{const o=opt8();
       const r=await zipEach(Object.keys(G8),async k=>{const g=G8[k],w=wb8(g,o);if(!w.c.out.length)throw new Error('no rows were read');return {name:'GSTR_8A_Conso_'+g.gstin+'_FY'+g.fy+(g.sfx||'')+'.xlsx',data:await buildXlsx(w.sheets)};},$('msg8'));
       await save8('GSTR_8A_Conso_'+r.n+'_Excel_Files.zip',r.blob);if(r.fail.length)$('msg8').textContent+=' Not created for '+r.fail.join('; ');
@@ -1641,10 +1756,171 @@ $('dl8').onclick=async e=>{const t=e.target;if(t.dataset&&t.dataset.all){t.disab
   await save8('GSTR_8A_Conso_'+g.gstin+'_FY'+g.fy+(g.sfx||'')+'.xlsx',await buildXlsx(r.sheets));}catch(x){$('msg8').textContent='Error: '+x.message;}};
 async function save8(name,data){const m=$('msg8');let d=null;try{d=typeof claude!=='undefined'?await claude.use('downloads'):null;}catch(e){}
   try{if(d)await d.save({filename:name,data});else dl(name,data);m.textContent='Saved '+name;}catch(e){m.textContent=e&&e.code==='declined'?'Download cancelled.':'Could not save: '+(e&&e.message||e);}}
-['c8am','c8neg','c8eco'].forEach(i=>$(i).onchange=()=>{if(Object.keys(G8).length)render8();});
+['c8am','c8neg','c8eco'].forEach(i=>$(i).onchange=()=>{if(i==='c8am')$('c8am').dataset.u='1';if(Object.keys(G8).length)render8();});
+$('c8mg').onchange=()=>{if(R8.length){group8();render8();}};
+$('c8clr').onclick=()=>{delete $('c8am').dataset.u;R8=[];G8={};$('res8').classList.add('hide');$('ptxt8').textContent='';$('msg8').textContent='';$('g8').value='';};
 $('g8').onchange=e=>run8([...e.target.files]);
 const d8=$('drop8');regPaste(d8,files=>run8(files));['dragenter','dragover'].forEach(e=>d8.addEventListener(e,x=>{x.preventDefault();d8.classList.add('over');}));
 ['dragleave','drop'].forEach(e=>d8.addEventListener(e,x=>{x.preventDefault();d8.classList.remove('over');}));d8.addEventListener('drop',e=>run8([...e.dataTransfer.files]));
+/* ---------- GSTR-1 E-invoice Conso (monthly "EINV_GSTIN_FY" Excel files from the portal) ---------- */
+/*EI-CORE-START*/
+const SEI=[['b2b','B2B, SEZ, DE'],['cdnr','Credit/Debit note (CDNR)'],['cdnur','CDNUR'],['exp','Export (EXP)']];
+const CEI=[['GSTIN/UIN of Recipient',['GSTIN/UIN of Recipient']],['Receiver Name',['Receiver Name']],['Invoice / Note number',['Invoice number','Note Number']],
+ ['Invoice / Note type',['Invoice Type','Note Type']],['Invoice / Note date',['Invoice date','Note Date']],['Invoice / Note value',['Invoice value','Note value']],
+ ['Place of Supply',['Place of Supply']],['Reverse Charge',['Reverse Charge']],['Note Supply Type',['Note Supply Type']],['Applicable % of Tax Rate',['Applicable % of Tax Rate']],
+ ['E-Commerce GSTIN',['E-Commerce GSTIN']],['UR Type',['UR Type']],['Export Type',['Export Type']],['Rate',['Rate']],['Taxable Value',['Taxable Value']],['Integrated Tax',['Integrated Tax']],
+ ['Central Tax',['Central Tax']],['State/UT Tax',['State/UT Tax']],['Cess Amount',['Cess Amount']],['Port Code',['Port Code']],['Shipping Bill Number',['Shipping Bill Number']],
+ ['Shipping Bill Date',['Shipping Bill Date']],['IRN',['IRN']],['IRN date',['IRN date']],['E-invoice status',['E-invoice status']],
+ ['GSTR-1 auto-population/ deletion upon cancellation date',['GSTR-1 auto-population/ deletion upon cancellation date']],
+ ['GSTR-1 auto-population/ deletion status',['GSTR-1 auto-population/ deletion status']],['Error in auto-population/ deletion',['Error in auto-population/ deletion']]];
+const KEEPEI=new Set(['GSTIN/UIN of Recipient','Receiver Name','Invoice / Note number','Invoice / Note type','Invoice / Note date','Invoice / Note value','Place of Supply','Reverse Charge','Applicable % of Tax Rate','Rate','Taxable Value','Integrated Tax','Central Tax','State/UT Tax','Cess Amount','IRN','IRN date','E-invoice status']);
+const NUMEI=new Set(['Invoice / Note value','Applicable % of Tax Rate','Rate','Taxable Value','Integrated Tax','Central Tax','State/UT Tax','Cess Amount']);
+const NEGEI=['Invoice / Note value','Taxable Value','Integrated Tax','Central Tax','State/UT Tax','Cess Amount'];
+const DATEEI=new Set(['Invoice / Note date','IRN date','Shipping Bill Date','GSTR-1 auto-population/ deletion upon cancellation date']);
+const CENEI=new Set(['Month','Section','Invoice / Note type','Invoice / Note date','Place of Supply','Reverse Charge','Applicable % of Tax Rate','Rate','IRN date','E-invoice status','Shipping Bill Date','Port Code']);
+const MONEI={JAN:1,FEB:2,MAR:3,APR:4,MAY:5,JUN:6,JUL:7,AUG:8,SEP:9,OCT:10,NOV:11,DEC:12},MN3EI=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const perEI=p=>(+p.slice(2))*12+(+p.slice(0,2)),labEI=p=>MN3EI[+p.slice(0,2)-1]+'-'+p.slice(4);
+const dEI=s=>{const m=/^(\d{1,2})[-\/ ]([A-Za-z]{3}|\d{1,2})[-\/ ](\d{4})$/.exec(String(s==null?'':s).trim());if(!m)return null;const mo=/^\d/.test(m[2])?+m[2]:MONEI[m[2].toUpperCase()];return mo?new Date(+m[3],mo-1,+m[1]):null;};
+const serEI=n=>{const d=new Date(Math.round((n-25569)*864e5)),p=x=>String(x).padStart(2,'0');return p(d.getUTCDate())+'-'+MN3EI[d.getUTCMonth()]+'-'+d.getUTCFullYear();};
+const secOfEI=n=>{n=String(n).toLowerCase().trim();return /^b2b/.test(n)?'b2b':n==='cdnr'?'cdnr':n==='cdnur'?'cdnur':/^exp/.test(n)?'exp':null;};
+const blankEI=r=>!r||!r.some(c=>c!=null&&String(c).trim()!=='');
+function parseEI(buf,name){
+  const o={name,issues:[],fy:'',gstin:'',legal:'',per:'',upd:0,sh:{},cnt:{}};
+  let wb;try{wb=XLSX.read(buf,{type:'array'});}catch(e){o.issues.push('Could not open the file: '+e.message);return o;}
+  const rm=sx(wb,'Read me');
+  if(rm)rm.slice(0,16).forEach(r=>{const i=r.findIndex(c=>typeof c==='string'&&c.trim()),k=i<0?'':String(r[i]).trim().toLowerCase(),v=r.slice(i+1).find(c=>c!=null&&String(c).trim()!=='');if(v==null)return;
+    if(k==='financial year')o.fy=String(v).trim();else if(k==='tax period')o.per=String(v).trim().padStart(6,'0');else if(k==='gstin')o.gstin=String(v).trim();else if(k==='legal name')o.legal=String(v).trim();
+    else if(k==='date updated till'){const m=/^(\d+)-([A-Za-z]{3})-(\d+)\s+(\d+):(\d+):(\d+)/.exec(String(v).trim());if(m&&MONEI[m[2].toUpperCase()])o.upd=+new Date(+m[3],MONEI[m[2].toUpperCase()]-1,+m[1],+m[4],+m[5],+m[6]);}});
+  if(!o.gstin)o.issues.push('No GSTIN found in the "Read me" sheet - is this the e-invoice file from the GSTR-1 section of the portal?');
+  if(!/^\d{4}-\d{2}$/.test(o.fy))o.issues.push('Financial year not found in the "Read me" sheet');
+  if(!/^\d{6}$/.test(o.per))o.issues.push('Tax period not found in the "Read me" sheet');
+  wb.SheetNames.forEach(n=>{const k=secOfEI(n);if(!k)return;const R=sx(wb,n);if(!R)return;
+    const hr=R.slice(0,12).findIndex(r=>typeof r[0]==='string'&&/^(gstin\/uin of recipient|ur type|export type)$/i.test(r[0].trim()));
+    if(hr<0){o.issues.push('Sheet "'+n+'" not read - header row not found');return;}
+    const hdr=R[hr].map(x=>x==null?'':String(x).trim()),rows=R.slice(hr+1).filter(r=>!blankEI(r));o.sh[k]={hdr,rows};o.cnt[k]=rows.length;});
+  if(!Object.keys(o.sh).length&&!o.issues.length)o.issues.push('No b2b / cdnr / cdnur / exp sheet found. Sheets in the file: '+wb.SheetNames.join(', '));
+  return o;}
+let REI=[],GEI={};
+function groupEI(){GEI={};const by={};
+  REI.forEach(r=>{r.gw=[];if(r.issues.length)return;const k=r.gstin+'|'+r.fy;(by[k]=by[k]||[]).push(r);});
+  for(const k in by){const g={gstin:by[k][0].gstin,fy:by[k][0].fy,legal:'',byPer:{},files:by[k]};
+    by[k].slice().sort((a,b)=>a.upd-b.upd).forEach(f=>{const old=g.byPer[f.per];if(old){old.gw.push('Same tax period in a newer file ('+f.name+') - this file ignored, counted once');}g.byPer[f.per]=f;if(f.legal)g.legal=f.legal;});
+    GEI[k]=g;}}
+const optEI=()=>({neg:$('cEIneg').checked,fl:$('cEIfl').value});
+const stIdxEI=()=>CEI.findIndex(c=>c[0]==='GSTR-1 auto-population/ deletion status');
+function valEI(ix,r,t,cand){let v=null;for(const c of cand){const j=ix[c.toLowerCase()];if(j!=null&&r[j]!=null&&String(r[j]).trim()!==''){v=r[j];break;}}
+  if(v===null)return null;
+  if(NUMEI.has(t)){const x=typeof v==='number'?v:parseFloat(String(v).replace(/,/g,''));return isFinite(x)?x:v;}
+  if(DATEEI.has(t)&&typeof v==='number'&&v>20000&&v<80000)return serEI(v);
+  return typeof v==='string'?v.trim():v;}
+const isCrEI=(k,ty)=>(k==='cdnr'||k==='cdnur')&&/^c/i.test(String(ty||'').trim());
+const isFailEI=v=>/fail/i.test(String(v||''));
+function consoEI(g,o){
+  const mm=Object.values(g.byPer).sort((a,b)=>perEI(a.per)-perEI(b.per)),src={},rawRows=[];let skipped=0;
+  const si=stIdxEI();
+  SEI.forEach(([k])=>{src[k]=0;mm.forEach(f=>{const s=f.sh[k];if(!s)return;
+    const ix={};s.hdr.forEach((h,j)=>{const l=h.toLowerCase();if(!(l in ix))ix[l]=j;});
+    s.rows.forEach(r=>{src[k]++;const vals=CEI.map(([t,cand])=>valEI(ix,r,t,cand));
+      if(o.fl==='skip'&&isFailEI(vals[si])){skipped++;return;}
+      if(o.neg&&isCrEI(k,vals[3]))NEGEI.forEach(t=>{const i=CEI.findIndex(c=>c[0]===t);if(typeof vals[i]==='number'&&vals[i])vals[i]=-Math.abs(vals[i]);});
+      rawRows.push({k,per:f.per,vals});});});});
+  const keep=CEI.map((c,i)=>KEEPEI.has(c[0])||rawRows.some(r=>r.vals[i]!==null&&r.vals[i]!=='')),heads=['Month','Section',...CEI.filter((c,i)=>keep[i]).map(c=>c[0])];
+  const rows=rawRows.map(r=>[labEI(r.per),SEI.find(s=>s[0]===r.k)[1],...r.vals.filter((v,i)=>keep[i]).map(v=>v===null?'':v)]);
+  return {heads,rows,keys:rawRows.map(r=>r.k),pers:rawRows.map(r=>r.per),src,skipped,mm,n:rows.length};}
+function srcSumEI(g,o,t){const cand=CEI.find(c=>c[0]===t)[1];let s=0;
+  Object.values(g.byPer).forEach(f=>SEI.forEach(([k])=>{const sh=f.sh[k];if(!sh)return;const ix={};sh.hdr.forEach((h,j)=>{const l=h.toLowerCase();if(!(l in ix))ix[l]=j;});
+    const tyc=['invoice type','note type'].map(x=>ix[x]).find(x=>x!=null),sti=ix['gstr-1 auto-population/ deletion status'];
+    sh.rows.forEach(r=>{if(o.fl==='skip'&&sti!=null&&isFailEI(r[sti]))return;let v=0;for(const c of cand){const j=ix[c.toLowerCase()];if(j!=null&&r[j]!=null&&String(r[j]).trim()!==''){v=parseFloat(String(r[j]).replace(/,/g,''))||0;break;}}
+      if(o.neg&&isCrEI(k,tyc!=null?r[tyc]:'')&&NEGEI.includes(t))v=-Math.abs(v);s+=v;});}));return s;}
+function chkEI(g,o,c){
+  const R=[],f2=x=>Math.round(x*100)/100,H=c.heads,hi=n=>H.indexOf(n);let bad=0;
+  const add=(a,b,s,t,res)=>{if(!/^(OK|Info)/.test(res))bad++;R.push([a,b,s,t,res]);};
+  const mm=c.mm,y=parseInt(g.fy,10),want=[];for(let m=4;m<=15;m++){const mo=((m-1)%12)+1,yy=m>12?y+1:y;want.push(String(mo).padStart(2,'0')+yy);}
+  const have=new Set(mm.map(f=>f.per)),miss=want.filter(p=>!have.has(p)),extra=mm.filter(f=>!want.includes(f.per)).map(f=>labEI(f.per));
+  add('Files',mm.length+' monthly e-invoice file(s) - GSTIN '+g.gstin+' - FY '+g.fy+(g.legal?' - '+g.legal:''),'','',REI.some(r=>r.issues.length)?'Info - other file(s) in the drop could not be read, see the table':'OK - '+mm.map(f=>labEI(f.per)).join(', '));
+  add('Months','All 12 tax periods of the FY present, once each','12',have.size,!miss.length&&!extra.length?'OK - Apr to Mar, none missing':'CHECK - '+(miss.length?'missing '+miss.map(labEI).join(', '):'')+(extra.length?(miss.length?'; ':'')+'outside the FY: '+extra.join(', '):''));
+  SEI.forEach(([k,lab])=>{const s=c.src[k],out=c.keys.filter(x=>x===k).length;
+    add('Rows - '+k,'Section "'+lab+'"',s,out,s===out?'OK - every source row is in the Conso':(o.fl==='skip'&&out<s?'Info - '+(s-out)+' row(s) with Auto-population failed left out (option chosen)':'CHECK - source '+s+', Conso '+out));});
+  const st=Object.values(c.src).reduce((a,b)=>a+b,0);
+  add('Rows - all sheets','Conso rows = source rows'+(o.fl==='skip'?' - rows left out (Auto-population failed)':'')+' (no amendments in e-invoice files)',st,c.n,c.n===st-c.skipped?'OK - '+c.n+' rows':'CHECK - expected '+(st-c.skipped));
+  NEGEI.forEach(t=>{const i=hi(t),sum=f2(c.rows.reduce((s,r)=>s+(typeof r[i]==='number'?r[i]:0),0)),ex=f2(srcSumEI(g,o,t)),d=f2(sum-ex);
+    add('Totals - '+t,'Sum over all sections: source files'+(o.neg?' (credit notes negative)':'')+' vs Conso',ex,sum,Math.abs(d)<=0.05?'OK':'CHECK - difference '+d);});
+  const a0=new Date(y,3,1),a1=new Date(y+1,2,31),oo=[];let nd=0;const ni=hi('Invoice / Note number'),di=hi('Invoice / Note date');
+  c.rows.forEach((r,i)=>{const d=dEI(r[di]);if(!d){nd++;return;}if(d<a0||d>a1)oo.push('row '+(7+i)+' '+r[ni]+' dated '+r[di]);});
+  add('Date within FY '+g.fy,'Document dates inside the financial year','',oo.length,oo.length?'CHECK - '+oo.slice(0,4).join('; ')+(oo.length>4?'; ...':''):'OK - every document date falls within the FY');
+  if(nd)add('Document dates','Rows whose date could not be read','',nd,'CHECK - '+nd+' row(s) have a blank or unreadable date');
+  const seen={},du=[],gi=hi('GSTIN/UIN of Recipient'),ti=hi('Invoice / Note type');
+  c.rows.forEach((r,i)=>{const k=[c.keys[i],r[gi],r[ni],r[di],r[ti]].join('|');if(seen[k])du.push('row '+(7+i)+' '+r[ni]);seen[k]=1;});
+  add('Duplicates','Same section, GSTIN, number, date and type twice','',du.length,du.length?'CHECK - '+du.slice(0,4).join('; '):'OK - none');
+  const ii=hi('IRN'),ic={};c.rows.forEach(r=>{if(r[ii])ic[r[ii]]=(ic[r[ii]]||0)+1;});const dI=Object.keys(ic).filter(k=>ic[k]>1);
+  add('Duplicates - IRN','Same IRN on more than one row','',dI.length,dI.length?'CHECK - '+dI.slice(0,4).map(x=>x.slice(0,12)).join('; '):'OK - none');
+  const si=hi('E-invoice status'),odd={};let on=0;c.rows.forEach(r=>{if(String(r[si]).trim()!=='Valid'){odd[r[si]]=(odd[r[si]]||0)+1;on++;}});
+  add('E-invoice status','Rows with a status other than "Valid"','',on,on?'CHECK - '+Object.keys(odd).map(k=>k+': '+odd[k]).join(', '):'OK - all rows Valid');
+  const ai=hi('GSTR-1 auto-population/ deletion status');
+  if(ai>=0){const f={};let fn=0;c.rows.forEach(r=>{if(String(r[ai]).trim()!=='Auto-populated'){f[r[ai]]=(f[r[ai]]||0)+1;fn++;}});
+    const ei=hi('Error in auto-population/ deletion'),er={};c.rows.forEach(r=>{if(String(r[ai]).trim()!=='Auto-populated'){const m=String(ei>=0?r[ei]:'').slice(0,70)||'(no reason)';er[m]=(er[m]||0)+1;}});
+    add('Auto-population','Rows whose GSTR-1 status is not "Auto-populated" (they may not be in the filed GSTR-1)','',fn,fn?'CHECK - '+Object.keys(f).map(k=>k+': '+f[k]).join(', ')+' - reasons: '+Object.keys(er).map(k=>k+' ('+er[k]+')').join('; '):'OK - all rows Auto-populated');
+    if(fn){const ti2=hi('Taxable Value');add('Auto-population - taxable value','Taxable value on those rows','',f2(c.rows.reduce((s,r,i)=>s+(String(r[ai]).trim()!=='Auto-populated'&&typeof r[ti2]==='number'?r[ti2]:0),0)),'Info - use the filter on the "GSTR-1 auto-population/ deletion status" column to see them');}}
+  add('HSN tab','The HSN tab of the e-invoice files is not part of this conso','','','Info - left out');
+  const cn=c.keys.filter((k,i)=>isCrEI(k,c.rows[i][ti])).length;add('Credit notes',o.neg?'Credit notes made negative (note value, taxable value, taxes)':'Credit notes kept as downloaded (positive)','',cn,'Info - '+cn+' note(s)');
+  return {R,bad};}
+function wbEI(g,o){
+  const c=consoEI(g,o),k=chkEI(g,o,c),H=c.heads,n=c.n,L=6+Math.max(n,1),AM=new Set(NEGEI.map(t=>H.indexOf(t)));
+  const sub=q=>({f:'SUBTOTAL(9,'+colL(q+1)+'7:'+colL(q+1)+L+')'}),srow=H.map((x,q)=>AM.has(q)?sub(q):'');
+  const rows=[['','GSTR-1 e-invoice conso'],['',g.fy||''],['',g.legal||''],['',g.gstin],['',...srow],['',...H],...c.rows.map(r=>['',...r])];
+  const wd=[2.6,...H.map(h=>h==='Receiver Name'?45:h==='IRN'?30:AM.has(H.indexOf(h))?16:/error|auto-population/i.test(h)?30:Math.max(11,Math.min(h.length+2,24)))];
+  const sheets=[{name:'EINV Conso',rows,wd,freeze:6,filter:[5,rows.length-1,1],noGrid:true,
+    style:(r,q,v)=>{if(q===0)return 0;const j=q-1;return r<4?11:r===4?(AM.has(j)?12:0):r===5?14:(CENEI.has(H[j])?9:8);}}];
+  const ref=h=>"'EINV Conso'!$"+colL(H.indexOf(h)+1)+'$7:$'+colL(H.indexOf(h)+1)+'$'+L;
+  const HS=['Rows','Invoice / Note value','Taxable Value','Integrated Tax','Central Tax','State/UT Tax','Cess','Total tax'],src6=NEGEI;
+  const line=(col,r,lab)=>[lab,{f:'COUNTIFS('+ref(col)+',$A'+r+')'},...src6.map(t=>({f:'SUMIFS('+ref(t)+','+ref(col)+',$A'+r+')'})),{f:'SUM(E'+r+':H'+r+')'}];
+  const tot=(r1,r2)=>['Total',...['B','C','D','E','F','G','H','I'].map(x=>({f:r2>=r1?'SUM('+x+r1+':'+x+r2+')':'0'}))];
+  /* NEGEI order is value, taxable, IGST, CGST, SGST, Cess = columns C..H of the summary */
+  const ms=c.mm.map(f=>labEI(f.per)),sr=[['GSTR-1 e-invoices - month-wise (tax period)'],['GSTIN '+g.gstin+' - FY '+g.fy],[''],['Tax period',...HS]];
+  ms.forEach((m,i)=>sr.push(line('Month',5+i,m)));sr.push(tot(5,4+ms.length));
+  const hr2=sr.length+1;sr.push([''],['Section-wise',...HS]);const s0=sr.length+1;
+  SEI.forEach(([kk,lab],i)=>sr.push(line('Section',s0+i,lab)));sr.push(tot(s0,s0+SEI.length-1),[''],['Both tables read the "EINV Conso" tab. Credit notes are negative'+(o.neg?'':' only if the option is ticked (it is not now)')+'. The HSN tab of the e-invoice files is not part of this conso.']);
+  sheets.push({name:'Month summary',rows:sr,wd:[24,10,18,18,18,18,16,18,20],freeze:4,heights:{3:34,[hr2]:34},style:(r,q,v)=>(r===3||r===hr2)?3:(q>=2&&r>3&&r!==hr2?6:5)});
+  const cr=[['Check','Detail','Source','Output','Result'],['File',Object.values(g.byPer).length+' file(s): '+g.files.map(f=>f.name).join(', '),'','',g.files.some(f=>f.gw&&f.gw.length)?g.files.flatMap(f=>f.gw||[]).join('; '):'OK'],...k.R];
+  sheets.push({name:'Checks',rows:cr,wd:[34,80,14,14,120],freeze:1,filter:[0,cr.length-1],heights:{0:30},style:(r,q,v)=>r===0?3:(q===4&&!/^(OK|Info)/.test(v)?7:(typeof v==='number'&&q>=2?6:5))});
+  return {sheets,c,k};}
+/*EI-CORE-END*/
+function renderEI(){
+  const o=optEI(),ks=Object.keys(GEI);let rowsT=0,bad=0,warn=0;const tr=[];
+  ks.forEach(key=>{const g=GEI[key],c=consoEI(g,o),k=chkEI(g,o,c);rowsT+=c.n;
+    const iss=k.R.filter(r=>!/^(OK|Info)/.test(r[4])).map(r=>r[0]+': '+r[4]),cl=k.bad?'er':'ok';if(k.bad)bad++;
+    const ti=c.heads.indexOf('Taxable Value'),tv=c.rows.reduce((s,r)=>s+(typeof r[ti]==='number'?r[ti]:0),0),cn=kk=>c.keys.filter(x=>x===kk).length;
+    tr.push(`<tr><td>${esc(g.gstin)}</td><td>${esc(g.fy)}</td><td class="n">${c.mm.length} of 12</td><td class="n">${cn('b2b')}</td><td class="n">${cn('cdnr')}</td><td class="n">${cn('cdnur')}</td><td class="n">${cn('exp')}</td><td class="n">${fmt(tv)}</td><td class="${cl}">${esc(iss.join('; ')||'OK')}</td></tr>`);});
+  const bf=REI.filter(r=>r.issues.length);
+  bf.forEach(r=>{warn++;tr.push(`<tr><td colspan="8">${esc(r.name)}</td><td></td><td class="er">${esc(r.issues.join('; '))}</td></tr>`);});
+  $('statsEI').innerHTML=`<div><b>${REI.length}</b><span>files read</span></div><div><b>${ks.length}</b><span>GSTIN / FY</span></div><div><b>${rowsT}</b><span>rows in the Conso</span></div><div><b class="${warn?'wn':''}">${warn}</b><span>files not read</span></div><div><b class="${bad?'er':'ok'}">${bad}</b><span>need checking</span></div>`;
+  $('tbEI').innerHTML='<tr>'+['GSTIN','FY','Months','B2B / SEZ / DE','CDNR','CDNUR','EXP','Taxable value (\u20B9)','Checks'].map(x=>`<th>${x}</th>`).join('')+'</tr>'+tr.join('');
+  $('dlEI').innerHTML=(ks.length>1?`<button class="pri" data-all="1">Download all ${ks.length} as ZIP \u2013 separate Excel files</button>`:'')+ks.map(key=>`<button class="pri" data-g="${key}">Download Excel - ${esc(GEI[key].gstin)} (FY ${esc(GEI[key].fy)})</button>`).join('');
+  $('resEI').classList.remove('hide');}
+async function runEI(files){
+  const T=$('ptxtEI');T.textContent='Reading files\u2026';const items=[];
+  try{for(const f of files){
+    if(/\.zip$/i.test(f.name)){const z=await JSZip.loadAsync(f);for(const n of Object.keys(z.files)){const e=z.files[n],b=n.split('/').pop();if(!e.dir&&/\.xlsx$/i.test(n)&&!/__MACOSX/.test(n)&&!/^~\$/.test(b))items.push({name:b,buf:await e.async('arraybuffer')});}}
+    else if(/\.xlsx$/i.test(f.name)&&!/^~\$/.test(f.name))items.push({name:f.name,buf:await f.arrayBuffer()});}}catch(e){T.textContent='Could not open: '+e.message;return;}
+  if(!items.length){T.textContent='No .xlsx files found.';return;}
+  let added=0,skipped=0;const have=new Set(REI.map(r=>r.name+'|'+r.upd+'|'+r.per));
+  for(let i=0;i<items.length;i++){T.textContent='Reading file '+(i+1)+' of '+items.length;await new Promise(r=>setTimeout(r));
+    const r=parseEI(items[i].buf,items[i].name);r.name=items[i].name;const k=r.name+'|'+r.upd+'|'+r.per;if(have.has(k)){skipped++;continue;}have.add(k);REI.push(r);added++;}
+  groupEI();T.textContent='Done - '+REI.length+' file(s) loaded'+(skipped?' ('+skipped+' already loaded, skipped)':'');renderEI();$('msgEI').textContent='';}
+async function saveEI(name,data){const m=$('msgEI');let d=null;try{d=typeof claude!=='undefined'?await claude.use('downloads'):null;}catch(e){}
+  try{if(d)await d.save({filename:name,data});else dl(name,data);m.textContent='Saved '+name;}catch(e){m.textContent=e&&e.code==='declined'?'Download cancelled.':'Could not save: '+(e&&e.message||e);}}
+$('dlEI').onclick=async e=>{const t=e.target;const nm=g=>'GSTR1_EINV_Conso_'+g.gstin+'_FY'+g.fy+'.xlsx';
+  if(t.dataset&&t.dataset.all){t.disabled=true;try{const o=optEI();
+      const r=await zipEach(Object.keys(GEI),async k=>{const g=GEI[k],w=wbEI(g,o);if(!w.c.n)throw new Error('no rows were read');return {name:nm(g),data:await buildXlsx(w.sheets)};},$('msgEI'));
+      await saveEI('GSTR1_EINV_Conso_'+r.n+'_Excel_Files.zip',r.blob);if(r.fail.length)$('msgEI').textContent+=' Not created for '+r.fail.join('; ');
+    }catch(x){$('msgEI').textContent='Error: '+x.message;}finally{t.disabled=false;}return;}
+  const k=t.dataset&&t.dataset.g;if(!k)return;try{$('msgEI').textContent='Building workbook\u2026';const g=GEI[k],r=wbEI(g,optEI());if(!r.c.n){$('msgEI').textContent='Nothing to export - no rows were read. See the Checks column in the table above.';return;}
+    await saveEI(nm(g),await buildXlsx(r.sheets));}catch(x){$('msgEI').textContent='Error: '+x.message;}};
+['cEIneg','cEIfl'].forEach(i=>$(i).onchange=()=>{if(Object.keys(GEI).length)renderEI();});
+$('cEIclr').onclick=()=>{REI=[];GEI={};$('resEI').classList.add('hide');$('ptxtEI').textContent='';$('msgEI').textContent='';$('gEI').value='';};
+$('gEI').onchange=e=>runEI([...e.target.files]);
+const dEIz=$('dropEI');regPaste(dEIz,files=>runEI(files));['dragenter','dragover'].forEach(e=>dEIz.addEventListener(e,x=>{x.preventDefault();dEIz.classList.add('over');}));
+['dragleave','drop'].forEach(e=>dEIz.addEventListener(e,x=>{x.preventDefault();dEIz.classList.remove('over');}));dEIz.addEventListener('drop',e=>runEI([...e.dataTransfer.files]));
 
 return {};
 })();
@@ -1947,9 +2223,14 @@ function setMode0(k){
     $('step2').classList.add('hide');$('p2b').classList.remove('hide');$('foot').textContent='';return;}
   $('m2b').classList.remove('sel');$('p2b').classList.add('hide');setModePdf(k);}
 function setMode(k){
-  $('m6').classList.remove('sel');
+  $('m6').classList.remove('sel');$('pH').classList.add('hide');$('mH').classList.remove('sel');
   $('p5').classList.add('hide');$('m5').classList.remove('sel');$('p9').classList.add('hide');$('m9').classList.remove('sel');
   $('p8a').classList.add('hide');$('m8a').classList.remove('sel');
+  $('pEI').classList.add('hide');$('mEI').classList.remove('sel');
+  if(k==='hx'){MODE='hx';recs=[];['m1','m3','m4','m2b','m5','m9','m8a'].forEach(x=>$(x).classList.remove('sel'));$('mH').classList.add('sel');
+    $('step2').classList.add('hide');$('p2b').classList.add('hide');$('pH').classList.remove('hide');$('foot').textContent='';return;}
+  if(k==='ei'){MODE='ei';recs=[];['m1','m3','m4','m2b','m5','m9','m8a'].forEach(x=>$(x).classList.remove('sel'));$('mEI').classList.add('sel');
+    $('step2').classList.add('hide');$('p2b').classList.add('hide');$('pEI').classList.remove('hide');$('foot').textContent='';return;}
   if(k==='a8'){MODE='a8';recs=[];['m1','m3','m4','m2b','m5','m9'].forEach(x=>$(x).classList.remove('sel'));$('m8a').classList.add('sel');
     $('step2').classList.add('hide');$('p2b').classList.add('hide');$('p8a').classList.remove('hide');$('foot').textContent='';return;}
   if(k==='n9'){MODE='n9';recs=[];['m1','m3','m4','m2b','m5'].forEach(x=>$(x).classList.remove('sel'));$('m9').classList.add('sel');
@@ -1957,7 +2238,7 @@ function setMode(k){
   if(k==='so'){MODE='so';recs=[];['m1','m3','m4','m2b'].forEach(x=>$(x).classList.remove('sel'));$('m5').classList.add('sel');
     $('step2').classList.add('hide');$('p2b').classList.add('hide');$('p5').classList.remove('hide');$('foot').textContent='';return;}
   setMode0(k);}
-$('m5').onclick=()=>setMode('so');$('m9').onclick=()=>setMode('n9');$('m1').onclick=()=>setMode('g1');$('m4').onclick=()=>setMode('rc');$('m3').onclick=()=>setMode('g3');$('m2b').onclick=()=>setMode('b2');$('m8a').onclick=()=>setMode('a8');$('m6').onclick=()=>setMode('rs');
+$('m5').onclick=()=>setMode('so');$('m9').onclick=()=>setMode('n9');$('m1').onclick=()=>setMode('g1');$('m4').onclick=()=>setMode('rc');$('m3').onclick=()=>setMode('g3');$('m2b').onclick=()=>setMode('b2');$('m8a').onclick=()=>setMode('a8');$('mEI').onclick=()=>setMode('ei');$('m6').onclick=()=>setMode('rs');$('mH').onclick=()=>setMode('hx');
 async function run(files,box){
   const key=MODE,M=MODES[key];if(!M)return;
   $('prog').classList.remove('hide');$('res').classList.add('hide');$('ptxt').textContent='Reading files…';$('bar').firstChild.style.width='0%';
@@ -2750,5 +3031,439 @@ dz.addEventListener('drop',async e=>{const out=[];const its=[...(e.dataTransfer.
 
 return {};
 })();
-</script><div class="credit">Made by Yash Goel</div><script>(function(){var r=document.documentElement,b=document.getElementById('thm');function ap(t){r.setAttribute('data-theme',t);if(b)b.textContent=t==='dark'?'\u2600 Light':'\u263E Dark';}var t='dark';try{t=localStorage.getItem('gstTheme')||'dark';}catch(e){}ap(t);if(b)b.onclick=function(){t=t==='dark'?'light':'dark';ap(t);try{localStorage.setItem('gstTheme',t);}catch(e){}};})();</script>
+</script><div class="credit">Made by Yash Goel</div><script>(function(){var r=document.documentElement,b=document.getElementById('thm'),K='gstThemeChoice',t=null;
+function ap(x){r.setAttribute('data-theme',x);if(b)b.textContent=x==='dark'?'\u2600 Light':'\u263E Dark';}
+function save(x){try{localStorage.setItem(K,x);}catch(e){}}
+try{t=localStorage.getItem(K);}catch(e){}
+if(t!=='light'&&t!=='dark')t=null;
+ap(t||'dark');
+if(b)b.onclick=function(){t=r.getAttribute('data-theme')==='dark'?'light':'dark';ap(t);save(t);};
+/* first time with this version: ask once which look to use, then remember it as the default (the button at the top can still switch it) */
+if(!t){var o=document.createElement('div');o.id='thmAsk';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Choose light or dark mode');
+  o.style.cssText='position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(5,10,31,.62)';
+  o.innerHTML='<div style="background:var(--card);color:var(--tx);border:1px solid var(--ln);border-radius:14px;box-shadow:var(--shadow);max-width:380px;width:100%;padding:22px 22px 18px;text-align:center"><div style="font-size:18px;font-weight:700;margin:0 0 6px">Light or dark mode?</div><div style="font-size:13px;color:var(--mut);margin:0 0 16px">Pick the look you prefer. It is remembered as your default; you can change it any time with the button at the top.</div><div style="display:flex;gap:10px;justify-content:center"><button type="button" data-t="light" style="flex:1;font-size:15px;padding:12px 10px">\u2600 Light</button><button type="button" data-t="dark" style="flex:1;font-size:15px;padding:12px 10px">\u263E Dark</button></div></div>';
+  function pick(x){t=x;ap(x);save(x);o.remove();}
+  o.addEventListener('click',function(e){var x=e.target.closest&&e.target.closest('button[data-t]');if(x)pick(x.getAttribute('data-t'));});
+  o.addEventListener('mouseover',function(e){var x=e.target.closest&&e.target.closest('button[data-t]');if(x)ap(x.getAttribute('data-t'));});
+  o.addEventListener('mouseout',function(e){if(!t)ap('dark');});
+  (document.body||r).appendChild(o);var f=o.querySelector('button');if(f)f.focus();}
+})();</script>
+<script>
+(function(){
+/* HSN Verification mode: Centax tariff PDFs -> screenshots + Summary + Goods + Services (SEZ layout). Self-contained; only element ids starting hx_ are used. */
+const hxPdf=async()=>{if(!window.pdfjsLib&&!window.pdfErr)await new Promise(r=>addEventListener('pdfready',r,{once:true}));if(!window.pdfjsLib)throw new Error('PDF reader library failed to load ('+(window.pdfErr||'blocked')+')')};
+const hxXl=()=>window.ExcelJS?Promise.resolve():new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js';s.onload=res;s.onerror=()=>rej(new Error('Could not load the Excel writer (ExcelJS) from cdnjs. Check your internet connection.'));document.head.appendChild(s)});
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const files=[];let stop=false;
+const periods=()=>$('#hx_per').value.split('\n').map(s=>s.trim()).filter(Boolean);
+const speriods=()=>$('#hx_sper').value.split('\n').map(s=>s.trim()).filter(Boolean);
+const chName=n=>{const m=/chapter[\s_\-]*0*(\d{1,2})(?!\d)/i.exec(n);return m?+m[1]:null};
+const J=a=>{let s='';a.forEach((i,k)=>{if(k&&i.x-(a[k-1].x+a[k-1].w)>1.2)s+=' ';s+=i.s});return s.replace(/\s+/g,' ').trim()};
+const log=m=>{const l=$('#hx_lg');l.hidden=false;l.textContent+=m+'\n';l.scrollTop=1e9};
+const tick=()=>new Promise(r=>setTimeout(r,0));
+
+/* ---------- auto-detect chapter + period ---------- */
+const dts=t=>[...t.matchAll(/(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})/g)].map(m=>new Date(+m[3],+m[2]-1,+m[1]));
+const fDate=n=>{let m=/(20\d{2})[_\-.](\d{2})[_\-.](\d{2})/.exec(n);if(m)return new Date(+m[1],+m[2]-1,+m[3]);m=/(\d{2})[_\-.](\d{2})[_\-.](20\d{2})/.exec(n);return m?new Date(+m[3],+m[2]-1,+m[1]):null};
+const fmtD=d=>d?`${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`:'—';
+function detect(f){f.p=-1;f.how='none';const d=f.d;if(!d)return;const R=(f.svc?speriods():periods()).map(dts);let b=-1;
+ R.forEach((r,i)=>{if(r.length&&d>=r[0]&&d<=(r[1]||new Date(9999,0,1)))b=i});
+ if(b>=0){f.p=b;f.how='auto';return}
+ R.forEach((r,i)=>{if(r.length&&r[0]<=d&&(b<0||r[0]>R[b][0]))b=i});
+ if(b>=0){f.p=b;f.how='approx'}}
+function assign(f){detect(f);const n=+$('#hx_newp').value;if(!f.svc&&f.p<0&&n>=0){f.p=n;f.how='default'}}
+async function sniff(f){if(f.ch!=null||f.svc)return;await hxPdf();
+ try{const doc=await window.pdfjsLib.getDocument({data:new Uint8Array(await f.file.arrayBuffer())}).promise,pg=await doc.getPage(1),tc=await pg.getTextContent(),tx=tc.items.map(i=>i.str).join(' '),m=/CHAPTER\s+(\d{1,2})\b/i.exec(tx),hm=/HEADING\s+(\d{4})\b/i.exec(tx);if(m)f.ch=+m[1];else if(hm){f.svc=true;f.hd=+hm[1];assign(f)}doc.destroy()}catch(e){}
+ drawFiles()}
+const TAG={auto:'auto',approx:'nearest period',default:'default',manual:'manual',none:'needs period'};
+
+function drawPeriods(){const ps=periods(),keep=+$('#hx_newp').value,o=ps.map((p,i)=>`<option value="${i}">${esc(p)}</option>`).join('');
+ $('#hx_newp').innerHTML='<option value="-1">— leave unassigned —</option>'+o;$('#hx_allp').innerHTML='<option value="">— choose —</option><option value="auto">Auto-detect all</option>'+o;
+ $('#hx_newp').value=keep>=0&&keep<ps.length?keep:-1;files.forEach(f=>{if(f.how!=='manual')assign(f)});drawFiles()}
+function cover(){const codes=$('#hx_hsn').value.split(/[\n,;\t]+/).map(s=>s.replace(/\D/g,'')).filter(s=>s.length>=4&&s.length<=8);
+ const hs=codes.filter(s=>!s.startsWith('99')),sv=codes.filter(s=>s.startsWith('99'));
+ const need=[...new Set(hs.map(h=>+h.slice(0,2)))].sort((a,b)=>a-b),ps=periods(),out=[];
+ for(const c of need){const miss=[],dup=[];ps.forEach((_,i)=>{const n=files.filter(f=>!f.svc&&f.ch===c&&f.p===i).length;if(!n)miss.push(i+1);if(n>1)dup.push(i+1)});
+  if(miss.length||dup.length)out.push(`Chapter ${c}: `+(miss.length?`no PDF for period ${miss.join(', ')}`:'')+(dup.length?(miss.length?'; ':'')+`more than one PDF for period ${dup.join(', ')} (the first is used)`:''))}
+ const needS=[...new Set(sv.map(h=>+h.slice(0,4)))].sort((a,b)=>a-b),sp=speriods();
+ for(const h of needS){const miss=[],dup=[];sp.forEach((_,i)=>{const n=files.filter(f=>f.svc&&f.hd===h&&f.p===i).length;if(!n)miss.push(i+1);if(n>1)dup.push(i+1)});
+  if(miss.length||dup.length)out.push(`Services heading ${h}: `+(miss.length?`no PDF for services period ${miss.join(', ')}`:'')+(dup.length?(miss.length?'; ':'')+`more than one PDF for services period ${dup.join(', ')} (the first is used)`:''))}
+ const all=[...need.map(c=>'chapter '+c),...needS.map(h=>'heading '+h)];
+ $('#hx_cov').innerHTML=!all.length?'':out.length?'⚠ '+out.map(esc).join('<br>⚠ '):`✓ Every PDF your codes need (${all.join(', ')}) is there for all periods.`}
+function drawFiles(){const mk=l=>'<option value="-1">— choose —</option>'+l.map((p,i)=>`<option value="${i}">${esc(p)}</option>`).join(''),oG=mk(periods()),oS=mk(speriods());
+ $('#hx_tb').innerHTML=files.map((f,i)=>{const o=f.svc?oS:oG;return `<tr><td>${i+1}</td><td>${esc(f.name)}</td><td>${f.svc?'Heading '+f.hd+' (services)':(f.ch??'auto')}</td><td>${fmtD(f.d)}</td><td><select data-i="${i}">${o.replace(`value="${f.p}"`,`value="${f.p}" selected`)}</select> <small>${TAG[f.how]||''}</small></td><td><button class="hx-x" data-r="${i}" title="Remove">×</button></td></tr>`}).join('');
+ const a=files.filter(f=>f.p>=0).length;$('#hx_cnt').textContent=`${files.length} files · ${a} with a period`+(files.length-a?` · ${files.length-a} still need one`:'');cover()}
+function add(list){for(const f of list)if(/\.pdf$/i.test(f.name)){const o={file:f,name:f.name,ch:chName(f.name),d:fDate(f.name),p:-1,how:'none'},hm=/heading[\s_\-]*0*(\d{4})(?!\d)/i.exec(f.name);if(hm){o.svc=true;o.hd=+hm[1];o.ch=null}assign(o);files.push(o);sniff(o)}drawFiles()}
+$('#hx_per').oninput=drawPeriods;$('#hx_sper').oninput=drawPeriods;$('#hx_hsn').oninput=cover;$('#hx_fp').onchange=e=>{add(e.target.files);e.target.value=''};$('#hx_fd').onchange=e=>{add(e.target.files);e.target.value=''};
+$('#hx_allp').onchange=e=>{const v=e.target.value;if(v==='auto')files.forEach(assign);else if(v!=='')files.filter(f=>!f.svc).forEach(f=>{f.p=+v;f.how='manual'});e.target.value='';drawFiles()};$('#hx_clr').onclick=()=>{files.length=0;drawFiles()};
+$('#hx_tb').onchange=e=>{if(e.target.dataset.i!=null){const f=files[e.target.dataset.i];f.p=+e.target.value;f.how=f.p>=0?'manual':'none';drawFiles()}};
+$('#hx_tb').onclick=e=>{if(e.target.dataset.r!=null){files.splice(+e.target.dataset.r,1);drawFiles()}};
+const dz=$('#hx_drop');['dragover','dragenter'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('on')}));
+['dragleave','drop'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove('on')}));dz.addEventListener('drop',e=>add(e.dataTransfer.files));
+$('#hx_stop').onclick=()=>{stop=true};drawPeriods();
+
+/* ---------- compose one screenshot: replica of the Centax website ---------- */
+const IC={star:"M22 9.24l-7.19-.62L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.63-7.03L22 9.24zM12 15.4l-3.76 2.27 1-4.28-3.32-2.88 4.38-.38L12 6.1l1.71 4.04 4.38.38-3.32 2.88 1 4.28L12 15.4z",
+ edit:"M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z",
+ pin:"M16 9V4h1c.55 0 1-.45 1-1s-.45-1-1-1H7c-.55 0-1 .45-1 1s.45 1 1 1h1v5c0 1.66-1.34 3-3 3v2h5.97v7l1 1 1-1v-7H19v-2c-1.66 0-3-1.34-3-3z",
+ print:"M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z",
+ down:"M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z",
+ open:"M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z",
+ chev:"M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"};
+const CX=[15,153,200,522,580,680,853,947],TT=155;
+async function compose(label,spec,sc,fmt,msg){
+ const u=sc,FF='Roboto,Arial,Helvetica,sans-serif',VF="Verdana,'DejaVu Sans',Tahoma,sans-serif",W=990,LH=27,PY=9,BP=22,SUPS=.8;
+ const c=document.createElement('canvas'),g=c.getContext('2d');let FC=FF;
+ const F=(w,px)=>`${w} ${px*u}px ${FC}`,mw=(w,px,t)=>{g.font=F(w,px);return g.measureText(t).width/u};
+ const fit=(w,t,tw)=>20*tw/mw(w,20,t);
+ const pillPxO=fit(700,'Current Tariff (01/02/2026 onwards)',343),pillPx=fit(700,'Tariff Applicable from 01/05/2025 to …',366),titlePx=fit(700,'CHAPTER 76, ALUMINIUM AND ARTICLES THEREOF',565);
+ /* text helpers: {n} marks a superscript footnote number */
+ const wm=(w,t,px=BP)=>String(t).split(/(\{\d+\})/).reduce((a,p)=>{const m=/^\{(\d+)\}$/.exec(p);return a+(m?mw(w,px*SUPS,m[1]):(p?mw(w,px,p):0))},0);
+ const wrap=(t,maxW,w,px=BP)=>{const out=[];let cur='';for(const x of String(t).split(/\s+/).filter(Boolean)){const n=cur?cur+' '+x:x;if(cur&&wm(w,n,px)>maxW){out.push(cur);cur=x}else cur=n}if(cur)out.push(cur);return out.length?out:['']};
+ /* title: wraps onto several lines when the chapter name is long, like the portal */
+ const ttl=String(spec.title||'').toUpperCase(),tl=ttl?wrap(ttl,925,700,titlePx):[],LT=Math.round(titlePx*1.2),TTL=(spec.cls?166:TT)+Math.max(0,tl.length-1)*LT;
+ /* table geometry measured on a 1:1 Centax screenshot */
+ const SVH=377,MX=[15,154,489,553,661,835,947],DX=MX[1]+56,DW=MX[2]-12-DX,NX=MX[3]+15,NW=MX[6]-12-NX,CELLH=43,COL='#495057';
+ /* layout: the whole table is drawn in the portal's Verdana-style font */
+ FC=VF;
+ const rows=(spec.rows||[]).map(r=>{
+  const head=r.len===4||!!r.mx,w=head?700:400,P=(r.code||'').split(' ');
+  const cl=(P.length>=3&&wm(w,r.code||'')>MX[1]-MX[0]-23)?[{t:P.slice(0,2),j:1},{t:P.slice(2),j:0}]:[{t:P,j:0}];
+  const dl=wrap(r.desc||'',DW,w),R={r,head,w,cl,dl};
+  if(r.mx){R.mode='multi';R.pl=r.mx.note.map(p=>wrap(p,NW,700))}
+  else if(r.tk)R.mode='cells';
+  else if(r.rt||r.hn){R.mode='text';if(r.hn)R.pl=r.hn.map(p=>wrap(p,NW,w));else R.rl=wrap(r.rt,NW,w)}
+  else R.mode='none';
+  const un=r.mx?r.mx.unit:r.unit;R.ul=(un&&(R.mode==='cells'||R.mode==='multi'))?wrap(un,MX[3]-MX[2]-10,400):[];R.h=Math.max(cl.length,dl.length,R.rl?R.rl.length:1,R.ul.length)*LH+2*PY;
+  if(R.mode==='text'&&R.pl){const n=R.pl.reduce((a,p)=>a+p.length,0);R.h=Math.max(Math.max(cl.length,dl.length)*LH,n*LH+(R.pl.length-1)*12)+2*PY}
+  if(R.mode==='multi'){const n=R.pl.reduce((a,p)=>a+p.length,0),nh=n*LH+(R.pl.length-1)*12;R.ch=R.ul.length>1?R.ul.length*LH+8:CELLH;R.h=Math.max(2*PY+Math.max(cl.length,dl.length)*LH,nh+R.ch+26)}
+  return R});
+ FC=FF;
+ if(msg)rows.push({msg:true,h:LH+2*PY+14});
+ let H=spec.cls?TTL+SVH+2:TTL+rows.reduce((a,r)=>a+r.h,0)+(rows.length?14:60);
+ c.width=Math.round(W*u);c.height=Math.round(H*u);g.scale(1,1);
+ g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);
+ const P2=(d,x,y,s,col,rot)=>{g.save();g.translate(x*u,y*u);if(rot){g.translate(12*s*u,12*s*u);g.rotate(rot);g.translate(-12*s*u,-12*s*u)}g.scale(s*u,s*u);g.fillStyle=col;g.fill(new Path2D(d));g.restore()};
+ /* period pill: the current period is orange \"Current Tariff (dd/mm/yyyy onwards)\", earlier periods are red \"Tariff Applicable from … to …\" */
+ const curP=/onwards\s*$/i.test(String(label));g.textBaseline='middle';
+ if(curP){const fd=(String(label).match(/\d{1,2}\/\d{1,2}\/\d{4}/)||[''])[0];
+  g.beginPath();g.roundRect(23*u,17*u,425*u,60*u,14*u);g.fillStyle='#fff';g.fill();g.strokeStyle='#dcdfe3';g.lineWidth=1.3*u;g.stroke();
+  g.font=F(700,pillPxO);g.fillStyle='#FFB21B';g.fillText('Current Tariff ('+fd+' onwards)',46*u,48*u);P2(IC.chev,399,25,1.75,'#6c6f73')}
+ else{g.beginPath();g.roundRect(23*u,17*u,449*u,60*u,14*u);g.fillStyle='#fff';g.fill();g.strokeStyle='#dcdfe3';g.lineWidth=1.3*u;g.stroke();
+  g.font=F(700,pillPx);g.fillStyle='#ff0000';
+  let t='Tariff Applicable from '+label;if(mw(700,pillPx,t)>372){while(t.length&&mw(700,pillPx,t+'…')>372)t=t.slice(0,-1);t+='…'}
+  g.fillText(t,47*u,48*u);P2(IC.chev,423,25,1.75,'#6c6f73')}
+ /* icon row */
+ [['star',688],['edit',742],['pin',796],['print',850],['down',897],['open',951]].forEach(([k,cx])=>P2(IC[k],cx-12,87,1,'#1c1c1c',k==='pin'?Math.PI/4:0));
+ /* title */
+ if(tl.length){g.font=F(700,titlePx);g.fillStyle='#000';g.textAlign='center';tl.forEach((l,k)=>g.fillText(l,481*u,(135+k*LT)*u));g.textAlign='left'}
+ /* table */
+ g.strokeStyle='#000';g.lineWidth=1.3*u;
+ const ln=(x1,y1,x2,y2)=>{g.beginPath();g.moveTo(x1*u,y1*u);g.lineTo(x2*u,y2*u);g.stroke()};
+ const dwd=(t,x,yy,w)=>{let cx=x;String(t).split(/(\{\d+\})/).forEach(p=>{if(!p)return;const m=/^\{(\d+)\}$/.exec(p);if(m){g.font=F(w,BP*SUPS);g.fillText(m[1],cx*u,(yy-7)*u);cx+=mw(w,BP*SUPS,m[1])}else{g.font=F(w,BP);g.fillText(p,cx*u,yy*u);cx+=mw(w,BP,p)}});return cx-x};
+ const dln=(line,x0,x1,yy,w,just)=>{const ws=line.split(' ');if(!just||ws.length<2){dwd(line,x0,yy,w);return}const ww=ws.map(t=>wm(w,t)),gap=(x1-x0-ww.reduce((a,b)=>a+b,0))/(ws.length-1);let cx=x0;ws.forEach((t,i)=>{dwd(t,cx,yy,w);cx+=ww[i]+gap})};
+ const mid=(a,b,t,w)=>(a+b)/2-wm(w,t)/2;
+ const drawRow=(R,y,yb)=>{FC=VF;const r=R.r,w=R.w,ty=k=>y+PY+LH/2+k*LH,m=R.mode;
+  [0,1,2,3,6].forEach(i=>ln(MX[i],y,MX[i],yb));
+  if(m==='cells'||m==='none'||m==='text')[4,5].forEach(i=>{if(m!=='text')ln(MX[i],y,MX[i],yb)});
+  if(m==='multi')[4,5].forEach(i=>ln(MX[i],yb-R.ch,MX[i],yb));
+  g.fillStyle=COL;g.textAlign='left';
+  R.cl.forEach((L,k)=>{const wd=L.t,yy=ty(k);if(L.j&&wd.length>1){dwd(wd[0],MX[0]+13,yy,w);const wr=wm(w,wd[1]);dwd(wd[1],MX[1]-10-wr,yy,w)}else dwd(wd.join(' '),MX[0]+13,yy,w)});
+  if(r.dash)dwd(r.dash,MX[1]+10,ty(0),w);
+  R.dl.forEach((l,k)=>dln(l,DX,DX+DW,ty(k),w,k<R.dl.length-1));
+  if(m==='cells'){const cy=ty(0);R.ul.forEach((l,k)=>dwd(l,mid(MX[2],MX[3],l,400),cy+k*LH,400));r.tk.forEach((v,i)=>dwd(v,mid(MX[3+i],MX[4+i],v,400),cy,400))}
+  else if(m==='text'){if(R.pl){let yy=ty(0);R.pl.forEach(p=>{p.forEach((l,k)=>{dln(l,NX,NX+NW,yy,w,k<p.length-1);yy+=LH});yy+=12})}else R.rl.forEach((l,k)=>dln(l,NX,NX+NW,ty(k),w,k<R.rl.length-1));if(r.unit)dwd(r.unit,mid(MX[2],MX[3],r.unit,400),ty(0),400)}
+  else if(m==='multi'){const mx=r.mx;let yy=ty(0);R.pl.forEach(p=>{p.forEach((l,k)=>{dln(l,NX,NX+NW,yy,700,k<p.length-1);yy+=LH});yy+=12});
+   const cy=R.ul.length>1?yb-R.ch+17:yb-21;mx.cells.forEach((t,i)=>dwd(t,mid(MX[3+i],MX[4+i],t,400),cy,400));R.ul.forEach((l,k)=>dwd(l,mid(MX[2],MX[3],l,400),cy+k*LH,400))}
+  FC=FF};
+ let y=TTL;ln(MX[0],y,MX[6],y);
+ for(const R of rows){const yb=y+R.h;
+  if(R.msg){ln(MX[0],y,MX[0],yb);ln(MX[6],y,MX[6],yb);g.font=F(400,BP);g.fillStyle='#495057';g.fillText(msg,(MX[0]+10)*u,(y+PY+LH/2+6)*u);ln(MX[0],yb,MX[6],yb);y=yb;continue}
+  drawRow(R,y,yb);ln(MX[0],yb,MX[6],yb);y=yb}
+ /* services: top of the Centax CLASSIFICATION OF SERVICES table, cut at a fixed height like the portal view */
+ if(spec.cls){FC=VF;const X1=15,XD=262,X2=947,PL=7,PR=8,wA=XD-X1-2*PL,wB=X2-XD-PL-PR,rowsS=[];
+  const tt=wrap(spec.cls.title||'CLASSIFICATION OF SERVICES',X2-X1-16,700);rowsS.push({k:'t',tl:tt,h:tt.length*LH+21});
+  [{a:'Section, Heading or Group',b:'Service Description',bold:1},...spec.cls.rows.map(r=>({a:r.a,b:r.b,bold:!/^\d/.test(r.a)}))].forEach(r=>{const w=r.bold?700:400,la=wrap(r.a,wA,w),lb=wrap(r.b,wB,w);rowsS.push({k:'r',la,lb,w,h:Math.max(la.length,lb.length)*LH+13})});
+  g.save();g.beginPath();g.rect(0,TTL*u,W*u,SVH*u);g.clip();g.fillStyle=COL;g.textAlign='left';
+  let yy=TTL;ln(X1,yy,X2,yy);
+  rowsS.forEach((R,ri)=>{const yb=yy+R.h;
+   if(R.k==='t'){R.tl.forEach((l,k)=>{const wd=wm(700,l);dwd(l,(X1+X2)/2-wd/2,yy+20+k*LH,700)});ln(X1,yy,X1,yb);ln(X2,yy,X2,yb)}
+   else{R.la.forEach((l,k)=>dln(l,X1+PL,XD-PL,yy+20+k*LH,R.w,k<R.la.length-1));R.lb.forEach((l,k)=>dln(l,XD+PL,X2-PR,yy+20+k*LH,R.w,k<R.lb.length-1));ln(X1,yy,X1,yb);ln(XD,yy,XD,yb);ln(X2,yy,X2,yb)}
+   ln(X1,yb,X2,yb);yy=yb});
+  g.restore();FC=FF}
+ /* scrollbar */
+ g.fillStyle='#f1f1f1';g.fillRect(975*u,TTL*u,15*u,(H-TTL)*u);g.fillStyle='#7f7f7f';g.beginPath();g.roundRect(977*u,(TTL+25)*u,10*u,Math.min(26,H-TTL-30)*u,5*u);g.fill();
+ const b=await new Promise(r=>c.toBlob(r,fmt==='png'?'image/png':'image/jpeg',.92));
+ return{u8:new Uint8Array(await b.arrayBuffer()),w:c.width,h:c.height,ext:fmt}}
+
+/* ---------- read one PDF, find HSNs, cut screenshots ---------- */
+const NR=/(Nil|\d+(?:\.\d+)?\s*%)\s*IGST\s*\/\s*(Nil|\d+(?:\.\d+)?\s*%)\s*CGST\s*\/\s*(Nil|\d+(?:\.\d+)?\s*%)\s*SGST/gi;
+const nv=x=>/^nil/i.test(x)?'Nil':x.replace(/[\s%]/g,''),isNil=v=>/^nil$/i.test(v);
+const CELL=/(?:Nil|\d+(?:\.\d+)?)(?:\{\d+\})?(?:\/(?:Nil|\d+(?:\.\d+)?)(?:\{\d+\})?)*%(?:\{\d+\})?|Nil(?:\{\d+\})?/gi;
+const fmtT=t=>String(t).replace(/\{\d+\}/g,'').split('/').map(p=>isNil(p)?'Nil':(/%$/.test(p)?p:p+'%')).join(' / ');
+const TOK=/^(\d+(?:\.\d+)?\s*%|nil)$/i;
+async function processFile(f,G){
+ await hxPdf();
+ const doc=await window.pdfjsLib.getDocument({data:new Uint8Array(await f.file.arrayBuffer())}).promise;
+ const P=[],rows=[],PD=[],vocab=new Set();let title=null,hdr=null;
+ for(let n=1;n<=doc.numPages;n++){
+  const pg=await doc.getPage(n),tc=await pg.getTextContent();
+  const its=tc.items.filter(i=>i.str.trim()).map(i=>({s:i.str,x:i.transform[4],y:i.transform[5],w:i.width,h:Math.abs(i.transform[3])||9}));
+  if(!its.length){P.push({pg,x0:0,x1:0});continue}
+  its.sort((a,b)=>b.y-a.y||a.x-b.x);const lines=[];
+  for(const it of its){const L=lines[lines.length-1];if(L&&Math.abs(L.y-it.y)<Math.max(2.5,it.h*.4))L.it.push(it);else lines.push({y:it.y,h:it.h,it:[it]})}
+  lines.forEach(L=>{L.it.sort((a,b)=>a.x-b.x);L.t=J(L.it)});
+  const x0=Math.min(...its.map(i=>i.x)),x1=Math.max(...its.map(i=>i.x+i.w)),W=x1-x0;P.push({pg,x0,x1});its.forEach(i=>(i.s.match(/[A-Za-z]{3,}/g)||[]).forEach(w=>vocab.add(w.toLowerCase())));
+  if(n===1){lines.forEach((L,k)=>{if(!title&&/^CHAPTER\s+\d+\s*,/i.test(L.t)){let t=L.t,py=L.y;for(const q of lines.slice(k+1,k+4)){if(py-q.y>1.9*Math.max(q.h,9)||/^(Tariff Item|\(1\))/i.test(q.t)||/\d{4}/.test(q.t.slice(0,6)))break;t+=' '+q.t;py=q.y}title={t,top:L.y+L.h,bot:L.y-L.h*.4}};
+   if(!hdr&&/^Tariff Item\b/i.test(L.t)){const e=lines.slice(k).find(q=>/^\(1\)/.test(q.t));hdr={top:L.y+L.h+2,bot:(e||L).y-(e||L).h*.4}}})}
+  const rr=[];lines.forEach((L,li)=>{const cc=L.it.filter(i=>i.x<x0+.14*W),cs=J(cc);
+   if(cc.length&&L.it.length>cc.length&&/^\d{4}( \d{2}){0,3}$/.test(cs))rr.push({pn:n,li,disp:cs,code:cs.replace(/ /g,''),len:cs.replace(/ /g,'').length,L})});
+  /* a code that wraps onto a second line ("3816 00" / "00") is joined back together */
+  rr.forEach(r=>{for(let k=r.li+1;k<Math.min(lines.length,r.li+5)&&r.len<8;k++){const c2=J(lines[k].it.filter(i=>i.x<x0+.14*W));if(!c2)continue;
+    if(/^\d{2}( \d{2})*$/.test(c2)&&r.len+c2.replace(/ /g,'').length<=8){r.disp+=' '+c2;r.code+=c2.replace(/ /g,'');r.len=r.code.length}else break}});
+  PD.push({n,lines,x0,W,rr})}
+ const KEEP=new Set(['pre','non','semi','sub','anti','co','re','un','inter','multi','self','ex','half','part','cross','ready','micro','mini','poly','post','over','under','out','low','high','fine','hand','well','all','full','single','double','twin']);
+ const unhy=t=>String(t).replace(/\b([A-Za-z]{2,})-([a-z]{3,})\b/g,(m,a,b)=>(!KEEP.has(a.toLowerCase())&&vocab.has((a+b).toLowerCase()))?a+b:m);
+ for(let pi=0;pi<PD.length;pi++){const {n,lines,x0,W,rr}=PD[pi];
+  rr.forEach((r,k)=>{const nx=rr[k+1],last=lines[lines.length-1];r.top=r.L.y+r.L.h;r.bot=nx?nx.L.y+nx.L.h+2:last.y-last.h*.5;
+   let ls=lines.slice(r.li,nx?nx.li:lines.length),ended=false;
+   {const ek=ls.findIndex((L,ix)=>ix>0&&/^(OTHER RATES|COMPENSATION CESS|\[SEE\s)/i.test(L.t));if(ek>0){ls=ls.slice(0,ek);ended=true}}
+   if(!nx&&!ended&&PD[pi+1]){const nd=PD[pi+1],cut=nd.rr.length?nd.rr[0].li:nd.lines.length,cont=[];let py=null;
+    for(const L of nd.lines.slice(0,cut)){if(py!==null&&py-L.y>2.6*Math.max(L.h,11))break;if(/^page\s+\d+/i.test(L.t))break;cont.push(L);py=L.y}
+    if(cont.length){const ly=ls[ls.length-1].y,sh=(ly-12.8)-cont[0].y;ls=ls.concat(cont.map(L=>({y:L.y+sh,h:L.h,t:L.t,it:L.it.map(i=>({...i,y:i.y+sh}))})))}}
+   const dc=l=>J(l.it.filter(i=>i.x>=x0+.14*W&&i.x<x0+.605*W));
+   const items=ls.flatMap(l=>l.it),Dx=x0+.14*W,Rx=x0+.605*W;
+   const clus=arr=>{const o=[];arr.slice().sort((p,q)=>q.y-p.y||p.x-q.x).forEach(i=>{const L=o[o.length-1];if(L&&Math.abs(L.y-i.y)<Math.max(2.5,i.h*.4))L.it.push(i);else o.push({y:i.y,h:i.h,it:[i]})});o.forEach(L=>L.it.sort((p,q)=>p.x-q.x));return o};
+   let d='';{let py=null;for(const L of clus(items.filter(i=>i.x>=Dx&&i.x<Rx))){if(py!==null&&py-L.y>2.2*Math.max(L.h,9))break;d+=(d?' ':'')+J(L.it);py=L.y}}
+   r.dash=(/^[-–—\s]*/.exec(d)||[''])[0].replace(/\s/g,'');r.desc=unhy(d.replace(/^[-–—\s]+/,''));
+   const rt=l=>l.it.filter(i=>i.x>=Rx),right=rt(ls[0]),tk=right.filter(i=>TOK.test(i.s.trim()));
+   const rtl=ls.map(l=>J(rt(l))).filter(Boolean).join(' ');r.rateText=rtl.slice(0,180);r.rtFull=rtl;r.tk=tk.map(i=>i.s.replace(/\s+/g,'').replace(/^nil$/i,'Nil'));
+   /* rate note + cells row (nested table in the portal): read by position, not by line */
+   const rI=items.filter(i=>i.x>=Rx);
+   if(r.tk.length<3&&rI.length){
+    const bh=Math.max(...rI.map(i=>i.h)),isSup=i=>i.h<bh*.92&&/^\d{1,2}$/.test(i.s.trim()),isRL=i=>/^(?:nil|[\d.\/]+\s*%)$/i.test(i.s.trim()),rl=rI.filter(i=>!isSup(i)&&isRL(i)),minY=rl.length>=2?Math.min(...rl.map(i=>i.y)):Math.min(...rI.map(i=>i.y)),fx=rl.length?Math.min(...rl.map(i=>i.x)):1e9;
+    const isUn=i=>!isSup(i)&&!isRL(i)&&i.x<fx-4&&i.y<minY+8&&i.y>minY-22&&i.s.trim().length<=9;
+    const bot=rI.filter(i=>i.y<minY+6&&!isSup(i)),up=rI.filter(i=>i.y>=minY+6&&!isSup(i)),sups=rI.filter(i=>i.y>=minY+6&&isSup(i));
+    if(up.length&&rl.length>=2){
+     const up2=up.map(i=>({...i,mk:''}));
+     sups.forEach(sp=>{const c=up2.filter(i=>i.x>=sp.x-1&&sp.y-i.y>=-1&&sp.y-i.y<9).sort((p,q)=>((p.x-sp.x)+3*(sp.y-p.y))-((q.x-sp.x)+3*(sp.y-q.y)))[0];if(c)c.mk+='{'+sp.s.trim()+'}'});
+     up2.forEach(i=>{i.s=i.mk+i.s});
+     const note=unhy(clus(up2).map(L=>J(L.it)).join(' ').replace(/\s+/g,' ').trim()),nm=[...note.replace(/\{\d+\}/g,' ').matchAll(NR)];
+     if(nm.length>=1){let sp=[...note.matchAll(/\{(\d+)\}/g)].map(m=>m[1]);
+      const V={i:nm.map(m=>nv(m[1])),c:nm.map(m=>nv(m[2])),s:nm.map(m=>nv(m[3]))};
+      const bstr=bot.filter(i=>!(/[a-z]/i.test(i.s)&&!/%/.test(i.s))).sort((p,q)=>p.x-q.x).map(i=>i.s.replace(/\s+/g,'')).join(''),cm=bstr.match(/\d+(?:\.\d+)?(?:\/\d+(?:\.\d+)?)*%/g),bsup=rI.filter(i=>i.y<minY+6&&isSup(i)).sort((p,q)=>p.x-q.x).map(i=>i.s.trim());
+      if(nm.length>1&&cm&&cm.length===3){const sp3=z=>z.replace('%','').split('/');if(sp3(cm[0]).length===nm.length){V.c=sp3(cm[0]);V.s=sp3(cm[1]);V.i=sp3(cm[2])}}
+      if(bsup.length===nm.length)sp=bsup;const useSp=sp.length===nm.length&&nm.length>1;
+      const cell=(a,k)=>a.map((v,x)=>v+(x===a.length-1&&!isNil(v)?'%':'')+(k&&useSp?'{'+sp[x]+'}':'')).join('/');
+      const utx=rI.filter(isUn).sort((p,q)=>q.y-p.y||p.x-q.x).map(i=>i.s.trim()).join(' ');
+      const tt=bot.filter(i=>TOK.test(i.s.trim())).sort((p,q)=>p.x-q.x).map(i=>i.s.replace(/\s+/g,'').replace(/^nil$/i,'Nil'));
+      r.mx={note:(/\{\d+\}/.test(note)?note.split(/(?=\{\d+\})/):note.split(/(?<![\d.])(?=\d+(?:\.\d+)?\s*%\s*IGST\s*\/)/)).map(x=>x.trim()).filter(Boolean),cells:(nm.length===1&&tt.length>=3)?tt.slice(-3):[cell(V.c),cell(V.s),cell(V.i,1)],unit:utx,V}}}}
+   if(!r.mx&&r.tk.length<3&&rI.length&&!rI.some(i=>/[A-Za-z]{4,}/.test(i.s))){
+    const bh2=Math.max(...rI.map(i=>i.h)),sup2=i=>i.h<bh2*.92&&/^\d{1,2}$/.test(i.s.trim()),isRL2=i=>/^(?:nil|[\d.\/]+\s*%)$/i.test(i.s.trim()),rl2=rI.filter(i=>!sup2(i)&&isRL2(i)),fx2=rl2.length?Math.min(...rl2.map(i=>i.x)):1e9;
+    const isU=i=>!sup2(i)&&!isRL2(i)&&i.x<fx2-4;
+    const fused=rI.filter(i=>!isU(i)&&(isRL2(i)||sup2(i)||/^[\d.\/]+$/.test(i.s.trim()))).sort((p,q)=>p.x-q.x).map(i=>sup2(i)?'{'+i.s.trim()+'}':i.s.replace(/\s+/g,'')).join(''),cm2=fused.match(CELL);
+    if(cm2&&cm2.length===3){r.tk=cm2;r.u2=rI.filter(isU).sort((p,q)=>q.y-p.y||p.x-q.x).map(i=>i.s.trim()).join(' ')}}
+   if(!r.mx&&r.tk.length<3&&rI.length&&rI.some(i=>/[A-Za-z]{4,}/.test(i.s))){
+    const bh3=Math.max(...rI.map(i=>i.h)),sup3=i=>i.h<bh3*.92&&/^\d{1,2}$/.test(i.s.trim());
+    const body=rI.filter(i=>!sup3(i)).map(i=>({...i,mk:''}));
+    rI.filter(sup3).forEach(sp=>{const c=body.filter(i=>i.x>=sp.x-1&&sp.y-i.y>=-1&&sp.y-i.y<9).sort((p,q)=>((p.x-sp.x)+3*(sp.y-p.y))-((q.x-sp.x)+3*(sp.y-q.y)))[0];if(c)c.mk+='{'+sp.s.trim()+'}'});
+    body.forEach(i=>{i.s=i.mk+i.s});
+    const nt=unhy(clus(body).map(L=>J(L.it)).join(' ').replace(/\s+/g,' ').trim());
+    if(/IGST\s*\/.*CGST/i.test(nt))r.hn=(/\{\d+\}/.test(nt)?nt.split(/(?=\{\d+\})/):nt.split(/(?=(?:(?<![\d.])\d+(?:\.\d+)?\s*%|Nil)\s*IGST\s*\/)/i)).map(x=>x.trim()).filter(Boolean)}
+   const ft=tk[0];r.unit=r.u2!=null?r.u2:ft?(right.find(i=>i.x<ft.x&&!TOK.test(i.s.trim()))||{s:''}).s.trim():'';rows.push(r)})}
+ let ch=title?+/\d+/.exec(title.t)[0]:rows[0]?+rows[0].code.slice(0,2):f.ch;f.ch=ch;
+ if(title)G.chT[ch]=title.t;
+ const mine=G.hs.filter(h=>+h.slice(0,2)===ch&&!h.startsWith('99'));
+ if(!mine.length){doc.destroy();return 0}
+ const by=new Map();rows.forEach((r,i)=>{if(!by.has(r.code))by.set(r.code,i)});const jobs=[];
+ for(const h of mine){const slot=G.res[h];if(slot[f.p]&&slot[f.p].st==='ok')continue;
+  const cand=[h,h.slice(0,6),h.slice(0,4)].filter((c,i,a)=>a.indexOf(c)===i&&c.length<=h.length&&by.has(c));
+  if(!cand.length){if(!slot[f.p])slot[f.p]={st:'nf'};continue}
+  const ri=by.get(cand[0]),r=rows[ri],par=[];let cur=r.len;
+  for(let j=ri-1;j>=0&&cur>4;j--)if(rows[j].len<cur&&r.code.startsWith(rows[j].code)){par.unshift(rows[j]);cur=rows[j].len}
+  const e={st:'ok',code:r.disp,mt:cand[0]===h?'Exact':'Parent '+(r.len===4?'heading':'sub-heading'),unit:r.mx?r.mx.unit:r.unit,
+   crumb:[...par,r].map(x=>x.desc).filter(Boolean).join(' › '),src:`${f.name} · p.${r.pn}`,c:'',s:'',i:''};
+  const pc=a=>a.map(v=>isNil(v)?'Nil':v+'%').join(' / ');
+  if(r.mx){e.c=pc(r.mx.V.c);e.s=pc(r.mx.V.s);e.i=pc(r.mx.V.i)}
+  else if(r.tk.length>=3)[e.c,e.s,e.i]=r.tk.slice(-3).map(fmtT);
+  else{const inh=r.rateText?r:[...par].reverse().find(x=>x.tk.length>=3||x.rateText);
+   const nmm=(!r.tk.length&&inh&&inh.tk.length<3)?[...inh.rtFull.replace(/\{\d+\}/g,' ').matchAll(NR)]:[];
+   const nmu=nmm.filter((m,i,a)=>a.findIndex(z=>[1,2,3].every(k=>nv(z[k])===nv(m[k])))===i);
+   if(nmm.length){e.i=pc(nmu.map(m=>nv(m[1])))+(inh===r?'':' (from heading)');e.c=pc(nmu.map(m=>nv(m[2])));e.s=pc(nmu.map(m=>nv(m[3])))}
+   else if(r.tk.length)e.i=r.tk.join(' / ');else if(inh)e.i=(inh.tk.length>=3?inh.tk.slice(-3).join(' / '):inh.rateText)+(inh===r?'':' (from heading)')}
+  const chain=[...par,r];
+  slot[f.p]=e;jobs.push({e,chain})}
+ const ttl=G.chT[ch]||('CHAPTER '+ch);
+ for(const j of jobs){j.e.img=await compose(G.ps[f.p],{title:ttl,rows:j.chain.map(x=>({code:x.disp,dash:x.dash,desc:x.desc,len:x.len,unit:x.unit,tk:x.tk.length>=3?x.tk.slice(-3):null,rt:x.rtFull,mx:x.mx,hn:x.hn}))},G.sc,G.fmt);await tick()}
+ doc.destroy();return jobs.length}
+
+
+/* ---------- services: read one Centax HEADING PDF (rate table + classification table) ---------- */
+const lineTxt=arr=>{const o=[];arr.slice().sort((p,q)=>q.y-p.y||p.x-q.x).forEach(i=>{const L=o[o.length-1];if(L&&Math.abs(L.y-i.y)<Math.max(2.5,i.h*.4))L.it.push(i);else o.push({y:i.y,h:i.h,it:[i]})});o.forEach(L=>L.it.sort((p,q)=>p.x-q.x));return o.map(L=>J(L.it)).join(' ').replace(/\s+/g,' ').trim()};
+async function processService(f,G){
+ await hxPdf();
+ const doc=await window.pdfjsLib.getDocument({data:new Uint8Array(await f.file.arrayBuffer())}).promise,its=[];
+ for(let n=1;n<=doc.numPages;n++){const pg=await doc.getPage(n),tc=await pg.getTextContent();
+  tc.items.forEach(i=>{if(i.str.trim())its.push({s:i.str,x:i.transform[4],y:i.transform[5]-n*10000,w:i.width,h:Math.abs(i.transform[3])||9})})}
+ doc.destroy();if(!its.length)return 0;
+ its.sort((a,b)=>b.y-a.y||a.x-b.x);const lines=[];
+ for(const it of its){const L=lines[lines.length-1];if(L&&Math.abs(L.y-it.y)<Math.max(2.5,it.h*.4))L.it.push(it);else lines.push({y:it.y,h:it.h,it:[it]})}
+ lines.forEach(L=>{L.it.sort((a,b)=>a.x-b.x);L.t=J(L.it)});
+ const x0=Math.min(...its.map(i=>i.x)),tl=lines.find(L=>/^HEADING\s+\d{4}\s*,/i.test(L.t)),hd=tl?+/\d{4}/.exec(tl.t)[0]:f.hd,titleT=tl?tl.t:'HEADING '+hd;
+ f.hd=hd;G.sT[hd]=titleT;
+ const mine=G.hs.filter(h=>h.startsWith('99')&&+h.slice(0,4)===hd);if(!mine.length)return 0;
+ /* classification table: the code / description list at the end */
+ const ci=lines.findIndex(L=>/^CLASSIFICATION OF SERVICES/i.test(L.t)),cls={title:'',rows:[]};let defR=null;
+ if(ci>=0){let k=ci;const tt=[];while(k<lines.length&&!/^Section,/i.test(lines[k].t)){tt.push(lines[k].t);k++}
+  cls.title=tt.join(' ');const dm=/TAXABLE\s+AT\s+(\d+(?:\.\d+)?)\s*%/i.exec(cls.title);if(dm)defR=dm[1];
+  const hl=lines[k],sd=hl?hl.it.find(i=>/^Service/i.test(i.s)):null,bx=sd?sd.x-6:x0+110;k++;
+  if(lines[k]&&/^(or )?Group$/i.test(lines[k].t.trim()))k++;
+  const START=/^(HEADING\s+\d{4}|SECTION\b|CHAPTER\b|GROUP\s+\d{3,5}|\d{4,6})\b/i;
+  for(;k<lines.length;k++){const L=lines[k],a=J(L.it.filter(i=>i.x<bx)),b=J(L.it.filter(i=>i.x>=bx));
+   if(START.test(a))cls.rows.push({a,b});else if(cls.rows.length){const r=cls.rows[cls.rows.length-1];if(a)r.a+=' '+a;if(b)r.b+=(r.b?' ':'')+b}}}
+ /* notified rate table: one row per IGST value, columns found from the header */
+ const rowsR=[],hi=lines.findIndex(L=>L.it.some(i=>/^IGST$/i.test(i.s))&&/^Chapter/i.test(L.t));
+ if(hi>=0){const igst=lines[hi].it.find(i=>/^IGST$/i.test(i.s)),cond=lines[hi].it.find(i=>/^Condition/i.test(i.s)),gx=igst.x-12,cx=cond?cond.x-12:igst.x+40,c1=x0+62;
+  let si=hi;for(let k=hi;k<Math.min(lines.length,hi+16);k++)if(/^\(1\)/.test(lines[k].t)){si=k;break}
+  const body=lines.slice(si+1,ci>=0?ci:lines.length).flatMap(L=>L.it),ri=body.filter(i=>i.x>=gx&&i.x<cx&&/^(Nil|\d+(?:\.\d+)?)$/i.test(i.s.trim())).sort((a,b)=>b.y-a.y);let carry='';
+  ri.forEach((r,k)=>{const top=r.y+3,bot=k+1<ri.length?ri[k+1].y+3:-1e12,inn=body.filter(i=>i.y<=top&&i.y>bot);
+   let t1=lineTxt(inn.filter(i=>i.x<c1));if(t1)carry=t1;else t1=carry;
+   rowsR.push({c1:t1,codes:[...t1.matchAll(/\b\d{4}\b/g)].map(m=>m[0]),desc:lineTxt(inn.filter(i=>i.x>=c1&&i.x<gx)),rate:/^nil$/i.test(r.s.trim())?'Nil':r.s.trim(),cond:lineTxt(inn.filter(i=>i.x>=cx))})})}
+ /* screenshot: top of the classification table, same for every code of this heading */
+ const spec=ci>=0?{title:titleT,cls:{title:cls.title,rows:cls.rows.slice(0,14)}}:{title:titleT,rows:[]};
+ const img=await compose(G.sps[f.p],spec,G.sc,G.fmt,ci>=0?undefined:'Classification table not found in this PDF');
+ let n=0;
+ for(const h of mine){const slot=G.res[h];if(slot[f.p]&&slot[f.p].st==='ok')continue;
+  const dg=h.length===4?null:cls.rows.find(r=>r.a.replace(/\D/g,'')===h),hrow=cls.rows.find(r=>new RegExp('^HEADING\\s+'+hd+'$','i').test(r.a.trim()));
+  if(h.length>4&&!dg){if(!slot[f.p])slot[f.p]={st:'nf',img};continue}
+  if(h.length===4&&h!==String(hd)){continue}
+  const mineR=rowsR.filter(r=>r.codes.includes(String(hd)));let ch=null,best=0;
+  if(h.length>4)for(const r of mineR)for(const m of (r.desc.match(/\b\d{4,6}\b/g)||[]))if(h.startsWith(m)&&m.length>best){best=m.length;ch=r}
+  let rate,why;
+  if(ch){rate=ch.rate;why='specific entry for code '+ch.desc.match(/\b\d{4,6}\b/g).find(m=>h.startsWith(m))}
+  else if(defR!=null){rate=defR;why='classification table: services not described elsewhere are taxable at '+defR+'%'}
+  else{rate=[...new Set(mineR.map(r=>r.rate))].join(' / ');why='rate table'}
+  const nt=mineR.map(r=>`${r.rate}${/^\d/.test(r.rate)?'%':''}: ${r.desc.slice(0,90)}${r.desc.length>90?'…':''}${r.cond&&!/^(-|nil)$/i.test(r.cond)?' [condition: '+r.cond.slice(0,70)+(r.cond.length>70?'…':'')+']':''}`);
+  slot[f.p]={st:'ok',code:h.length===4?String(hd):(dg?dg.a:h),mt:h.length===4?'Heading':(h.length===5?'Group':'Exact'),
+   desc:h.length===4?((hrow&&hrow.b)||titleT.replace(/^HEADING\s+\d{4}\s*,\s*/i,'')):dg.b,i:rate||'Check',why,
+   notes:`Rate taken from: ${why}.`+(nt.length?` Heading ${hd} rate table: ${nt.join(' | ')}`:''),src:`${f.name}`,img};n++}
+ return n}
+
+/* ---------- Goods / Services sheets: same layout as the SEZ verification workbook ---------- */
+const NAVY={type:'pattern',pattern:'solid',fgColor:{argb:'FF243F60'}},YEL={type:'pattern',pattern:'solid',fgColor:{argb:'FFFFFF00'}};
+const BT={style:'thin',color:{argb:'FF000000'}},BDR={left:BT,right:BT,top:BT,bottom:BT},HB={left:BT,right:BT,bottom:BT};
+const FW=(n,b,col)=>({name:n,size:11,bold:!!b,color:{argb:col||'FF000000'},family:2});
+/* IGST rate of one period as the SEZ sheets show it: 18, or "18,Nil" when Centax lists several rates */
+const rateOf=e=>{if(!e)return '';if(e.st==='nopdf')return 'No PDF';if(e.st==='nf')return 'Not found';if(e.st!=='ok')return '';
+ const p=String(e.i||'').replace(/\s*\(from heading\)/i,'').split('/').map(x=>x.trim().replace(/%$/,'').trim()).filter(x=>x&&x!=='—').map(x=>/^nil$/i.test(x)?'Nil':x);
+ if(!p.length)return '';return p.length===1&&p[0]!=='Nil'&&!isNaN(p[0])?+p[0]:p.join(',')};
+const usable=v=>v!==''&&v!=='No PDF'&&v!=='Not found';
+const perLbl=p=>String(p).replace(/\s+to\s+/i,'-').replace(/\s+/g,'');
+const shortD=t=>{t=String(t||'');return t.length>250?t.slice(0,247)+'...':t};
+function sezSheet(wb,name,list,G,svc){
+ const ps=G.ps,n=ps.length,ws=wb.addWorksheet(name,{views:[{showGridLines:false,zoomScale:svc?100:90}]});
+ const cTRC=3+n,cD=4+n,cR=5+n,cBD=6+n,cDf=7+n,cRm=8+n;
+ /* fonts: Goods = Arial header / Verdana body, Services = Calibri header / Verdana body (as in the SEZ file) */
+ const HF=svc?'Calibri':'Arial';
+ ws.getColumn(1).width=svc?2.73:2.63;ws.getColumn(2).width=svc?8.27:14.54;
+ for(let i=0;i<n;i++)ws.getColumn(3+i).width=svc?(i===0?17.82:17.27):(i===0?27:24);
+ [[cTRC,svc?15.18:21.73],[cD,svc?53:51.82],[cR,svc?5.18:7.45],[cBD,svc?53:39],[cDf,svc?10.45:14.27],[cRm,svc?12.45:17.54]].forEach(([c,w])=>ws.getColumn(c).width=w);
+ const t=ws.getCell(svc?'B1':'B2');t.value=name;t.font=FW('Calibri',1);
+ ws.getCell(4,3).value='Rate as per Tarrif';ws.mergeCells(4,3,4,2+n);
+ ws.getCell(4,cR).value=G.cl;ws.mergeCells(4,cR,4,cBD);
+ for(const c of [3,cR]){const x=ws.getCell(4,c);x.font=FW(HF,1,'FFFFFFFF');x.fill=NAVY;x.alignment={horizontal:'center'}}
+ for(let c=4;c<=2+n;c++)ws.getCell(4,c).fill=NAVY;ws.getCell(4,cBD).fill=NAVY;
+ const heads=['HSN',...ps.map(perLbl),'Rate as per TRC','Description','Rate','Description','Difference','TRC Remarks'];
+ heads.forEach((h,i)=>{const c=ws.getCell(5,2+i),last=i===heads.length-1;c.value=h;c.border=HB;
+  if(last){c.font=FW(HF,1);c.fill=YEL;return}
+  c.fill=NAVY;c.font=FW(HF,i!==0,'FFFFFFFF');
+  if(i===0)c.alignment={horizontal:'center'};
+  else if(!svc&&i===2+n)c.alignment={horizontal:'center',wrapText:true}});
+ let r=6;
+ for(const h of list){
+  const es=G.res[h],rates=ps.map((_,i)=>rateOf(es[i])),trc=[...rates].reverse().find(usable),ok=es.find(e=>e&&e.st==='ok');
+  const gv=[h,...rates,trc===undefined?'':trc,svc?(ok?shortD(ok.desc):''):(ok?shortD(ok.crumb):''),'','','',''];
+  gv.forEach((v,i)=>{const c=ws.getCell(r,2+i);c.value=(v===''?null:v);c.font=FW(i===gv.length-1&&!svc?'Arial':'Verdana');c.border=BDR});
+  const tc=L(cTRC),rc=L(cR),dc=L(cDf);
+  ws.getCell(r,cDf).value=svc?{formula:`IF(OR(${tc}${r}="",${rc}${r}=""),"",${tc}${r}-${rc}${r})`}
+   :{formula:`IFERROR(IF(${rc}${r}="","",${rc}${r}-IF(LEFT(${tc}${r},3)="Nil",0,VALUE(LEFT(${tc}${r},FIND(",",${tc}${r}&",")-1)))),"Check")`};
+  r++}
+ if(r>6)ws.autoFilter={from:{row:5,column:2},to:{row:r-1,column:cRm}};
+ return ws}
+const L=n=>{let s='';while(n>0){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=(n-m-1)/26|0}return s};
+
+/* ---------- Services Summary sheet ---------- */
+function svcSummary(wb,sl,G,imgs){
+ const sps=G.sps,ws=wb.addWorksheet('Services Summary',{views:[{state:'frozen',xSplit:2,ySplit:2}]}),fx=['S.No','SAC / Heading','Tariff item in Centax','Match','Heading in Centax','Description in Centax'],n=fx.length,lbl={nf:'Not found',nopdf:'No PDF'};
+ ws.addRow([...fx,...sps,'Notes']);ws.addRow([...fx.map(()=>''),...sps.map(()=>'IGST'),'']);
+ fx.forEach((_,k)=>ws.mergeCells(1,k+1,2,k+1));ws.mergeCells(1,n+sps.length+1,2,n+sps.length+1);
+ [6,13,16,12,34,62,...sps.map(()=>16),90].forEach((w,k)=>ws.getColumn(k+1).width=w);
+ [1,2].forEach(r=>ws.getRow(r).eachCell({includeEmpty:true},c=>{c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF1F4E5F'}};c.alignment={horizontal:'center',vertical:'middle',wrapText:true};c.border={left:{style:'thin',color:{argb:'FFFFFFFF'}}}}));
+ sl.forEach((h,k)=>{const es=G.res[h],ok=[...es].reverse().find(e=>e&&e.st==='ok'),notes=[];
+  ['nf','nopdf'].forEach(st=>{const l=sps.filter((_,i)=>es[i]&&es[i].st===st);if(l.length)notes.push(lbl[st]+': '+l.join(' | '))});if(ok&&ok.notes)notes.push(ok.notes);
+  const row=ws.addRow([k+1,h,ok?ok.code:'',ok?ok.mt:'—',ok?(G.sT[+h.slice(0,4)]||''):'',ok?ok.desc:'',...es.map(e=>e.st==='ok'?(/^\d/.test(e.i)?e.i+'%':e.i):(lbl[e.st]||'')),notes.join('\n')]);
+  row.eachCell({includeEmpty:true},(c,i)=>{c.alignment={vertical:'top',wrapText:i===6||i===n+sps.length+1,horizontal:i>n&&i<=n+sps.length?'center':'left'};if(typeof c.value==='string'&&Object.values(lbl).includes(c.value))c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFFFF2CC'}}});
+  if(imgs){ws.getCell(row.number,2).value={text:h,hyperlink:`#'${h.slice(0,31)}'!A1`};ws.getCell(row.number,2).font={color:{argb:'FF0563C1'},underline:true}}});
+ ws.autoFilter={from:{row:2,column:1},to:{row:2,column:n+sps.length+1}}}
+
+/* ---------- Excel ---------- */
+const colW=89;
+async function writeBook(list0,name,G,imgs){let list=list0;
+ const wb=new ExcelJS.Workbook(),sm=wb.addWorksheet('Summary',{views:[{state:'frozen',xSplit:2,ySplit:2}]}),ps=G.ps,gAll=list;list=list.filter(h=>!h.startsWith('99'));
+ const fx=['S.No','HSN','Tariff item in Centax','Match','Chapter (Centax)','Heading / description in Centax','Unit'],n=fx.length;
+ sm.addRow([...fx,...ps.flatMap(p=>[p,'','']),'Notes']);sm.addRow([...fx.map(()=>''),...ps.flatMap(()=>['CGST','SGST','IGST']),'']);
+ fx.forEach((_,k)=>sm.mergeCells(1,k+1,2,k+1));sm.mergeCells(1,n+3*ps.length+1,2,n+3*ps.length+1);
+ ps.forEach((_,k)=>sm.mergeCells(1,n+3*k+1,1,n+3*k+3));
+ [6,12,15,16,30,62,7,...ps.flatMap(()=>[9,9,9]),44].forEach((w,k)=>sm.getColumn(k+1).width=w);
+ [1,2].forEach(r=>sm.getRow(r).eachCell({includeEmpty:true},c=>{c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF1F4E5F'}};c.alignment={horizontal:'center',vertical:'middle',wrapText:true};c.border={left:{style:'thin',color:{argb:'FFFFFFFF'}}}}));
+ const lbl={nf:'Not found',nopdf:'No PDF',sac:'Not in goods tariff'};
+ for(let k=0;k<list.length;k++){const h=list[k],es=G.res[h],ok=es.find(e=>e&&e.st==='ok'),sac=h.startsWith('99');
+  const notes=[];['nf','nopdf'].forEach(s=>{const l=ps.filter((_,i)=>es[i]&&es[i].st===s);if(l.length)notes.push(lbl[s]+': '+l.join(' | '))});
+  const row=sm.addRow([k+1,h,ok?ok.code:'',ok?ok.mt:(sac?'Services (SAC)':'—'),ok?(G.chT[+h.slice(0,2)]||''):'',ok?ok.crumb:(sac?'Services code, not covered by the goods tariff chapters':''),ok?ok.unit:'',
+   ...es.flatMap(e=>e.st==='ok'?[e.c||'—',e.s||'—',e.i||'—']:[lbl[e.st],lbl[e.st],lbl[e.st]]),notes.join('\n')]);
+  row.eachCell({includeEmpty:true},(c,i)=>{c.alignment={vertical:'top',wrapText:i===6||i===n+3*ps.length+1,horizontal:i>n&&i<=n+3*ps.length?'center':'left'};
+   if(typeof c.value==='string'&&Object.values(lbl).includes(c.value))c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFFFF2CC'}}});
+  if(imgs)sm.getCell(row.number,2).value={text:h,hyperlink:`#'${h.slice(0,31)}'!A1`},sm.getCell(row.number,2).font={color:{argb:'FF0563C1'},underline:true}}
+ sm.autoFilter={from:{row:2,column:1},to:{row:2,column:n+3*ps.length+1}};
+ const gl=list,sl=gAll.filter(h=>h.startsWith('99')),Gs={...G,ps:G.sps};
+ if(!gl.length)wb.removeWorksheet(sm.id);if(sl.length)svcSummary(wb,sl,G,imgs);
+ if(gl.length)sezSheet(wb,'Goods',gl,G,false);if(sl.length)sezSheet(wb,'Services',sl,Gs,true);wb.calcProperties={fullCalcOnLoad:true};
+ if(imgs){for(const h of gAll){const sv=h.startsWith('99'),ps=sv?G.sps:G.ps,ws=wb.addWorksheet(h.slice(0,31),{views:[{showGridLines:false,zoomScale:70}]});
+   ws.getCell('A1').value=`${sv?'SAC':'HSN'} ${h} - supporting screenshots`;ws.getCell('A1').font={bold:true,size:14};ws.getRow(1).height=22;
+   for(let c=1;c<=ps.length*12;c++)ws.getColumn(c).width=12;let x=0;
+   for(let i=0;i<ps.length;i++){const e=G.res[h][i];let im=e.img;
+    if(!im){const m=e.st==='nopdf'?(sv?`No PDF uploaded for heading ${h.slice(0,4)} in this period`:`No PDF uploaded for chapter ${h.slice(0,2)} in this period`):`${sv?'SAC':'HSN'} ${h} not found in the uploaded PDF`;im=await compose(ps[i],{title:(sv?G.sT[+h.slice(0,4)]:G.chT[+h.slice(0,2)])||'',rows:[]},G.sc,G.fmt,m);e.img=im}
+    const id=wb.addImage({buffer:im.u8,extension:im.ext}),dw=Math.round(im.w/G.sc),dh=Math.round(im.h/G.sc);
+    ws.addImage(id,{tl:{col:x,row:2},ext:{width:dw,height:dh}});x+=Math.ceil(dw/colW)+1}}}
+ const buf=await wb.xlsx.writeBuffer(),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+ a.download=name;a.textContent=`⬇ ${name} (${(buf.byteLength/1048576).toFixed(1)} MB)`;$('#hx_dl').append(a)}
+
+/* ---------- main ---------- */
+$('#hx_go').onclick=async()=>{
+ try{await hxXl()}catch(e){return alert(e.message)}
+ const ps=periods();if(!ps.length)return alert('Add at least one period.');
+ const hs=[...new Set($('#hx_hsn').value.split(/[\n,;\t]+/).map(s=>s.replace(/\D/g,'')).filter(s=>s.length>=4&&s.length<=8))];if(!hs.length)return alert('Add at least one HSN code.');
+ const sps=speriods();if(hs.some(h=>h.startsWith('99'))&&!sps.length)return alert('Add the services periods (section 1b).');
+ const G={ps,sps,hs,cl:$('#hx_cl').value.trim()||'As per books',sc:+$('#hx_sc').value,fmt:$('#hx_fmt').value,res:{},chT:{},sT:{}},split=+$('#hx_split').value||0;
+ hs.forEach(h=>G.res[h]=(h.startsWith('99')?sps:ps).map(()=>null));
+ const need=new Set(hs.filter(h=>!h.startsWith('99')).map(h=>+h.slice(0,2))),needS=new Set(hs.filter(h=>h.startsWith('99')).map(h=>+h.slice(0,4)));
+ const todo=files.filter(f=>f.p>=0&&(f.svc?needS.has(f.hd):(f.ch==null||need.has(f.ch))));
+ try{await Promise.all(['400','700'].map(w=>document.fonts.load(`${w} 22px Roboto`)))}catch(e){}
+ stop=false;$('#hx_go').disabled=true;$('#hx_stop').disabled=false;$('#hx_dl').innerHTML='';$('#hx_lg').textContent='';$('#hx_pr').hidden=false;$('#hx_pr').max=todo.length+1;$('#hx_pr').value=0;
+ log(`${hs.length} HSNs · ${todo.length} of ${files.length} PDFs are relevant`);
+ const skipped=files.filter(f=>f.p<0).length;if(skipped)log(`Skipped ${skipped} PDFs with no period (no date in file name, none chosen)`);
+ files.filter(f=>f.how==='approx').forEach(f=>log(`ℹ ${f.name}: date ${fmtD(f.d)} is outside every period, used the nearest earlier one`));
+ files.filter(f=>f.svc&&f.p>=0&&f.how!=='manual').forEach(f=>log(`ℹ ${f.name} (services): the file date is the print date, so check it is the right period (${sps[f.p]}); change it in the table if not`));
+ for(let k=0;k<todo.length&&!stop;k++){const f=todo[k];$('#hx_st').textContent=`Reading ${f.name} (${k+1}/${todo.length})`;await tick();
+  try{const n=f.svc?await processService(f,G):await processFile(f,G);if(n)log(`✓ ${f.name} → ${n} ${f.svc?'SAC':'HSN'} entr${n>1?'ies':'y'} [${(f.svc?sps:ps)[f.p]}]`)}catch(e){log(`✗ ${f.name}: ${e.message}`)}$('#hx_pr').value=k+1}
+ if(!stop){hs.forEach(h=>G.res[h].forEach((e,i,a)=>{if(!e)a[i]={st:'nopdf'}}));
+  const parts=split?Array.from({length:Math.ceil(hs.length/split)},(_,i)=>hs.slice(i*split,(i+1)*split)):[hs];
+  for(let i=0;i<parts.length;i++){$('#hx_st').textContent=`Writing Excel file ${i+1}/${parts.length}…`;await tick();
+   try{await writeBook(parts[i],parts.length>1?`HSN_screenshots_part${i+1}.xlsx`:'HSN_screenshots_and_summary.xlsx',G,true)}catch(e){log('✗ Excel error: '+e.message)}}
+  if(parts.length>1)await writeBook(hs,'HSN_summary_all.xlsx',G,false);
+  $('#hx_st').textContent='Done. Download below.';log('Finished.')}else $('#hx_st').textContent='Stopped.';
+ $('#hx_pr').value=$('#hx_pr').max;$('#hx_go').disabled=false;$('#hx_stop').disabled=true};
+
+})();
+</script>
 </body></html>
