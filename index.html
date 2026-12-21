@@ -1042,7 +1042,7 @@ async function inwardSheet(z,names){
   const F=add('fonts',font(0)+font(1),2),FL=add('fills','<fill><patternFill patternType="solid"><fgColor rgb="FFDAE9F8"/><bgColor indexed="64"/></patternFill></fill>',1);
   const sd=(n,s)=>s?'<'+n+' style="'+s+'"><color auto="1"/></'+n+'>':'<'+n+'/>',bx=(l,r,t,b)=>'<border>'+sd('left',l)+sd('right',r)+sd('top',t)+sd('bottom',b)+'<diagonal/></border>';
   /* every table gets the look of table A: light-blue title band, header and Grand Total, medium outline, medium lines under the header and above the total, thin grid inside */
-  const BLK=[[2,6],[8,11],[13,16],[18,21],[23,26],[28,31]],RT={band:['medium','medium'],hdr:['medium','medium'],d1:['','thin'],dm:['thin','thin'],dl:['thin',''],tot:['medium','medium']},PS={L:['medium','thin'],M:['thin','thin'],R:['thin','medium']};
+  const BST=[3,8,13,18,23,28,33,38,43,48,53],BLK=BST.map((c,i)=>i===0?[2,6]:[c,c+3]),RT={band:['medium','medium'],hdr:['medium','medium'],d1:['','thin'],dm:['thin','thin'],dl:['thin',''],tot:['medium','medium']},PS={L:['medium','thin'],M:['thin','thin'],R:['thin','medium']};
   const bkeys=[],bxml=[];Object.keys(RT).forEach(t=>Object.keys(PS).forEach(q=>{bkeys.push(t+q);bxml.push(bx(PS[q][0],PS[q][1],RT[t][0],RT[t][1]));}));
   const BD=add('borders',bxml.join(''),bxml.length);
   const pos=c=>{const b=BLK.find(x=>c>=x[0]&&c<=x[1]);return !b?'M':(c===b[0]?'L':(c===b[1]?'R':'M'));};
@@ -1058,18 +1058,19 @@ async function inwardSheet(z,names){
   z.file('xl/styles.xml',st);
   const colL=n=>{let s='';while(n>0){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26);}return s;};
   const xe=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-  const W=[2.543,12,15.2695,12.2695,12,6.4531,2.7266,15.2695,12.2695,10.4531,6.4531,2.6328,14.6328,11.8164,10.1797,6.2695,2.7266,15.2695,12.2695,10.4531,6.4531,2.7266,15.2695,12.2695,10.4531,6.4531,2.7266,15.2695,12.2695,10.4531,6.4531];
+  const W=[2.543,12,15.2695,12.2695,12,6.4531];for(let b=1;b<BST.length;b++)W.push(2.7266,15.2695,12.2695,10.4531,6.4531);
   const need=v=>(String(Math.round(Math.abs(v))).length+Math.ceil((String(Math.round(Math.abs(v))).length-3)/2)+(v<0?1:0)+2)*0.95;
-  const BL=[[2,'(A) ITC Available'],[8,'(B) ITC Reversed 4B1'],[13,'(B) ITC Reversed 4B2'],[18,'(C) Net ITC Available'],[23,'4D1'],[28,'4D2']],
-    VC=[3,8,13,18,23,28],T4=['Integrated Tax ','Central Tax ','State Tax ','Cess '];
+  const BLT=['(A)(1) Import of goods','(A)(2) Import of services','(A)(3) Inward supplies liable to reverse charge','(A)(4) Inward supplies from ISD','(A)(5) All other ITC','(A) Total ITC Available [A(1) to A(5)]','(B) ITC Reversed 4B1','(B) ITC Reversed 4B2','(C) Net ITC Available','4D1','4D2'],
+    BL=BST.map((c,i)=>[c===3?2:c,BLT[i]]),NV=BST.length*4,
+    VC=BST.slice(),T4=['Integrated Tax ','Central Tax ','State Tax ','Cess '];
   const rows={},mg=[],put=(c,r,v,s,f)=>{(rows[r]=rows[r]||{})[c]={v,s,f};},w=W.slice();
   const multi=inw.groups.length>1;let last=3;
-  inw.groups.forEach((g,gi)=>{const o=gi*22,y0=+String(g.year).slice(0,4)||2000,tot=Array(24).fill(0);
+  inw.groups.forEach((g,gi)=>{const o=gi*22,y0=+String(g.year).slice(0,4)||2000,tot=Array(NV).fill(0);
     put(2,1+o,'Eligible ITC','ti');put(2,2+o,g.name,'ti');put(2,3+o,g.gstin+(multi?' - FY '+g.year:''),'ti');
     BL.forEach(([c,t],bi)=>{const c2=bi===0?6:c+3;mg.push(colL(c)+(5+o)+':'+colL(c2)+(5+o));for(let k=c;k<=c2;k++)put(k,5+o,k===c?t:'','band'+pos(k));
       const c0=bi===0?3:c;if(bi===0)put(2,6+o,'Row Labels','hdr'+pos(2));for(let k=0;k<4;k++)put(c0+k,6+o,T4[k],'hdr'+pos(c0+k));});
     g.rows.forEach((row,i)=>{const r=7+o+i,cm=(i+3)%12+1,yr=cm>=4?y0:y0+1;const rt=i===0?'d1':(i===g.rows.length-1?'dl':'dm');put(2,r,Date.UTC(yr,cm-1,1)/86400000+25569,rt+'Ld');
-      (row||Array(24).fill('RM')).forEach((v,j)=>{const c=VC[Math.floor(j/4)]+j%4;if(!row){put(c,r,'RM',rt+pos(c));return;}put(c,r,v,rt+pos(c));tot[j]+=v;w[c-1]=Math.max(w[c-1],need(v));});});
+      (row||Array(NV).fill('RM')).forEach((v,j)=>{const c=VC[Math.floor(j/4)]+j%4;if(!row){put(c,r,'RM',rt+pos(c));return;}put(c,r,v,rt+pos(c));tot[j]+=v;w[c-1]=Math.max(w[c-1],need(v));});});
     put(2,19+o,'Grand Total','tot'+pos(2));
     tot.forEach((v,j)=>{const c=VC[Math.floor(j/4)]+j%4;put(c,19+o,Math.round(v*100)/100,'tot'+pos(c),'SUM('+colL(c)+(7+o)+':'+colL(c)+(18+o)+')');w[c-1]=Math.max(w[c-1],need(v)*1.1);});
     last=19+o;});
@@ -1079,8 +1080,8 @@ async function inwardSheet(z,names){
     if(x.v==='')return '<c r="'+ref+'"'+s+'/>';
     if(typeof x.v==='number')return '<c r="'+ref+'"'+s+'>'+(x.f?'<f>'+x.f+'</f>':'')+'<v>'+x.v+'</v></c>';
     return '<c r="'+ref+'"'+s+' t="inlineStr"><is><t xml:space="preserve">'+xe(x.v)+'</t></is></c>';}).join('')+'</row>').join('');
-  const cols='<cols>'+w.map((x,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+x.toFixed(4)+'" customWidth="1"/>').join('')+'<col min="32" max="16384" width="9.1797"/></cols>';
-  z.file('xl/worksheets/sheet'+sn+'.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><dimension ref="A1:AE'+last+'"/><sheetViews><sheetView workbookViewId="0"/></sheetViews><sheetFormatPr defaultRowHeight="14.5"/>'+cols+'<sheetData>'+rx+'</sheetData>'+(mg.length?'<mergeCells count="'+mg.length+'">'+mg.map(m=>'<mergeCell ref="'+m+'"/>').join('')+'</mergeCells>':'')+'<pageMargins left="0.7" right="0.7" top="0.75" bottom="0.75" header="0.3" footer="0.3"/></worksheet>');
+  const cols='<cols>'+w.map((x,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+x.toFixed(4)+'" customWidth="1"/>').join('')+'<col min="'+(W.length+1)+'" max="16384" width="9.1797"/></cols>';
+  z.file('xl/worksheets/sheet'+sn+'.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><dimension ref="A1:'+colL(W.length)+last+'"/><sheetViews><sheetView workbookViewId="0"/></sheetViews><sheetFormatPr defaultRowHeight="14.5"/>'+cols+'<sheetData>'+rx+'</sheetData>'+(mg.length?'<mergeCells count="'+mg.length+'">'+mg.map(m=>'<mergeCell ref="'+m+'"/>').join('')+'</mergeCells>':'')+'<pageMargins left="0.7" right="0.7" top="0.75" bottom="0.75" header="0.3" footer="0.3"/></worksheet>');
 }
 function macroSheets(wb,sty){
   const FYO=MONTHS, T4=['Integrated Tax','Central Tax','State Tax','Cess'], ec=XLSX.utils.encode_cell;
@@ -1154,9 +1155,9 @@ function macroSheets(wb,sty){
   const unitTxt=(typeof $==='function'&&$('unit')&&$('unit').value||'').trim(),z4=[0,0,0,0],nz=x=>x?sum([x],4):z4;
   INWARD={groups:groups.map(g=>{const any=Object.values(g.byM)[0];
     return {gstin:g.gstin,year:g.year,name:(any&&any.R.h.name)||entName(),line2:unitTxt||(g.gstin?stateOf(g.gstin).replace(/_/g,' '):''),
-      rows:FYO.map(m=>{const r=g.byM[m],t=r?r.R.t4:{};if(!r)return covQ(g,m)?Array(24).fill(0):null;
-        const A=r.R.old?[t.A]:[t.A1,t.A2,t.A3,t.A4,t.A5],B1=r.R.old?t.B:t.B1,B2=r.R.old?null:t.B2,hasD=t.D1||t.D2,D1=hasD?t.D1:t.D,D2=hasD?t.D2:null;
-        return [...sum(A,4),...nz(B1),...nz(B2),...(t.C?sum([t.C],4):z4),...nz(D1),...nz(D2)].map(rd);})};})};
+      rows:FYO.map(m=>{const r=g.byM[m],t=r?r.R.t4:{};if(!r)return covQ(g,m)?Array(44).fill(0):null;
+        const AP=r.R.old?null:[t.A1,t.A2,t.A3,t.A4,t.A5],A=r.R.old?[t.A]:AP,B1=r.R.old?t.B:t.B1,B2=r.R.old?null:t.B2,hasD=t.D1||t.D2,D1=hasD?t.D1:t.D,D2=hasD?t.D2:null;
+        return [...(AP?AP.flatMap(x=>nz(x)):Array(20).fill(0)),...sum(A,4),...nz(B1),...nz(B2),...(t.C?sum([t.C],4):z4),...nz(D1),...nz(D2)].map(rd);})};})};
   XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['']]),'Inward Supplies Table');
 }
 /* Cell styling: SheetJS (community) cannot write styles, so the saved file is opened and styles are added to the two tables */
