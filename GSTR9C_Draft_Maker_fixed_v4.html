@@ -108,6 +108,7 @@ code{background:var(--calc);padding:1px 6px;border-radius:5px;font-size:12px}
   <span class="sp"></span>
   <button id="btnPrint">Print draft status</button>
   <button id="btnGen" class="primary">Generate 9C draft (.xlsm)</button>
+  <button id="btnJson" class="primary">Download JSON for GST portal</button>
 </div>
 
 <div class="wrap">
@@ -717,9 +718,10 @@ if(xr(e,"index.xml"))throw new Error("Unsupported NUMBERS 09 file");throw new Er
       };
       if (m.home.gstin && gr.gstin && m.home.gstin !== gr.gstin) add('err', 'GSTR-9', 'This 9C is for ' + m.home.gstin + ' but the loaded GSTR-9 is for ' + gr.gstin + '. Wrong GSTR-9 file?', true);
       if (gr.fy && m.home.fy && gr.fy !== String(m.home.fy).replace(/\s/g, '')) add('err', 'GSTR-9', 'This 9C is for FY ' + m.home.fy + ' but the loaded GSTR-9 is for FY ' + gr.fy + '.', true);
-      chk('Table 5 · Q', '5Q', m.t5Q, gr.t5N, 'Table 5N (total turnover)');
-      chk('Table 7 · F', '7F', m.t7F, gr.t7F, 'taxable turnover (4N − 4G − 4G1)');
-      ['c', 's', 'i', 'e'].forEach(function (k) { chk('Table 9 · Q', '9Q ' + headName[k], qq[k], gr.t9 && gr.t9[k] ? gr.t9[k].payable : null, 'Table 9 Tax Payable (col 2)', true); });
+      var fx = g9Figures(gr);
+      chk('Table 5 · Q', '5Q', m.t5Q, fx.t5Q, 'GSTR-9 5N + Table 10 − Table 11');
+      chk('Table 7 · F', '7F', m.t7F, fx.t7F, 'taxable turnover (4N − 4G − 4G1 + Table 10 − Table 11)');
+      ['c', 's', 'i', 'e'].forEach(function (k) { chk('Table 9 · Q', '9Q ' + headName[k], qq[k], fx.t9Q[k], 'Table 9 tax payable + Table 10 − Table 11'); });
       chk('Table 12 · E', '12E', m.t12E, gr.t7J ? gr.t7J.total : null, 'Table 7J (net ITC, all heads)');
     }
     var smallOnly = d9 && ['c', 's', 'i', 'e'].every(function (k) { return Math.abs(c.t9R[k]) < 5; });
@@ -839,6 +841,8 @@ if(xr(e,"index.xml"))throw new Error("Unsupported NUMBERS 09 file");throw new Er
     if (g.t4G1 === null) g.problems.push('Table 4G1');
     if (!g.t7J) g.problems.push('Table 7J');
     ['i', 'c', 's', 'e'].forEach(function (k) { if (!g.t9[k]) g.problems.push('Table 9 ' + { i: 'IGST', c: 'CGST', s: 'SGST', e: 'Cess' }[k] + ' row'); });
+    if (!g.t10) g.problems.push('Table 10');
+    if (!g.t11) g.problems.push('Table 11');
     g.ok = g.problems.length === 0;
     return g;
   }
@@ -904,7 +908,90 @@ if(xr(e,"index.xml"))throw new Error("Unsupported NUMBERS 09 file");throw new Er
     return log;
   }
 
-  var API = { absorbRounding: absorbRounding, parseGstr9: parseGstr9, CFG: CFG, emptyModel: emptyModel, parseSheetRows: parseSheetRows, calc: calc, validate: validate, buildWorkbook: buildWorkbook, setCell: setCell, writeReasons: writeReasons, fmt: fmt, num: num, r2: r2 };
+  /* ---------- 9C figures from GSTR-9 including Tables 10 (+) and 11 (-) ---------- */
+  function g9Figures(g) {
+    var ix = { c: 1, s: 2, i: 3, e: 4 }, q = {};
+    function net(n) { return g.t10 && g.t11 && g.t10[n] != null && g.t11[n] != null ? g.t10[n] - g.t11[n] : null; }
+    function add(a, n) { var d = net(n); return a == null || d === null ? null : r2(a + d); }
+    Object.keys(ix).forEach(function (k) { q[k] = add(g.t9 && g.t9[k] ? g.t9[k].payable : null, ix[k]); });
+    return { t5Q: add(g.t5N, 0), t7F: add(g.t7F, 0), t9Q: q };
+  }
+
+  /* ---------- Portal JSON (same keys as the utility's Export_JSON macro; FY 2020-21 onwards, self-certified) ---------- */
+  function buildJson(m) {
+    var c = calc(m), h = m.home || {};
+    function has(x) { return x !== null && x !== undefined && x !== ''; }
+    function set(o, k, v) { if (has(v)) o[k] = typeof v === 'number' || !isNaN(Number(v)) ? r2(Number(v)) : v; return o; }
+    function z(v) { return r2(num(v) || 0); }
+    var a = { gstin: h.gstin || '', fp: '0320' + String(h.fy || '').slice(-2), act_name: h.act || '' };
+    function reasons(key, src) {
+      var l = (m[src] || []).map(function (x) { return String(x || '').trim(); }).filter(Boolean).slice(0, CFG.maxReasons);
+      if (l.length) a[key] = { rsn: l.map(function (x, i) { return { number: 'RSN' + (i + 1), desc: x }; }) };
+    }
+    var t5 = {}, K5 = { A: 'turnovr', B: 'unbil_rev_beg', C: 'unadj_adv_end', D: 'dmd_sup', E: 'crd_nts_issued', F: 'trd_dis', G: 'turnovr_apr_jun', H: 'unbil_rev_end', I: 'unadj_adv_beg', J: 'crd_note_acc', K: 'adj_dta', L: 'turnovr_comp', M: 'adj_turn_sec', N: 'adj_turn_fef', O: 'adj_turn_othrsn' };
+    Object.keys(K5).forEach(function (k) { set(t5, K5[k], k === 'G' ? z(m.t5.G) : m.t5[k]); });
+    set(t5, 'annul_turn_adj', c.t5P); set(t5, 'annul_turn_decl', m.t5Q); set(t5, 'unrec_turnovr', c.t5R);
+    a.table5 = t5; reasons('table6', 'r6');
+    var t7 = set({}, 'annul_turn_adj', c.t5P);
+    set(t7, 'othr_turnovr', m.t7.B); set(t7, 'zero_sup', m.t7.C); set(t7, 'rev_sup', m.t7.D); set(t7, 'rev_sup_ecom', m.t7.D1);
+    set(t7, 'tax_turn_adj', c.t7E); set(t7, 'tax_turn_annul', m.t7F); set(t7, 'unrec_tax_turn', c.t7G);
+    a.table7 = t7; reasons('table8', 'r8');
+
+    var OTHER = { L: 'inter', M: 'late_fee', N: 'pen', O: 'oth' };
+    var CODE = { A: '5', A1: '6', B: '5RC', B1: '6', C: '12', D: '12RC', E: '18', F: '18RC', G: '28', H: '28RC', H1: '40', H2: '40RC', I: '3', J: '0.25', K: '0.10', 'K-1': 'Others' };
+    function taxes(o, r) { set(o, 'cgst', r.c); set(o, 'sgst', r.s); set(o, 'igst', r.i); set(o, 'cess', r.e); return o; }
+    var t9 = {}, rate = [];
+    CFG.t9.forEach(function (d) {
+      var k = d[0], r = m.t9[k]; if (!r) return;
+      var key = k === 'K-2' ? 'oth_ecom' : OTHER[k];
+      if (key) { var o = taxes({}, r); if (Object.keys(o).length) t9[key] = o; return; }
+      var row = taxes(set({}, 'tax_val', r.v), r);
+      if (Object.keys(row).length) { row.desc = CODE[k]; rate.push(row); }
+    });
+    if (rate.length) t9.rate = rate;
+    t9.tot_amt_payable = taxes({}, c.t9P); t9.tot_amt_paid = taxes({}, m.t9Q || {}); t9.unrec_amt = taxes({}, c.t9R);
+    a.table9 = t9; reasons('table10', 'r10');
+
+    var C11 = { A: '5', A1: '6', B: '12', C: '18', D: '28', D1: '40', E: '3', F: '0.25', G: '0.1', G1: 'Others' };
+    var O11 = { G2: 'oth_ecom', H: 'inter', I: 'late_fee', J: 'pen', K: 'oth' };
+    var t11 = { rate: [] };
+    CFG.t11.forEach(function (d) {
+      var k = d[0], r = m.t11[k] || {}, o = { cgst: z(r.c), sgst: z(r.s), igst: z(r.i), cess: z(r.e) };
+      if (O11[k]) t11[O11[k]] = o;
+      else if (C11[k]) { var x = { tax_val: z(r.v), cgst: o.cgst, sgst: o.sgst, igst: o.igst, cess: o.cess, desc: C11[k] }; t11.rate.push(x); }
+    });
+    a.table11 = t11;
+
+    var t12 = {};
+    set(t12, 'itc_avail', m.t12.A); set(t12, 'itc_book_earl', z(m.t12.B)); set(t12, 'itc_book_curr', z(m.t12.C));
+    set(t12, 'itc_avail_audited', c.t12D); set(t12, 'itc_claim', m.t12E); set(t12, 'unrec_itc', c.t12F);
+    a.table12 = t12; reasons('table13', 'r13');
+
+    var E14 = ['PURCHS', 'FRTCAR', 'POFUEL', 'IMPGDS', 'RNTEXP', 'GDSLST', 'RYLTES', 'EMPCST', 'CONCHR', 'BNKCHR', 'ENTCHR', 'STNEXP', 'RPRMNT', 'OTRMIS', 'CAPGDS', 'ANEXP1', 'ANEXP2'];
+    var items = [], t14 = {};
+    CFG.t14.forEach(function (d, i) {
+      var r = m.t14[d[0]]; if (!r) return;
+      var o = {}; set(o, 'val', r.v); set(o, 'itc_amt', r.t); set(o, 'itc_avail', r.e);
+      if (Object.keys(o).length) { o.desc = E14[i]; items.push(o); }
+    });
+    if (items.length) t14.items = items;
+    t14.tot_elig_itc = { itc_avail: r2(c.t14R) }; t14.itc_claim = { itc_avail: z(m.t14S) }; t14.unrec_itc = { itc_avail: r2(c.t14T) };
+    a.table14 = t14; reasons('table15', 'r15');
+    var p = m.t16 || {};
+    a.table16 = { cgst: z(p.A), sgst: z(p.B), igst: z(p.C), cess: z(p.D), inter: z(p.E), pen: z(p.F) };
+
+    var CV = { A: '5', A1: '6', B: '12', C: '18', D: '28', D1: '40', E: '3', F: '0.25', G: '0.1', G1: 'Others', G2: 'oth_ecom', H: 'INP', I: 'INT', J: 'LAT', K: 'PEN', L: 'ANO', M: 'ERP', N: 'OUD', O: 'OTH' };
+    var pay = [];
+    CFG.v.forEach(function (d) {
+      var r = m.v[d[0]]; if (!r) return;
+      var o = {}; set(o, 'val', r.v); set(o, 'igst', r.i); set(o, 'cgst', r.c); set(o, 'sgst', r.s); set(o, 'cess', r.e);
+      if (Object.keys(o).length) { o.desc = CV[d[0]]; pay.push(o); }
+    });
+    a.add_liab = pay.length ? { tax_pay: pay } : {};
+    return { gstr9cdata: { audited_data: a } };
+  }
+
+  var API = { buildJson: buildJson, g9Figures: g9Figures, absorbRounding: absorbRounding, parseGstr9: parseGstr9, CFG: CFG, emptyModel: emptyModel, parseSheetRows: parseSheetRows, calc: calc, validate: validate, buildWorkbook: buildWorkbook, setCell: setCell, writeReasons: writeReasons, fmt: fmt, num: num, r2: r2 };
   if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.C9 = API;
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
@@ -990,24 +1077,28 @@ if(xr(e,"index.xml"))throw new Error("Unsupported NUMBERS 09 file");throw new Er
     ['t9i', 'Table 9 · Integrated tax · Tax payable (col 2)'], ['t9c', 'Table 9 · Central tax · Tax payable (col 2)'],
     ['t9s', 'Table 9 · State/UT tax · Tax payable (col 2)'], ['t9e', 'Table 9 · Cess · Tax payable (col 2)']
   ];
+  ['10', '11'].forEach(function (n) { ['Taxable value', 'Central tax', 'State/UT tax', 'Integrated tax', 'Cess'].forEach(function (l, i) { G9KEYS.push(['x' + n + '_' + i, 'Table ' + n + ' · ' + l + (n === '10' ? ' (+)' : ' (−)')]); }); });
   function g9get(g, k) {
     if (k === 'gstin') return g.gstin || '';
     if (k === 't7J') return g.t7J ? g.t7J.total : null;
+    var x = /^x(1[01])_(\d)$/.exec(k); if (x) return g['t' + x[1]] ? g['t' + x[1]][+x[2]] : null;
     var m = /^t9(.)$/.exec(k); if (m) return g.t9 && g.t9[m[1]] ? g.t9[m[1]].payable : null;
     return g[k] === undefined ? null : g[k];
   }
   function g9set(g, k, v) {
-    if (k === 'gstin') g.gstin = v;
+    var x = /^x(1[01])_(\d)$/.exec(k);
+    if (x) { var t = 't' + x[1]; g[t] = g[t] || [null, null, null, null, null]; g[t][+x[2]] = v; }
+    else if (k === 'gstin') g.gstin = v;
     else if (k === 't7J') g.t7J = v === null ? null : { c: null, s: null, i: null, e: null, total: v };
     else { var m = /^t9(.)$/.exec(k); if (m) { g.t9 = g.t9 || {}; if (v === null) delete g.t9[m[1]]; else g.t9[m[1]] = { payable: v, total: v, diff: 0 }; } else g[k] = v; }
     g.t7F = (g.t4N != null && g.t4G != null && g.t4G1 != null) ? C.r2(g.t4N - g.t4G - g.t4G1) : null;
     var miss = []; G9KEYS.forEach(function (d) { var x = g9get(g, d[0]); if (x === null || x === '') miss.push(d[0]); });
     g.problems = miss; g.ok = !miss.length;
   }
-  function g9Ready(g) { return !!(g && g.gstin && g.t5N != null && g.t7F != null && g.t7J && g.t9 && g.t9.i && g.t9.c && g.t9.s && g.t9.e); }
+  function g9Ready(g) { return !!(g && g.gstin && g.t5N != null && g.t7F != null && g.t7J && g.t9 && g.t9.i && g.t9.c && g.t9.s && g.t9.e && g.t10 && g.t11 && g.t10.concat(g.t11).every(function (x) { return x != null; })); }
   function g9cmpHtml() {
     if (!G9REF) return '<p class="hint">No GSTR-9 loaded yet. Load the PDF above, or use “Enter GSTR-9 figures by hand”.</p>';
-    var g = G9REF, qq = M.t9Q || {}, ready = g9Ready(g), h = '';
+    var g = G9REF, qq = M.t9Q || {}, ready = g9Ready(g), h = '', fx = C.g9Figures(g);
     h += '<p class="hint">' + (g.arn ? 'GSTR-9 ARN ' + esc(g.arn) + ' · filed ' + esc(g.filed) + ' · FY ' + esc(g.fy) : 'GSTR-9 entered by hand') + '</p>';
     if (!ready) h += '<p class="msg show bad" style="display:block">Could not read: <b>' + esc((g.problems || []).join(', ') || 'some figures') + '</b>. Type these from the PDF in the boxes below (amounts in rupees); everything else is already filled.</p>';
     else if (g.warnings && g.warnings.length) h += '<p class="msg show bad" style="display:block">' + g.warnings.map(esc).join('<br>') + '</p>';
@@ -1021,9 +1112,9 @@ if(xr(e,"index.xml"))throw new Error("Unsupported NUMBERS 09 file");throw new Er
     if (!ready) return h;
     var rows = [
       ['GSTIN / FY', M.home.gstin + ' · ' + M.home.fy, g.gstin + ' · ' + g.fy, M.home.gstin === g.gstin && (!g.fy || M.home.fy === g.fy)],
-      ['5Q · Total turnover (5N)', M.t5Q, g.t5N], ['7F · Taxable turnover (4N−4G−4G1)', M.t7F, g.t7F],
-      ['9Q · IGST tax payable (GSTR-9 col 2)', qq.i == null ? 0 : qq.i, g.t9.i && g.t9.i.payable], ['9Q · CGST tax payable (GSTR-9 col 2)', qq.c == null ? 0 : qq.c, g.t9.c && g.t9.c.payable],
-      ['9Q · SGST/UTGST tax payable (GSTR-9 col 2)', qq.s == null ? 0 : qq.s, g.t9.s && g.t9.s.payable], ['9Q · Cess tax payable (GSTR-9 col 2)', qq.e == null ? 0 : qq.e, g.t9.e && g.t9.e.payable],
+      ['5Q · Total turnover (5N+10−11)', M.t5Q, fx.t5Q], ['7F · Taxable turnover (4N−4G−4G1+10−11)', M.t7F, fx.t7F],
+      ['9Q · IGST (Table 9 + 10 − 11)', qq.i == null ? 0 : qq.i, fx.t9Q.i], ['9Q · CGST (Table 9 + 10 − 11)', qq.c == null ? 0 : qq.c, fx.t9Q.c],
+      ['9Q · SGST/UTGST (Table 9 + 10 − 11)', qq.s == null ? 0 : qq.s, fx.t9Q.s], ['9Q · Cess (Table 9 + 10 − 11)', qq.e == null ? 0 : qq.e, fx.t9Q.e],
       ['12E · Net ITC (7J, all heads)', M.t12E, g.t7J && g.t7J.total]
     ];
     h += '<table class="cmp" style="margin-top:10px"><tr><th class="l">Field</th><th>In this 9C</th><th>GSTR-9</th><th></th></tr>';
@@ -1036,8 +1127,8 @@ if(xr(e,"index.xml"))throw new Error("Unsupported NUMBERS 09 file");throw new Er
   }
   function applyG9(g) {
     if (!g9Ready(g)) return;
-    M.t5Q = g.t5N; M.t7F = g.t7F; M.t12E = g.t7J.total;
-    M.t9Q = { c: g.t9.c.payable, s: g.t9.s.payable, i: g.t9.i.payable, e: g.t9.e.payable };
+    var fx = C.g9Figures(g);
+    M.t5Q = fx.t5Q; M.t7F = fx.t7F; M.t12E = g.t7J.total; M.t9Q = fx.t9Q;
     C.absorbRounding(M);
   }
   function absNote() { var a = M.adj || []; return a.length ? ' Differences under ₹5 were adjusted (GSTR-9 figures untouched): ' + a.map(function (l) { return l.head + ' in ' + l.row + ' ' + C.fmt(l.from) + ' → ' + C.fmt(l.to); }).join('; ') + '.' : ''; }
@@ -1247,6 +1338,24 @@ if(xr(e,"index.xml"))throw new Error("Unsupported NUMBERS 09 file");throw new Er
   function b64ToBytes(b64) { var bin = atob(b64.replace(/\s+/g, '')), a = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); return a; }
 
   $('#btnGen').addEventListener('click', generate);
+  $('#btnJson').addEventListener('click', downloadJson);
+  function downloadJson() {
+    if (C.absorbRounding(M).length) { buildForms(); }
+    M.g9ref = G9REF;
+    var fy = parseInt(M.home.fy, 10);
+    if (!M.home.gstin || !(fy >= 2020)) { say('JSON not created: enter the GSTIN and a financial year from 2020-21 onwards.', 'bad'); return; }
+    var bad = [];
+    ['r6', 'r8', 'r10', 'r13', 'r15'].forEach(function (k) { (M[k] || []).forEach(function (t) { if (!/^[a-zA-Z0-9(),'.+-_&\/ \r\n]*$/.test(String(t || ''))) bad.push(k.slice(1)); }); });
+    if (bad.length) { say('JSON not created: a reason in Table ' + bad.join(', ') + ' has a character the utility does not allow (such as ₹ % # * " or a curly quote). Remove it and try again.', 'bad'); return; }
+    var errs = C.validate(M).issues.filter(function (i) { return i.level === 'err'; });
+    if (errs.length && !window.confirm('There are ' + errs.length + ' error(s), and the portal may reject the file:\n\n' + errs.slice(0, 12).map(function (i) { return '• ' + i.where + ' — ' + i.msg.slice(0, 90); }).join('\n') + '\n\nCancel = fix them first. OK = download anyway.')) { say('JSON not created. Fix the errors listed under Draft status.', 'bad'); return; }
+    var d = new Date(), p = function (n) { return ('0' + n).slice(-2); };
+    var name = M.home.gstin + '_' + p(d.getDate()) + p(d.getMonth() + 1) + d.getFullYear() + '_R9C_Output_JSON.json';
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(C.buildJson(M))], { type: 'application/json' })); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+    say('JSON downloaded as ' + name + (errs.length ? '. It still has ' + errs.length + ' error(s).' : '. Upload it on the GST portal and check the preview before filing.') + absNote(), errs.length ? 'bad' : 'ok');
+  }
   $('#auto').addEventListener('click', function (e) { e.stopPropagation(); });
   function generate() {
     if (C.absorbRounding(M).length) { buildForms(); }
