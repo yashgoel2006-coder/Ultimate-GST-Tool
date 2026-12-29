@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDF Toolkit</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--ink:#1c2333;--mut:#667085;--line:#d9dde5;--acc:#d6402f}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:20px 16px 0;max-width:1100px;margin:auto}
+h1{margin:0;font-size:24px}header p{margin:2px 0 14px;color:var(--mut)}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+main{max-width:1100px;margin:auto;padding:16px}
+section{display:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+section.on{display:block}
+.drop{display:block;border:2px dashed var(--line);border-radius:10px;padding:26px;text-align:center;color:var(--mut);cursor:pointer}
+.drop.over,.drop:hover{border-color:var(--acc)}.drop input{display:none}
+button,select,input{font:inherit;padding:7px 13px;border:1px solid var(--line);border-radius:8px;background:#fff;color:inherit}
+button{cursor:pointer}button.go{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+button:disabled{opacity:.45;cursor:default}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.status{color:var(--mut);margin:8px 0;white-space:pre-wrap}.status.err{color:var(--acc)}
+textarea{width:100%;height:380px;font:14px/1.5 ui-monospace,Consolas,monospace;padding:12px;border:1px solid var(--line);border-radius:8px}
+#pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.pg{border:2px solid var(--line);border-radius:8px;padding:6px;text-align:center;background:#fafbfc;cursor:grab}
+.pg.sel{border-color:var(--acc);background:#fdf0ee}
+.pg .thumb{height:180px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pg canvas{max-width:130px;max-height:130px;box-shadow:0 1px 4px #0003;transition:transform .15s}
+.pg small{display:block;color:var(--mut);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.pg button{padding:1px 8px;margin:2px 1px}
+.tw{overflow:auto;max-height:420px;border:1px solid var(--line);border-radius:8px;margin-bottom:14px}
+table{border-collapse:collapse;font-size:13px;min-width:100%}
+td{border:1px solid var(--line);padding:3px 7px;vertical-align:top;white-space:pre-wrap;min-width:40px}
+</style>
+</head>
+<body>
+<header>
+<h1>PDF Toolkit</h1>
+<p>Your files are processed inside this browser and are not uploaded. Internet is needed to load the libraries.</p>
+<nav>
+<button data-t="ocr" class="on">OCR / Copy text</button>
+<button data-t="ms">Merge / Split</button>
+<button data-t="arr">Arrange PDFs</button>
+<button data-t="org">Organise pages</button>
+<button data-t="xl">PDF to Excel</button>
+<button data-t="cmp">Compress to size</button>
+</nav>
+</header>
+<main>
+<section id="ocr" class="on">
+  <label class="drop">Drop a PDF or image here, or click to choose<input type="file" accept=".pdf,image/*"></label>
+  <div class="bar">
+    <label>Language <select id="lang"><option value="eng">English</option><option value="hin">Hindi</option><option value="eng+hin">English + Hindi</option></select></label>
+    <label>Pages <input id="ocrRange" placeholder="all, or 1-3,5" size="12"></label>
+    <label><input type="checkbox" id="force"> OCR even if the page already has text</label>
+    <button class="go" id="ocrGo" disabled>Read text</button>
+  </div>
+  <div class="status"></div>
+  <textarea id="text" placeholder="Extracted text appears here. You can edit and copy it."></textarea>
+  <div class="bar">
+    <button id="copy">Copy all</button><button id="txt">Download .txt</button>
+    <button id="spdf" disabled>Download searchable PDF (scanned pages)</button>
+  </div>
+</section>
+
+<section id="ms">
+  <h3 style="margin-top:0">Merge PDFs</h3>
+  <label class="drop" id="mDrop">Drop PDFs here, or click to choose (you can add more)<input type="file" accept=".pdf" multiple></label>
+  <div id="mList"></div>
+  <div class="bar"><button class="go" id="mGo" disabled>Merge and download</button><button id="mClear">Clear list</button></div>
+  <div class="status" id="mStatus">Files are merged from top to bottom.</div>
+  <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+  <h3>Split a PDF</h3>
+  <label class="drop" id="sDrop">Drop one PDF here<input type="file" accept=".pdf"></label>
+  <div class="bar">
+    <label>Split <select id="sMode"><option value="ranges">By page ranges</option><option value="every">Every N pages</option><option value="each">Into single pages</option></select></label>
+    <input id="sVal" size="24" placeholder="e.g. 1-3; 4-6; 7,9">
+    <button class="go" id="sGo" disabled>Split and download</button>
+  </div>
+  <div class="status" id="sStatus">For ranges, a semicolon starts a new file.</div>
+</section>
+
+<section id="arr">
+  <label class="drop">Drop several PDFs here, or click to choose (you can keep adding)<input type="file" accept=".pdf" multiple></label>
+  <div class="bar">
+    <span>Sort by</span>
+    <button data-sort="name">Name</button><button data-sort="size">Size</button><button data-sort="pages">Pages</button><button data-sort="date">Date modified</button>
+    <button id="arrRev">Reverse order</button><button id="arrClear">Clear all</button>
+  </div>
+  <div class="bar">
+    <button class="go" id="arrMerge" disabled>Merge in this order</button>
+    <button class="go" id="arrZip" disabled>Download as numbered .zip</button>
+  </div>
+  <div class="status">Drag a PDF to move it, or use ◀ ▶. The order shown is the order used for merging and for the numbers (01_, 02_…) in the zip.</div>
+  <div id="arrList"></div>
+</section>
+
+<section id="org">
+  <label class="drop">Drop one or more PDFs here (adding more merges them)<input type="file" accept=".pdf" multiple></label>
+  <div class="bar">
+    <button id="all">Select all</button><button id="none">Clear selection</button>
+    <input id="selRange" placeholder="Select e.g. 1-3,7" size="16">
+    <button id="rotSel">Rotate selected</button><button id="delSel">Remove selected</button>
+    <button id="reset">Start over</button>
+  </div>
+  <div class="bar">
+    <button class="go" id="expAll">Download all in this order</button>
+    <button class="go" id="expSel">Download selected only</button>
+    <button id="split">Each page as separate PDF (.zip)</button>
+  </div>
+  <div class="status">Drag pages to rearrange. Click a page to select it.</div>
+  <div id="pages"></div>
+</section>
+
+<section id="xl">
+  <label class="drop">Drop a PDF or a table image here<input type="file" accept=".pdf,image/*"></label>
+  <div class="bar">
+    <label>Pages <input id="xlRange" placeholder="all, or 1-3,5" size="12"></label>
+    <label>Cell detection <select id="mode"><option value="auto">Auto</option><option value="grid">Use table borders</option><option value="gap">Use spacing (no borders)</option></select></label>
+    <label>OCR language <select id="xlang"><option value="eng">English</option><option value="hin">Hindi</option><option value="eng+hin">English + Hindi</option></select></label>
+    <button class="go" id="xlGo" disabled>Detect tables</button>
+    <button class="go" id="xlDl" disabled>Download Excel</button>
+  </div>
+  <div class="status">One sheet per page. You can correct any cell in the preview before downloading.</div>
+  <div id="preview"></div>
+</section>
+
+<section id="cmp">
+  <label class="drop">Drop a PDF here<input type="file" accept=".pdf"></label>
+  <div class="bar">
+    <label>Target size <input id="target" type="number" min="1" step="any" value="500" style="width:110px"></label>
+    <select id="unit"><option value="1024">KB</option><option value="1048576">MB</option></select>
+    <label><input type="checkbox" id="gray"> Greyscale (smaller)</label>
+    <button class="go" id="cmpGo" disabled>Compress</button>
+  </div>
+  <div class="status">First tries a lossless re-save. If that is not enough, pages are turned into images, so text in the result can no longer be selected.</div>
+  <button id="cmpDl" class="go" hidden>Download compressed PDF</button>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script type="module">
+const PDFJS='https://cdn.jsdelivr.net/npm/pdfjs-dist@6.2.108/legacy/build/';
+const $=s=>document.querySelector(s);
+let pdfjs;
+async function loadPdfjs(){
+  if(!pdfjs){pdfjs=await import(PDFJS+'pdf.min.mjs');pdfjs.GlobalWorkerOptions.workerSrc=PDFJS+'pdf.worker.min.mjs';}
+  return pdfjs;
+}
+const openPdf=async bytes=>(await loadPdfjs()).getDocument({data:bytes.slice()}).promise;
+const say=(sec,msg,err)=>{const e=$('#'+sec+' .status');e.textContent=msg;e.classList.toggle('err',!!err);};
+const base=n=>n.replace(/\.[^.]+$/,'');
+function save(data,name,type){
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+}
+async function run(sec,btn,fn){
+  if(btn)btn.disabled=true;
+  try{await fn();}catch(e){console.error(e);say(sec,'Could not finish: '+(/encrypt|password/i.test(e.message+e.name)?'this PDF is password protected. Remove the password first.':e.message||e),true);}
+  if(btn)btn.disabled=false;
+}
+function parseRange(s,n){
+  if(!s.trim()||s.trim().toLowerCase()==='all')return[...Array(n)].map((_,i)=>i+1);
+  const out=[];
+  for(const part of s.split(',')){
+    const m=part.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/);
+    if(!m)throw new Error('Page list not understood: "'+part+'"');
+    const a=+m[1],b=+(m[2]||m[1]);
+    if(a<1||b>n||a>b)throw new Error('Pages must be between 1 and '+n);
+    for(let i=a;i<=b;i++)out.push(i);
+  }
+  return[...new Set(out)];
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button,section').forEach(e=>e.classList.remove('on'));
+  b.classList.add('on');$('#'+b.dataset.t).classList.add('on');
+});
+function dropzone(sec,fn){
+  const d=$('#'+sec+' .drop'),i=d.querySelector('input');
+  i.onchange=()=>{if(i.files.length)fn([...i.files]);i.value='';};
+  d.ondragover=e=>{e.preventDefault();d.classList.add('over');};
+  d.ondragleave=()=>d.classList.remove('over');
+  d.ondrop=e=>{e.preventDefault();d.classList.remove('over');if(e.dataTransfer.files.length)fn([...e.dataTransfer.files]);};
+}
+window.addEventListener('dragover',e=>e.preventDefault());
+window.addEventListener('drop',e=>e.preventDefault());
+
+/* ---------- Ctrl+V: paste files or screenshots into the open tab ---------- */
+let lastZone=null;
+document.addEventListener('pointerover',e=>{const z=e.target.closest?.('.drop');if(z)lastZone=z;});
+document.addEventListener('paste',e=>{
+  if(e.target.closest?.('input[type=text],input:not([type]),input[type=number],textarea,[contenteditable]'))return;
+  const files=[...(e.clipboardData?.files||[])];
+  if(!files.length)return;
+  const sec=document.querySelector('section.on'),zones=[...sec.querySelectorAll('.drop')];
+  let zone=zones.includes(lastZone)?lastZone:zones[0];
+  const input=zone.querySelector('input');
+  const ok=input.accept.split(',').map(x=>x.trim());
+  const use=files.filter(f=>ok.some(a=>a.startsWith('.')?f.name.toLowerCase().endsWith(a):a.endsWith('/*')?f.type.startsWith(a.slice(0,-1)):f.type===a));
+  if(!use.length){const st=sec.querySelector('.status');if(st){st.textContent='Pasted file is not a type this tool accepts ('+ok.join(', ')+').';st.classList.add('err');}return;}
+  e.preventDefault();
+  const dt=new DataTransfer();
+  (input.multiple?use:use.slice(0,1)).forEach((f,i)=>dt.items.add(f.name&&!/^image\.(png|jpe?g)$/i.test(f.name)?f:new File([f],'pasted-'+new Date().toISOString().slice(0,19).replace(/[:T]/g,'-')+(i?'-'+i:'')+(f.type==='image/jpeg'?'.jpg':'.png'),{type:f.type})));
+  input.files=dt.files;input.dispatchEvent(new Event('change'));
+});
+document.querySelectorAll('.drop').forEach(d=>d.insertAdjacentHTML('beforeend','<br><small>or press Ctrl+V to paste a copied file or screenshot</small>'));
+
+/* ---------- shared page reading ---------- */
+async function renderPage(page,scale){
+  const viewport=page.getViewport({scale}),c=document.createElement('canvas');
+  c.width=Math.ceil(viewport.width);c.height=Math.ceil(viewport.height);
+  await page.render({canvas:c,viewport,background:'#fff'}).promise;
+  return c;
+}
+async function openSource(file){
+  const bytes=new Uint8Array(await file.arrayBuffer());
+  if(file.type==='application/pdf'||/\.pdf$/i.test(file.name)){const doc=await openPdf(bytes);return{name:file.name,doc,n:doc.numPages};}
+  const img=await createImageBitmap(file);return{name:file.name,img,n:1};
+}
+let ocrWorker,ocrLang,ocrNote=()=>{};
+async function getOcr(lang){
+  if(!window.Tesseract)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=ok;s.onerror=()=>no(new Error('OCR engine did not load. Check your internet connection.'));document.head.append(s);});
+  if(ocrLang!==lang){
+    if(ocrWorker)await ocrWorker.terminate();
+    ocrLang=null;
+    ocrWorker=await Tesseract.createWorker(lang,1,{logger:m=>{if(m.status==='recognizing text')ocrNote(Math.round(m.progress*100));}});
+    ocrLang=lang;
+  }
+  return ocrWorker;
+}
+/* returns canvas (2x or better) plus words in canvas pixels */
+async function readPage(src,num,{lang,force,wantPdf,tables}){
+  let canvas,words=[],text='',pdf=null;
+  if(src.doc){
+    const page=await src.doc.getPage(num),scale=2.5;
+    canvas=await renderPage(page,scale);
+    if(!force){
+      const vp=page.getViewport({scale}),tc=await page.getTextContent(),lib=await loadPdfjs();
+      for(const it of tc.items){
+        if(!it.str)continue;
+        text+=it.str+(it.hasEOL?'\n':'');
+        const m=lib.Util.transform(vp.transform,it.transform),h=Math.hypot(m[2],m[3]),w=it.width*scale;
+        /* split a text run at wide spaces so separate columns stay separate */
+        const re=/\S+(?: \S+)*/g;let r;
+        while((r=re.exec(it.str)))words.push({t:r[0],x0:m[4]+w*r.index/it.str.length,x1:m[4]+w*(r.index+r[0].length)/it.str.length,y0:m[5]-h,y1:m[5]});
+      }
+    }
+  }else{
+    const k=Math.min(3,Math.max(1,2000/src.img.width));
+    canvas=document.createElement('canvas');canvas.width=src.img.width*k;canvas.height=src.img.height*k;
+    const g=canvas.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,canvas.width,canvas.height);g.drawImage(src.img,0,0,canvas.width,canvas.height);
+  }
+  let usedOcr=false;
+  const lines=tables?findLines(canvas):null;
+  if(!words.length){
+    usedOcr=true;
+    /* OCR often skips text boxed in by borders, so paint the borders out of a copy first */
+    let input=canvas;
+    if(lines&&(lines.h.length||lines.v.length)){
+      input=document.createElement('canvas');input.width=canvas.width;input.height=canvas.height;
+      const g=input.getContext('2d');g.drawImage(canvas,0,0);g.fillStyle='#fff';
+      for(const l of lines.h)g.fillRect(l.a-2,l.p-4,l.b-l.a+4,8);
+      for(const l of lines.v)g.fillRect(l.p-4,l.a-2,8,l.b-l.a+4);
+    }
+    const w=await getOcr(lang),{data}=await w.recognize(input,{pdfTitle:src.name},{text:true,pdf:!!wantPdf});
+    text=data.text;pdf=data.pdf?new Uint8Array(data.pdf):null;
+    words=(data.words||[]).filter(x=>x.text.trim()&&x.confidence>20&&!/^[|_\[\]\-—]+$/.test(x.text))
+      .map(x=>({t:x.text,...x.bbox}));
+  }
+  return{canvas,words,lines,text:text.trim(),pdf,usedOcr};
+}
+
+/* ---------- OCR tab ---------- */
+let ocrSrc,ocrPdfs=[];
+dropzone('ocr',f=>run('ocr',null,async()=>{
+  $('#ocrGo').disabled=true;$('#spdf').disabled=true;$('#text').value='';
+  ocrSrc=await openSource(f[0]);$('#ocrGo').disabled=false;
+  say('ocr',ocrSrc.name+' loaded, '+ocrSrc.n+' page(s).');
+}));
+$('#ocrGo').onclick=()=>run('ocr',$('#ocrGo'),async()=>{
+  const list=parseRange($('#ocrRange').value,ocrSrc.n),out=[];ocrPdfs=[];$('#spdf').disabled=true;
+  for(const [i,n] of list.entries()){
+    const label='Page '+n+' ('+(i+1)+' of '+list.length+')';say('ocr','Reading '+label+'…');
+    ocrNote=p=>say('ocr','OCR '+label+': '+p+'%');
+    const r=await readPage(ocrSrc,n,{lang:$('#lang').value,force:$('#force').checked,wantPdf:true});
+    if(r.pdf)ocrPdfs.push(r.pdf);
+    out.push((list.length>1?'----- Page '+n+' -----\n':'')+r.text);
+    $('#text').value=out.join('\n\n');
+  }
+  $('#spdf').disabled=!ocrPdfs.length;
+  say('ocr','Done. Check numbers against the original, OCR can misread them.');
+});
+$('#copy').onclick=async()=>{
+  const t=$('#text');
+  try{await navigator.clipboard.writeText(t.value);}catch{t.select();document.execCommand('copy');}
+  say('ocr','Copied.');
+};
+$('#txt').onclick=()=>save($('#text').value,base(ocrSrc?.name||'text')+'.txt','text/plain;charset=utf-8');
+$('#spdf').onclick=()=>run('ocr',$('#spdf'),async()=>{
+  const out=await PDFLib.PDFDocument.create();
+  for(const b of ocrPdfs){const d=await PDFLib.PDFDocument.load(b);(await out.copyPages(d,d.getPageIndices())).forEach(p=>out.addPage(p));}
+  save(await out.save(),base(ocrSrc.name)+'_searchable.pdf','application/pdf');
+});
+
+/* ---------- Merge / Split tab ---------- */
+function zone(d,fn){
+  const i=d.querySelector('input');
+  i.onchange=()=>{if(i.files.length)fn([...i.files]);i.value='';};
+  d.ondragover=e=>{e.preventDefault();d.classList.add('over');};
+  d.ondragleave=()=>d.classList.remove('over');
+  d.ondrop=e=>{e.preventDefault();d.classList.remove('over');if(e.dataTransfer.files.length)fn([...e.dataTransfer.files]);};
+}
+const tell=(id,msg,err)=>{const e=$(id);e.textContent=msg;e.classList.toggle('err',!!err);};
+async function guard(id,btn,fn){
+  if(btn)btn.disabled=true;
+  try{await fn();}catch(e){console.error(e);tell(id,'Could not finish: '+(/encrypt|password/i.test(e.message+e.name)?'a PDF is password protected. Remove the password first.':e.message||e),true);}
+  if(btn)btn.disabled=false;
+}
+async function loadLib(f){
+  try{return await PDFLib.PDFDocument.load(await f.arrayBuffer());}
+  catch(e){throw new Error(f.name+': '+(/encrypt/i.test(e.message)?'password protected. Remove the password first.':'not a readable PDF.'));}
+}
+async function pick(doc,nums){
+  const out=await PDFLib.PDFDocument.create();
+  (await out.copyPages(doc,nums.map(n=>n-1))).forEach(p=>out.addPage(p));
+  return out.save();
+}
+let mFiles=[],sFile=null;
+function mDraw(){
+  const box=$('#mList');box.textContent='';
+  mFiles.forEach((m,k)=>{
+    const row=document.createElement('div');row.className='bar';
+    const name=document.createElement('span');name.style.flex='1 1 180px';name.style.overflowWrap='anywhere';
+    name.textContent=(k+1)+'. '+m.name+' ('+m.doc.getPageCount()+' pages)';row.append(name);
+    for(const [txt,title,fn] of [['▲','Move up',()=>k&&mFiles.splice(k-1,0,mFiles.splice(k,1)[0])],['▼','Move down',()=>mFiles.splice(k+1,0,mFiles.splice(k,1)[0])],['✕','Remove',()=>mFiles.splice(k,1)]]){
+      const b=document.createElement('button');b.textContent=txt;b.title=title;b.onclick=()=>{fn();mDraw();};row.append(b);
+    }
+    box.append(row);
+  });
+  $('#mGo').disabled=mFiles.length<2;
+  tell('#mStatus',mFiles.length<2?'Add at least two PDFs. Files are merged from top to bottom.':mFiles.length+' files, '+mFiles.reduce((a,m)=>a+m.doc.getPageCount(),0)+' pages.');
+}
+zone($('#mDrop'),files=>guard('#mStatus',null,async()=>{
+  const bad=[];
+  for(const f of files){try{mFiles.push({name:f.name,doc:await loadLib(f)});}catch(e){bad.push(e.message);}}
+  mDraw();if(bad.length)tell('#mStatus','Skipped: '+bad.join(' '),true);
+}));
+$('#mClear').onclick=()=>{mFiles=[];mDraw();};
+$('#mGo').onclick=()=>guard('#mStatus',$('#mGo'),async()=>{
+  const out=await PDFLib.PDFDocument.create();
+  for(const m of mFiles)(await out.copyPages(m.doc,m.doc.getPageIndices())).forEach(p=>out.addPage(p));
+  save(await out.save(),base(mFiles[0].name)+'_merged.pdf','application/pdf');
+  tell('#mStatus','Merged '+mFiles.length+' files into '+out.getPageCount()+' pages.');
+});
+zone($('#sDrop'),files=>guard('#sStatus',null,async()=>{
+  sFile=null;$('#sGo').disabled=true;
+  sFile={name:files[0].name,doc:await loadLib(files[0])};
+  $('#sGo').disabled=false;tell('#sStatus',sFile.name+' loaded, '+sFile.doc.getPageCount()+' page(s).');
+}));
+$('#sMode').onchange=e=>{
+  const v=$('#sVal');v.value='';v.hidden=e.target.value==='each';
+  v.placeholder=e.target.value==='every'?'Pages per file, e.g. 5':'e.g. 1-3; 4-6; 7,9';
+};
+$('#sGo').onclick=()=>guard('#sStatus',$('#sGo'),async()=>{
+  const n=sFile.doc.getPageCount(),mode=$('#sMode').value,val=$('#sVal').value.trim(),all=[...Array(n)].map((_,i)=>i+1);
+  let groups=[];
+  if(mode==='each')groups=all.map(p=>[p]);
+  else if(mode==='every'){
+    if(!/^[1-9]\d*$/.test(val))throw new Error('Enter how many pages each file should have.');
+    for(let i=0;i<n;i+=+val)groups.push(all.slice(i,i+ +val));
+  }else{
+    const parts=val.split(';').filter(x=>x.trim());
+    if(!parts.length)throw new Error('Enter page ranges, e.g. 1-3; 4-6');
+    groups=parts.map(x=>parseRange(x,n));
+  }
+  const name=base(sFile.name),label=g=>g.length===1?'page_'+g[0]:g.at(-1)-g[0]===g.length-1?'pages_'+g[0]+'-'+g.at(-1):'selected';
+  if(groups.length===1)save(await pick(sFile.doc,groups[0]),name+'_'+label(groups[0])+'.pdf','application/pdf');
+  else{
+    const z=new JSZip();
+    for(const [k,g] of groups.entries()){tell('#sStatus','Making file '+(k+1)+' of '+groups.length+'…');z.file(name+'_part'+(k+1)+'_'+label(g)+'.pdf',await pick(sFile.doc,g));}
+    save(await z.generateAsync({type:'uint8array'}),name+'_split.zip','application/zip');
+  }
+  tell('#sStatus','Done: '+groups.length+' file(s) made'+(groups.length>1?', packed in a .zip.':'.'));
+});
+
+/* ---------- Arrange PDFs tab ---------- */
+let arr=[],arrDrag=null;
+const natural=(a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:'base'});
+function arrDraw(){
+  const box=$('#arrList');box.id='arrList';box.textContent='';box.style.cssText='display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px';
+  arr.forEach((f,k)=>{
+    const d=document.createElement('div');d.className='pg';d.draggable=true;
+    const t=document.createElement('div');t.className='thumb';t.append(f.thumb);
+    const l=document.createElement('small');l.textContent=(k+1)+'. '+f.name;l.title=f.name;
+    const m=document.createElement('small');m.textContent=f.pages+' pg · '+(f.size>=1048576?(f.size/1048576).toFixed(1)+' MB':Math.max(1,Math.round(f.size/1024))+' KB');
+    d.append(t,l,m);
+    for(const [txt,title,fn] of [['◀','Move earlier',()=>arrMove(k,k-1)],['▶','Move later',()=>arrMove(k,k+1)],['✕','Remove',()=>{arr.splice(k,1);arrDraw();}]]){
+      const b=document.createElement('button');b.textContent=txt;b.title=title;b.onclick=fn;d.append(b);
+    }
+    d.ondragstart=e=>{arrDrag=k;e.dataTransfer.setData('text/plain',String(k));};
+    d.ondragover=e=>e.preventDefault();
+    d.ondrop=e=>{e.preventDefault();e.stopPropagation();if(arrDrag!==null)arrMove(arrDrag,k);arrDrag=null;};
+    d.ondragend=()=>arrDrag=null;
+    box.append(d);
+  });
+  $('#arrMerge').disabled=arr.length<2;$('#arrZip').disabled=!arr.length;
+}
+function arrMove(a,b){if(b<0||b>=arr.length)return;arr.splice(b,0,arr.splice(a,1)[0]);arrDraw();}
+dropzone('arr',files=>run('arr',null,async()=>{
+  const bad=[];
+  for(const f of files){
+    say('arr','Loading '+f.name+'…');
+    try{
+      const bytes=new Uint8Array(await f.arrayBuffer()),lib=await PDFLib.PDFDocument.load(bytes),view=await openPdf(bytes),pg=await view.getPage(1),v=pg.getViewport({scale:1});
+      arr.push({name:f.name,bytes,size:f.size,pages:lib.getPageCount(),date:f.lastModified,thumb:await renderPage(pg,150/Math.max(v.width,v.height))});
+      arrDraw();
+    }catch(e){bad.push(f.name+(/encrypt|password/i.test(e.message+e.name)?' (password protected)':' (not a readable PDF)'));}
+  }
+  say('arr',arr.length+' PDFs.'+(bad.length?' Skipped: '+bad.join(', ')+'.':' Sort, or drag to arrange.'),bad.length>0);
+}));
+document.querySelectorAll('[data-sort]').forEach(b=>b.onclick=()=>{
+  const k=b.dataset.sort;
+  arr.sort(k==='name'?natural:(x,y)=>x[k]-y[k]||natural(x,y));arrDraw();
+  say('arr','Sorted by '+b.textContent.toLowerCase()+(k==='name'?' (A to Z, numbers in natural order).':', smallest first. Use Reverse order for the other way.'));
+});
+$('#arrRev').onclick=()=>{arr.reverse();arrDraw();};
+$('#arrClear').onclick=()=>{arr=[];arrDraw();say('arr','Cleared.');};
+$('#arrMerge').onclick=()=>run('arr',$('#arrMerge'),async()=>{
+  const out=await PDFLib.PDFDocument.create();
+  for(const f of arr){const d=await PDFLib.PDFDocument.load(f.bytes);(await out.copyPages(d,d.getPageIndices())).forEach(p=>out.addPage(p));}
+  save(await out.save(),'arranged_merged.pdf','application/pdf');say('arr','Merged '+arr.length+' PDFs into '+out.getPageCount()+' pages.');
+});
+$('#arrZip').onclick=()=>run('arr',$('#arrZip'),async()=>{
+  const z=new JSZip(),w=String(arr.length).length<2?2:String(arr.length).length;
+  arr.forEach((f,k)=>z.file(String(k+1).padStart(w,'0')+'_'+f.name.replace(/^\d+_/,''),f.bytes));
+  save(await z.generateAsync({type:'uint8array'}),'arranged_pdfs.zip','application/zip');say('arr','Zip made. Files are numbered in the order shown.');
+});
+
+/* ---------- Organise tab ---------- */
+let sources=[],pages=[],dragFrom=null;
+dropzone('org',files=>run('org',null,async()=>{
+  for(const f of files){
+    say('org','Loading '+f.name+'…');
+    const bytes=new Uint8Array(await f.arrayBuffer());
+    const lib=await PDFLib.PDFDocument.load(bytes),view=await openPdf(bytes),s=sources.push({name:f.name,lib})-1;
+    for(let i=1;i<=view.numPages;i++){
+      const p=await view.getPage(i),v=p.getViewport({scale:1});
+      pages.push({s,i:i-1,thumb:await renderPage(p,200/Math.max(v.width,v.height)),rot:0,orig:p.rotate,sel:false});
+      if(i%5===0||i===view.numPages)draw();
+    }
+  }
+  say('org',pages.length+' pages. Drag to rearrange, click to select.');
+}));
+const move=(a,b)=>{if(b<0||b>=pages.length)return;pages.splice(b,0,pages.splice(a,1)[0]);draw();};
+function draw(){
+  const box=$('#pages');box.textContent='';
+  pages.forEach((p,k)=>{
+    const d=document.createElement('div');d.className='pg'+(p.sel?' sel':'');d.draggable=true;
+    const t=document.createElement('div');t.className='thumb';t.append(p.thumb);p.thumb.style.transform='rotate('+p.rot+'deg)';
+    const l=document.createElement('small');l.textContent=(k+1)+'. '+sources[p.s].name+' p'+(p.i+1);l.title=l.textContent;
+    d.append(t,l);
+    for(const [txt,title,fn] of [['◀','Move earlier',()=>move(k,k-1)],['⟳','Rotate',()=>{p.rot=(p.rot+90)%360;draw();}],['✕','Remove',()=>{pages.splice(k,1);draw();}],['▶','Move later',()=>move(k,k+1)]]){
+      const b=document.createElement('button');b.textContent=txt;b.title=title;b.onclick=e=>{e.stopPropagation();fn();};d.append(b);
+    }
+    d.onclick=()=>{p.sel=!p.sel;d.classList.toggle('sel');};
+    d.ondragstart=e=>{dragFrom=k;e.dataTransfer.setData('text/plain',String(k));};
+    d.ondragover=e=>e.preventDefault();
+    d.ondrop=e=>{e.preventDefault();if(dragFrom!==null)move(dragFrom,k);dragFrom=null;};
+    d.ondragend=()=>dragFrom=null;
+    box.append(d);
+  });
+}
+async function build(list){
+  if(!list.length)throw new Error('No pages to export. Select some pages first.');
+  const out=await PDFLib.PDFDocument.create(),copied=new Array(list.length);
+  for(let s=0;s<sources.length;s++){
+    const at=list.map((p,k)=>p.s===s?k:-1).filter(k=>k>=0);
+    if(at.length)(await out.copyPages(sources[s].lib,at.map(k=>list[k].i))).forEach((pg,j)=>copied[at[j]]=pg);
+  }
+  copied.forEach((pg,k)=>{pg.setRotation(PDFLib.degrees((list[k].orig+list[k].rot)%360));out.addPage(pg);});
+  return out.save();
+}
+const orgName=()=>base(sources[0]?.name||'document');
+$('#all').onclick=()=>{pages.forEach(p=>p.sel=true);draw();};
+$('#none').onclick=()=>{pages.forEach(p=>p.sel=false);draw();};
+$('#selRange').onchange=e=>run('org',null,async()=>{
+  if(!e.target.value.trim())return;
+  const w=new Set(parseRange(e.target.value,pages.length));pages.forEach((p,k)=>p.sel=w.has(k+1));draw();
+});
+$('#rotSel').onclick=()=>{pages.forEach(p=>{if(p.sel)p.rot=(p.rot+90)%360;});draw();};
+$('#delSel').onclick=()=>{pages=pages.filter(p=>!p.sel);draw();};
+$('#reset').onclick=()=>{pages=[];sources=[];draw();say('org','Cleared.');};
+$('#expAll').onclick=()=>run('org',$('#expAll'),async()=>save(await build(pages),orgName()+'_edited.pdf','application/pdf'));
+$('#expSel').onclick=()=>run('org',$('#expSel'),async()=>save(await build(pages.filter(p=>p.sel)),orgName()+'_selected.pdf','application/pdf'));
+$('#split').onclick=()=>run('org',$('#split'),async()=>{
+  if(!pages.length)throw new Error('Add a PDF first.');
+  const z=new JSZip();
+  for(const [k,p] of pages.entries())z.file(orgName()+'_page_'+(k+1)+'.pdf',await build([p]));
+  save(await z.generateAsync({type:'uint8array'}),orgName()+'_pages.zip','application/zip');
+});
+
+/* ---------- PDF to Excel ---------- */
+/* shaded areas (e.g. dark header bars) are not rules: reduce each to its outline */
+function outlineFills(dark,W,H,K=9){
+  const sum=new Int32Array((W+1)*(H+1));
+  const integrate=m=>{for(let y=0;y<H;y++)for(let x=0,run=0;x<W;x++){run+=m[y*W+x];sum[(y+1)*(W+1)+x+1]=sum[y*(W+1)+x+1]+run;}};
+  const box=(x0,y0,x1,y1)=>sum[y1*(W+1)+x1]-sum[y0*(W+1)+x1]-sum[y1*(W+1)+x0]+sum[y0*(W+1)+x0];
+  const core=new Uint8Array(W*H),fill=new Uint8Array(W*H),r=K>>1;
+  integrate(dark);
+  for(let y=r;y<H-r;y++)for(let x=r;x<W-r;x++)if(box(x-r,y-r,x+r+1,y+r+1)===K*K)core[y*W+x]=1;
+  integrate(core);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(box(Math.max(0,x-r),Math.max(0,y-r),Math.min(W,x+r+1),Math.min(H,y+r+1)))fill[y*W+x]=1;
+  for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){
+    const i=y*W+x;
+    if(fill[i])dark[i]=fill[i-1]&&fill[i+1]&&fill[i-W]&&fill[i+W]?0:1;
+  }
+}
+/* find ruled lines in the rendered page */
+function findLines(c){
+  const W=c.width,H=c.height,d=c.getContext('2d').getImageData(0,0,W,H).data,dark=new Uint8Array(W*H),black=new Uint8Array(W*H);
+  for(let i=0;i<W*H;i++)dark[i]=(d[i*4]*3+d[i*4+1]*6+d[i*4+2])<1900?1:0;
+  /* second, black-only pass finds borders drawn on top of a coloured header */
+  for(let i=0;i<W*H;i++)black[i]=Math.max(d[i*4],d[i*4+1],d[i*4+2])<70?1:0;
+  outlineFills(dark,W,H);outlineFills(black,W,H);
+  for(let i=0;i<W*H;i++)dark[i]|=black[i];
+  const scan=(outer,inner,at,min)=>{
+    const segs=[];
+    for(let o=0;o<outer;o++){
+      let start=-1,gap=0,last=0;
+      for(let i=0;i<=inner;i++){
+        if(i<inner&&dark[at(o,i)]){if(start<0)start=i;last=i;gap=0;}
+        else if(start>=0&&(++gap>2||i===inner)){if(last-start>=min)segs.push({p:o,a:start,b:last});start=-1;}
+      }
+    }
+    /* join neighbouring pixel rows into one line; very thick blocks are fills, not rules */
+    const lines=[];
+    for(const s of segs){
+      const l=lines.find(l=>s.p-l.p1<=2&&s.a<=l.b+4&&s.b>=l.a-4);
+      if(l){l.p1=s.p;l.a=Math.min(l.a,s.a);l.b=Math.max(l.b,s.b);}else lines.push({p0:s.p,p1:s.p,a:s.a,b:s.b});
+    }
+    return lines.filter(l=>l.p1-l.p0<14).map(l=>({p:(l.p0+l.p1)/2,a:l.a,b:l.b}));
+  };
+  /* a table rule meets at least two rules running the other way; strokes in letters do not */
+  let h=scan(H,W,(y,x)=>y*W+x,60),v=scan(W,H,(x,y)=>y*W+x,35);
+  const meets=(a,b)=>a.a-8<=b.p&&a.b+8>=b.p&&b.a-8<=a.p&&b.b+8>=a.p;
+  for(let i=0;i<3;i++){h=h.filter(a=>v.filter(b=>meets(a,b)).length>1);v=v.filter(b=>h.filter(a=>meets(a,b)).length>1);}
+  return{h,v};
+}
+const cluster=vals=>{const out=[];for(const v of vals.sort((a,b)=>a-b)){if(!out.length||v-out.at(-1).at(-1)>8)out.push([v]);else out.at(-1).push(v);}return out.map(g=>g.reduce((a,b)=>a+b)/g.length);};
+function linesOfText(words){
+  const rows=[];
+  for(const w of [...words].sort((a,b)=>(a.y0+a.y1)-(b.y0+b.y1))){
+    const m=(w.y0+w.y1)/2,r=rows.at(-1);
+    if(r&&m<r.y1-(r.y1-r.y0)*.25){r.w.push(w);r.y0=Math.min(r.y0,w.y0);r.y1=Math.max(r.y1,w.y1);}
+    else rows.push({y0:w.y0,y1:w.y1,w:[w]});
+  }
+  rows.forEach(r=>r.w.sort((a,b)=>a.x0-b.x0));
+  return rows;
+}
+const joinWords=ws=>linesOfText(ws).map(r=>r.w.map(w=>w.t).join(' ')).join('\n');
+/* a PDF may store neighbouring headings as one piece of text: cut it at the space nearest each border */
+const measure=document.createElement('canvas').getContext('2d');measure.font='100px Calibri, Arial, sans-serif';
+function splitAtBorders(w,borders){
+  const out=[];let rest=w;
+  for(const x of borders){
+    const full=measure.measureText(rest.t).width,at=i=>rest.x0+(rest.x1-rest.x0)*measure.measureText(rest.t.slice(0,i)).width/full;
+    let best=-1;
+    for(let i=1;i<rest.t.length;i++)if(rest.t[i]===' '&&(best<0||Math.abs(at(i)-x)<Math.abs(at(best)-x)))best=i;
+    if(best<0||Math.abs(at(best)-x)>(w.y1-w.y0)*2.5)continue;
+    out.push({...rest,t:rest.t.slice(0,best),x1:x-1});
+    rest={...rest,t:rest.t.slice(best+1),x0:x+1};
+  }
+  return[...out,rest];
+}
+/* tables with borders: grid from lines, merged where a border is missing */
+function gridTable(words,lines){
+  const ys=cluster(lines.h.map(l=>l.p)),tall=ys.length>1?ys.at(-1)-ys[0]:0;
+  /* short strokes around white heading letters are not column borders */
+  const xs=cluster(lines.v.map(l=>l.p)).filter(x=>lines.v.reduce((sum,l)=>sum+(Math.abs(l.p-x)<=8?l.b-l.a:0),0)>=tall*.15);
+  if(xs.length<3||ys.length<3)return null;
+  const R=ys.length-1,C=xs.length-1,id=[...Array(R*C).keys()];
+  const find=i=>id[i]===i?i:(id[i]=find(id[i]));
+  const has=(list,p,at)=>list.some(l=>Math.abs(l.p-p)<=8&&l.a<=at&&l.b>=at);
+  const hs=words.map(w=>w.y1-w.y0).sort((a,b)=>a-b),th=hs[hs.length>>1]||10;
+  const own=[...Array(R*C)].map(()=>[]);
+  for(const w of words){
+    const x=(w.x0+w.x1)/2,y=(w.y0+w.y1)/2,c=xs.findIndex((v,i)=>i<C&&x>=v&&x<xs[i+1]),r=ys.findIndex((v,i)=>i<R&&y>=v&&y<ys[i+1]);
+    if(r>=0&&c>=0)own[r*C+c].push(w);
+  }
+  const apartX=(a,b)=>a.length&&b.length&&Math.min(...b.map(w=>w.x0))-Math.max(...a.map(w=>w.x1))>th*.4;
+  for(let r=0;r<R;r++)for(let c=0;c<C;c++){
+    if(c+1<C&&!apartX(own[r*C+c],own[r*C+c+1])&&!has(lines.v,xs[c+1],(ys[r]+ys[r+1])/2))id[find(r*C+c+1)]=find(r*C+c);
+    if(r+1<R&&!(own[r*C+c].length&&own[(r+1)*C+c].length)&&!has(lines.h,ys[r+1],(xs[c]+xs[c+1])/2))id[find((r+1)*C+c)]=find(r*C+c);
+  }
+  const cells=new Map(),inside=[],outside=[];
+  words=words.flatMap(w=>splitAtBorders(w,xs.filter(x=>x>w.x0+4&&x<w.x1-4&&has(lines.v,x,(w.y0+w.y1)/2))));
+  for(const w of words){
+    const x=(w.x0+w.x1)/2,y=(w.y0+w.y1)/2,c=xs.findIndex((v,i)=>i<C&&x>=v&&x<xs[i+1]),r=ys.findIndex((v,i)=>i<R&&y>=v&&y<ys[i+1]);
+    if(r<0||c<0){outside.push(w);continue;}
+    const k=find(r*C+c);if(!cells.has(k))cells.set(k,[]);cells.get(k).push(w);inside.push(w);
+  }
+  if(!inside.length||inside.length<words.length*.3)return null;
+  const rows=[...Array(R)].map(()=>Array(C).fill('')),merges=[],groups=new Map();
+  for(let i=0;i<R*C;i++){const k=find(i);if(!groups.has(k))groups.set(k,[]);groups.get(k).push([Math.floor(i/C),i%C]);}
+  for(const [k,g] of groups){
+    const r0=Math.min(...g.map(a=>a[0])),r1=Math.max(...g.map(a=>a[0])),c0=Math.min(...g.map(a=>a[1])),c1=Math.max(...g.map(a=>a[1]));
+    rows[r0][c0]=joinWords(cells.get(k)||[]);
+    if(g.length>1&&g.length===(r1-r0+1)*(c1-c0+1))merges.push([r0,c0,r1,c1]);
+  }
+  /* keep titles and notes around the table */
+  const colAt=x=>{const i=xs.findIndex((v,i)=>i<C&&x<xs[i+1]);return i<0?C-1:i;};
+  const extra=list=>linesOfText(list).map(l=>{
+    const row=Array(C).fill(''),parts=[];
+    for(const w of l.w){const q=parts.at(-1);if(q&&w.x0-q.x1<th*.9){q.t+=' '+w.t;q.x1=w.x1;}else parts.push({t:w.t,x0:w.x0,x1:w.x1});}
+    for(const q of parts){let i=colAt((q.x0+q.x1)/2);if(q.x1-q.x0>xs[i+1]-xs[i])i=colAt(q.x0+2);row[i]+=(row[i]?' ':'')+q.t;}
+    return row;
+  });
+  const top=extra(outside.filter(w=>(w.y0+w.y1)/2<ys[0])),rest=extra(outside.filter(w=>(w.y0+w.y1)/2>=ys[0]));
+  return{rows:[...top,...rows,...rest],merges:merges.map(([a,b,c,d])=>[a+top.length,b,c+top.length,d]),how:'borders'};
+}
+/* no borders: columns are x-ranges separated by clear vertical space */
+function gapTable(words){
+  if(!words.length)return{rows:[],merges:[],how:'spacing'};
+  const hs=words.map(w=>w.y1-w.y0).sort((a,b)=>a-b),h=hs[hs.length>>1];
+  const lines=linesOfText(words).map(l=>{
+    const cells=[];
+    for(const w of l.w){const last=cells.at(-1);if(last&&w.x0-last.x1<h*.9){last.t+=' '+w.t;last.x1=Math.max(last.x1,w.x1);}else cells.push({t:w.t,x0:w.x0,x1:w.x1});}
+    return cells;
+  });
+  const tabular=lines.filter(l=>l.length>1),most=Math.max(1,...tabular.map(l=>l.length));
+  const cols=[];
+  /* rows with many cells define the columns, so headings that span the page do not glue them */
+  for(const s of tabular.filter(l=>l.length>=Math.ceil(most/2)).flat().sort((a,b)=>a.x0-b.x0)){
+    const last=cols.at(-1);
+    if(last&&s.x0<=last.x1)last.x1=Math.max(last.x1,s.x1);else cols.push({x0:s.x0,x1:s.x1});
+  }
+  if(!cols.length)cols.push({x0:0,x1:1e9});
+  const colOf=s=>{
+    let best=0,score=-1e9;
+    cols.forEach((c,i)=>{const o=Math.min(s.x1,c.x1)-Math.max(s.x0,c.x0);if(o>score){score=o;best=i;}});
+    return best;
+  };
+  const rows=lines.map(l=>{const row=Array(cols.length).fill('');for(const s of l){const i=l.length===1&&s.x1-s.x0>(cols[0].x1-cols[0].x0)*1.5?0:colOf(s);row[i]+=(row[i]?' ':'')+s.t;}return row;});
+  return{rows,merges:[],how:'spacing'};
+}
+/* Excel writer */
+const esc=s=>s.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const colName=i=>{let s='';for(i++;i;i=Math.floor((i-1)/26))s=String.fromCharCode(65+(i-1)%26)+s;return s;};
+function asNumber(t){
+  const cur=t.trim().match(/^([€$£₹])\s*(.+)$/);
+  if(cur){const n=asNumber(cur[2]);return n&&{...n,cur:cur[1]};}
+  /* codes with leading zeros and very long digit strings stay as text */
+  const m=t.trim().match(/^(\()?(-)?((?:\d{1,3}(?:,\d{2,3})*|\d+)(?:\.(\d+))?)(\))?$/);
+  if(!m||!!m[1]!==!!m[5])return null;
+  const raw=m[3].replace(/,/g,'');
+  if(/^0\d/.test(raw)||raw.replace('.','').length>15||(!m[4]&&!m[3].includes(',')&&raw.length>11))return null;
+  const dp=m[4]?.length||0;
+  return{v:(m[1]||m[2]?-1:1)*+raw,dp,comma:m[3].includes(',')};
+}
+async function makeXlsx(sheets){
+  const z=new JSZip(),head='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',ns='http://schemas.openxmlformats.org/';
+  const formats=['General'],styleOf=f=>{let i=formats.indexOf(f);if(i<0)i=formats.push(f)-1;return i;};
+  sheets.forEach((sh,n)=>{
+    const widths=[];
+    const data=sh.rows.map((row,r)=>'<row r="'+(r+1)+'">'+row.map((val,c)=>{
+      if(row.filter(Boolean).length>2)widths[c]=Math.max(widths[c]||8,Math.min(60,Math.max(...val.split('\n').map(x=>x.length))+2));
+      if(!val)return'';
+      const ref=' r="'+colName(c)+(r+1)+'"',num=asNumber(val);
+      if(num){
+        const unit=num.cur?'&quot;'+num.cur+'&quot; ':'';
+        const d=num.dp?'.'+'0'.repeat(num.dp):'';
+        /* keep lakh/crore grouping when the source used it */
+        let f=/\d,\d\d,\d{3}/.test(val)?'[&gt;=10000000]##\\,##\\,##\\,##0'+d+';[&gt;=100000]##\\,##\\,##0'+d+';##,##0'+d:(num.comma?'#,##0':'0')+d;
+        if(num.cur)f=unit+(num.comma?'#,##0':'0')+d;
+        return'<c'+ref+' s="'+(num.comma||num.dp||num.cur?styleOf(f):0)+'"><v>'+num.v+'</v></c>';
+      }
+      return'<c'+ref+' s="'+(val.includes('\n')?1:0)+'" t="inlineStr"><is><t xml:space="preserve">'+esc(val.slice(0,32767))+'</t></is></c>';
+    }).join('')+'</row>').join('');
+    sh.xml=head+'<worksheet xmlns="'+ns+'spreadsheetml/2006/main">'+(widths.length?'<cols>'+Array.from(widths,w=>w||8).map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols>':'')+'<sheetData>'+data+'</sheetData>'+
+      (sh.merges.length?'<mergeCells count="'+sh.merges.length+'">'+sh.merges.map(([a,b,c,d])=>'<mergeCell ref="'+colName(b)+(a+1)+':'+colName(d)+(c+1)+'"/>').join('')+'</mergeCells>':'')+'</worksheet>';
+  });
+  /* style 1 is wrapped text; number formats follow from index 2 */
+  const xf=(id,extra='')=>'<xf numFmtId="'+id+'" fontId="0" fillId="0" borderId="0" xfId="0"'+(id?' applyNumberFormat="1"':'')+(extra?' applyAlignment="1">'+extra+'</xf>':'/>');
+  const nums=formats.slice(1);
+  sheets.forEach((sh,n)=>z.file('xl/worksheets/sheet'+(n+1)+'.xml',sh.xml.replace(/(<c r="[A-Z]+\d+" s=")(\d+)("><v>)/g,(_,a,s,b)=>a+(+s?+s+1:0)+b)));
+  z.file('xl/styles.xml',head+'<styleSheet xmlns="'+ns+'spreadsheetml/2006/main">'+(nums.length?'<numFmts count="'+nums.length+'">'+nums.map((f,i)=>'<numFmt numFmtId="'+(164+i)+'" formatCode="'+f+'"/>').join('')+'</numFmts>':'')+
+    '<fonts count="1"><font><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="'+(nums.length+2)+'">'+xf(0)+xf(0,'<alignment wrapText="1" vertical="top"/>')+nums.map((_,i)=>xf(164+i)).join('')+'</cellXfs></styleSheet>');
+  z.file('[Content_Types].xml',head+'<Types xmlns="'+ns+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+sheets.map((_,n)=>'<Override PartName="/xl/worksheets/sheet'+(n+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join('')+'</Types>');
+  const rel=(id,type,target)=>'<Relationship Id="rId'+id+'" Type="'+ns+'officeDocument/2006/relationships/'+type+'" Target="'+target+'"/>';
+  const rels=x=>head+'<Relationships xmlns="'+ns+'package/2006/relationships">'+x+'</Relationships>';
+  z.file('_rels/.rels',rels(rel(1,'officeDocument','xl/workbook.xml')));
+  z.file('xl/_rels/workbook.xml.rels',rels(sheets.map((_,n)=>rel(n+1,'worksheet','worksheets/sheet'+(n+1)+'.xml')).join('')+rel(sheets.length+1,'styles','styles.xml')));
+  z.file('xl/workbook.xml',head+'<workbook xmlns="'+ns+'spreadsheetml/2006/main" xmlns:r="'+ns+'officeDocument/2006/relationships"><sheets>'+sheets.map((s,n)=>'<sheet name="'+esc(s.name)+'" sheetId="'+(n+1)+'" r:id="rId'+(n+1)+'"/>').join('')+'</sheets></workbook>');
+  return z.generateAsync({type:'uint8array',compression:'DEFLATE'});
+}
+let xlSrc,sheets=[];
+dropzone('xl',f=>run('xl',null,async()=>{
+  $('#xlGo').disabled=$('#xlDl').disabled=true;sheets=[];$('#preview').textContent='';
+  xlSrc=await openSource(f[0]);$('#xlGo').disabled=false;say('xl',xlSrc.name+' loaded, '+xlSrc.n+' page(s).');
+}));
+$('#xlGo').onclick=()=>run('xl',$('#xlGo'),async()=>{
+  const list=parseRange($('#xlRange').value,xlSrc.n),mode=$('#mode').value;
+  sheets=[];$('#preview').textContent='';$('#xlDl').disabled=true;
+  let scanned=0;
+  for(const n of list){
+    say('xl','Reading page '+n+'…');ocrNote=p=>say('xl','OCR page '+n+': '+p+'%');
+    const r=await readPage(xlSrc,n,{lang:$('#xlang').value,tables:true});
+    if(r.usedOcr)scanned++;
+    let t=mode!=='gap'?gridTable(r.words,r.lines):null;
+    const fellBack=!t&&mode==='grid';
+    t=t||gapTable(r.words);
+    t.name='Page '+n;sheets.push(t);
+    const h=document.createElement('h4');h.textContent=t.name+': '+(t.rows.length?'cells found using '+t.how+(fellBack?' (no bordered table found)':'')+(r.usedOcr?', read by OCR':''):'no text found');
+    const wrap=document.createElement('div');wrap.className='tw';const table=document.createElement('table');
+    const hidden=new Set(),span=new Map();
+    for(const [a,b,c,d] of t.merges){for(let i=a;i<=c;i++)for(let j=b;j<=d;j++)hidden.add(i+','+j);hidden.delete(a+','+b);span.set(a+','+b,[c-a+1,d-b+1]);}
+    t.rows.forEach((row,i)=>{const tr=table.insertRow();row.forEach((v,j)=>{
+      if(hidden.has(i+','+j))return;
+      const td=tr.insertCell();td.textContent=v;td.contentEditable='true';td.oninput=()=>row[j]=td.innerText.replace(/\n$/,'');
+      const s=span.get(i+','+j);if(s){td.rowSpan=s[0];td.colSpan=s[1];}
+    });});
+    wrap.append(table);$('#preview').append(h,wrap);
+  }
+  $('#xlDl').disabled=false;
+  say('xl','Done. Check the preview'+(scanned?', especially figures on OCR pages,':'')+' then download.');
+});
+$('#xlDl').onclick=()=>run('xl',$('#xlDl'),async()=>save(await makeXlsx(sheets.map(s=>({...s}))),base(xlSrc.name)+'.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'));
+
+/* ---------- Compress ---------- */
+let cmpFile,cmpOut;
+const size=n=>n>=1048576?(n/1048576).toFixed(2)+' MB':(n/1024).toFixed(1)+' KB';
+dropzone('cmp',f=>run('cmp',null,async()=>{
+  cmpFile={name:f[0].name,bytes:new Uint8Array(await f[0].arrayBuffer())};
+  $('#cmpGo').disabled=false;$('#cmpDl').hidden=true;say('cmp',cmpFile.name+' loaded: '+size(cmpFile.bytes.length));
+}));
+/* quality steps, best first: [dpi, jpeg quality] */
+const LADDER=[[200,.85],[200,.7],[170,.7],[150,.72],[150,.6],[130,.6],[120,.5],[100,.55],[100,.4],[85,.4],[72,.4],[72,.28],[60,.28],[50,.22],[40,.18]];
+async function rasterise(doc,dpi,q,gray,note){
+  const out=await PDFLib.PDFDocument.create();
+  for(let i=1;i<=doc.numPages;i++){
+    note(i);
+    const page=await doc.getPage(i),vp=page.getViewport({scale:1}),c=await renderPage(page,dpi/72);
+    if(gray){const g=c.getContext('2d'),im=g.getImageData(0,0,c.width,c.height),d=im.data;for(let k=0;k<d.length;k+=4)d[k]=d[k+1]=d[k+2]=(d[k]*3+d[k+1]*6+d[k+2])/10;g.putImageData(im,0,0);}
+    const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',q));
+    const img=await out.embedJpg(await blob.arrayBuffer());
+    out.addPage([vp.width,vp.height]).drawImage(img,{x:0,y:0,width:vp.width,height:vp.height});
+    c.width=c.height=0;
+  }
+  return out.save();
+}
+$('#cmpGo').onclick=()=>run('cmp',$('#cmpGo'),async()=>{
+  const target=parseFloat($('#target').value)*+$('#unit').value,{bytes}=cmpFile,gray=$('#gray').checked;
+  if(!(target>0))throw new Error('Enter a target size.');
+  $('#cmpDl').hidden=true;
+  const done=(data,how)=>{
+    cmpOut=data;$('#cmpDl').hidden=false;const ok=data.length<=target;
+    say('cmp',(ok?'Done: ':'Target not reachable. Smallest result: ')+size(bytes.length)+' → '+size(data.length)+' (target '+size(target)+').\n'+how+(ok?'':'\nTry greyscale, or split the PDF in the Organise tab.'),!ok);
+  };
+  if(bytes.length<=target&&!gray)return done(bytes,'The file is already within the target, so it is unchanged.');
+  say('cmp','Trying lossless re-save…');
+  const clean=await(await PDFLib.PDFDocument.load(bytes)).save({useObjectStreams:true});
+  if(clean.length<=target&&!gray)return done(clean,'Lossless: text stays selectable.');
+  const doc=await openPdf(bytes);
+  let lo=0,hi=LADDER.length-1,best=null,smallest=null,tries=0;
+  while(lo<=hi){
+    const mid=(lo+hi)>>1,[dpi,q]=LADDER[mid];tries++;
+    const out=await rasterise(doc,dpi,q,gray,i=>say('cmp','Attempt '+tries+' ('+dpi+' dpi): page '+i+' of '+doc.numPages));
+    if(!smallest||out.length<smallest.data.length)smallest={data:out,dpi};
+    if(out.length<=target){best={data:out,dpi};hi=mid-1;}else lo=mid+1;
+  }
+  const pick=best||smallest;
+  if(!best&&Math.min(clean.length,bytes.length)<pick.data.length)return done(clean.length<bytes.length?clean:bytes,'Turning pages into images would make this file bigger, so text is kept as it is.');
+  done(pick.data,'Pages saved as images at '+pick.dpi+' dpi. Check readability before using it.');
+});
+$('#cmpDl').onclick=()=>save(cmpOut,base(cmpFile.name)+'_compressed.pdf','application/pdf');
+</script>
+</body>
+</html>
